@@ -1,6 +1,8 @@
 Welcome to the hello-world wiki!
-##Some tips
 
+## Some tips
+
+<pre>
 [root@centos-01 yum.repos.d]# cat init/local.repo
 [InstallationMedia]
 name=CentosLocalInstallation
@@ -9,7 +11,7 @@ baseurl=file:///media/CentOS_6.6_Final
 enabled=1
 gpgcheck=0
 #CentOS_6.6_Final
-
+</pre>
 
 
 <table style="margin:1em 2em; padding:0px; word-break:break-all; word-wrap:break-word; border-collapse:collapse; border:none; width:auto; font-size:14px; font-family:Helvetica,Arial,sans-serif; background:transparent">
