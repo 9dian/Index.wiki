@@ -1,0 +1,155 @@
+Welcome to the hello-world wiki!
+
+<table style="margin:1em 2em; padding:0px; word-break:break-all; word-wrap:break-word; border-collapse:collapse; border:none; width:auto; font-size:14px; font-family:Helvetica,Arial,sans-serif; background:transparent">
+<tbody style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word">
+<tr style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word">
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+说明</td>
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+<a target="_blank" class="keyword" href="http://d.hatena.ne.jp/keyword/Redhat" style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word; color:rgb(51,51,51); text-decoration:none; border-bottom-style:dashed; border-bottom-width:1px; border-bottom-color:rgb(221,221,221)">Redhat</a></td>
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+<a target="_blank" class="keyword" href="http://d.hatena.ne.jp/keyword/Debian" style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word; color:rgb(51,51,51); text-decoration:none; border-bottom-style:dashed; border-bottom-width:1px; border-bottom-color:rgb(221,221,221)">Debian</a></td>
+</tr>
+<tr style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word">
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+更新缓存</td>
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+<span style="color:rgb(54,46,43); line-height:20px">yum makecache</span></td>
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+<a target="_blank" class="keyword" href="http://d.hatena.ne.jp/keyword/apt" style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word; color:rgb(51,51,51); text-decoration:none; border-bottom-style:dashed; border-bottom-width:1px; border-bottom-color:rgb(221,221,221)">apt</a>-get
+ update</td>
+</tr>
+<tr style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word">
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+更新包</td>
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+<a target="_blank" class="keyword" href="http://d.hatena.ne.jp/keyword/yum" style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word; color:rgb(51,51,51); text-decoration:none; border-bottom-style:dashed; border-bottom-width:1px; border-bottom-color:rgb(221,221,221)">yum</a>&nbsp;update</td>
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+<a target="_blank" class="keyword" href="http://d.hatena.ne.jp/keyword/apt" style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word; color:rgb(51,51,51); text-decoration:none; border-bottom-style:dashed; border-bottom-width:1px; border-bottom-color:rgb(221,221,221)">apt</a>-get
+ upgrade</td>
+</tr>
+<tr style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word">
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+检索包</td>
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+<a target="_blank" class="keyword" href="http://d.hatena.ne.jp/keyword/yum" style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word; color:rgb(51,51,51); text-decoration:none; border-bottom-style:dashed; border-bottom-width:1px; border-bottom-color:rgb(221,221,221)">yum</a>&nbsp;search</td>
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+<a target="_blank" class="keyword" href="http://d.hatena.ne.jp/keyword/apt" style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word; color:rgb(51,51,51); text-decoration:none; border-bottom-style:dashed; border-bottom-width:1px; border-bottom-color:rgb(221,221,221)">apt</a>-<a target="_blank" class="keyword" href="http://d.hatena.ne.jp/keyword/cache" style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word; color:rgb(51,51,51); text-decoration:none; border-bottom-style:dashed; border-bottom-width:1px; border-bottom-color:rgb(221,221,221)">cache</a>&nbsp;search</td>
+</tr>
+<tr style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word">
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+检索包内文件</td>
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+<a target="_blank" class="keyword" href="http://d.hatena.ne.jp/keyword/yum" style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word; color:rgb(51,51,51); text-decoration:none; border-bottom-style:dashed; border-bottom-width:1px; border-bottom-color:rgb(221,221,221)">yum</a>&nbsp;provides</td>
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+<a target="_blank" class="keyword" href="http://d.hatena.ne.jp/keyword/apt" style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word; color:rgb(51,51,51); text-decoration:none; border-bottom-style:dashed; border-bottom-width:1px; border-bottom-color:rgb(221,221,221)">apt</a>-file
+ search</td>
+</tr>
+<tr style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word">
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+安装指定的包</td>
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+<a target="_blank" class="keyword" href="http://d.hatena.ne.jp/keyword/yum" style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word; color:rgb(51,51,51); text-decoration:none; border-bottom-style:dashed; border-bottom-width:1px; border-bottom-color:rgb(221,221,221)">yum</a>&nbsp;install</td>
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+<a target="_blank" class="keyword" href="http://d.hatena.ne.jp/keyword/apt" style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word; color:rgb(51,51,51); text-decoration:none; border-bottom-style:dashed; border-bottom-width:1px; border-bottom-color:rgb(221,221,221)">apt</a>-get
+ install</td>
+</tr>
+<tr style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word">
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+删除指定的包</td>
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+<a target="_blank" class="keyword" href="http://d.hatena.ne.jp/keyword/yum" style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word; color:rgb(51,51,51); text-decoration:none; border-bottom-style:dashed; border-bottom-width:1px; border-bottom-color:rgb(221,221,221)">yum</a>&nbsp;remove</td>
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+<a target="_blank" class="keyword" href="http://d.hatena.ne.jp/keyword/apt" style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word; color:rgb(51,51,51); text-decoration:none; border-bottom-style:dashed; border-bottom-width:1px; border-bottom-color:rgb(221,221,221)">apt</a>-get
+ remove</td>
+</tr>
+<tr style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word">
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+显示指定包的信息</td>
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+<a target="_blank" class="keyword" href="http://d.hatena.ne.jp/keyword/yum" style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word; color:rgb(51,51,51); text-decoration:none; border-bottom-style:dashed; border-bottom-width:1px; border-bottom-color:rgb(221,221,221)">yum</a>&nbsp;info</td>
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+<a target="_blank" class="keyword" href="http://d.hatena.ne.jp/keyword/apt" style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word; color:rgb(51,51,51); text-decoration:none; border-bottom-style:dashed; border-bottom-width:1px; border-bottom-color:rgb(221,221,221)">apt</a>-<a target="_blank" class="keyword" href="http://d.hatena.ne.jp/keyword/cache" style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word; color:rgb(51,51,51); text-decoration:none; border-bottom-style:dashed; border-bottom-width:1px; border-bottom-color:rgb(221,221,221)">cache</a>&nbsp;show</td>
+</tr>
+<tr style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word">
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+显示包所在组的一览</td>
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+<a target="_blank" class="keyword" href="http://d.hatena.ne.jp/keyword/yum" style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word; color:rgb(51,51,51); text-decoration:none; border-bottom-style:dashed; border-bottom-width:1px; border-bottom-color:rgb(221,221,221)">yum</a>&nbsp;grouplist</td>
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+-</td>
+</tr>
+<tr style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word">
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+显示指定包所在组的信息</td>
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+<a target="_blank" class="keyword" href="http://d.hatena.ne.jp/keyword/yum" style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word; color:rgb(51,51,51); text-decoration:none; border-bottom-style:dashed; border-bottom-width:1px; border-bottom-color:rgb(221,221,221)">yum</a>&nbsp;groupinfo</td>
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+-</td>
+</tr>
+<tr style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word">
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+安装指定的包组</td>
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+<a target="_blank" class="keyword" href="http://d.hatena.ne.jp/keyword/yum" style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word; color:rgb(51,51,51); text-decoration:none; border-bottom-style:dashed; border-bottom-width:1px; border-bottom-color:rgb(221,221,221)">yum</a>&nbsp;groupinstall</td>
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+-</td>
+</tr>
+<tr style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word">
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+删除指定的包组</td>
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+<a target="_blank" class="keyword" href="http://d.hatena.ne.jp/keyword/yum" style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word; color:rgb(51,51,51); text-decoration:none; border-bottom-style:dashed; border-bottom-width:1px; border-bottom-color:rgb(221,221,221)">yum</a>&nbsp;groupremove</td>
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+-</td>
+</tr>
+<tr style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word">
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+参考库的设定文件</td>
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+/etc/<a target="_blank" class="keyword" href="http://d.hatena.ne.jp/keyword/yum" style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word; color:rgb(51,51,51); text-decoration:none; border-bottom-style:dashed; border-bottom-width:1px; border-bottom-color:rgb(221,221,221)">yum</a>.repos.d/*</td>
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+/etc/<a target="_blank" class="keyword" href="http://d.hatena.ne.jp/keyword/apt" style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word; color:rgb(51,51,51); text-decoration:none; border-bottom-style:dashed; border-bottom-width:1px; border-bottom-color:rgb(221,221,221)">apt</a>/sources.list</td>
+</tr>
+<tr style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word">
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+安装完的包的列表</td>
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+<a target="_blank" class="keyword" href="http://d.hatena.ne.jp/keyword/rpm" style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word; color:rgb(51,51,51); text-decoration:none; border-bottom-style:dashed; border-bottom-width:1px; border-bottom-color:rgb(221,221,221)">rpm</a>&nbsp;-qa</td>
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+dpkg-query -l</td>
+</tr>
+<tr style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word">
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+显示安装完的指定包的信息</td>
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+<a target="_blank" class="keyword" href="http://d.hatena.ne.jp/keyword/rpm" style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word; color:rgb(51,51,51); text-decoration:none; border-bottom-style:dashed; border-bottom-width:1px; border-bottom-color:rgb(221,221,221)">rpm</a>&nbsp;-qi</td>
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+<a target="_blank" class="keyword" href="http://d.hatena.ne.jp/keyword/apt" style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word; color:rgb(51,51,51); text-decoration:none; border-bottom-style:dashed; border-bottom-width:1px; border-bottom-color:rgb(221,221,221)">apt</a>-<a target="_blank" class="keyword" href="http://d.hatena.ne.jp/keyword/cache" style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word; color:rgb(51,51,51); text-decoration:none; border-bottom-style:dashed; border-bottom-width:1px; border-bottom-color:rgb(221,221,221)">cache</a>&nbsp;show</td>
+</tr>
+<tr style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word">
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+安装完的指定包内的文件列表</td>
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+<a target="_blank" class="keyword" href="http://d.hatena.ne.jp/keyword/rpm" style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word; color:rgb(51,51,51); text-decoration:none; border-bottom-style:dashed; border-bottom-width:1px; border-bottom-color:rgb(221,221,221)">rpm</a>&nbsp;-ql</td>
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+dpkg-query -L</td>
+</tr>
+<tr style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word">
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+安装完的包的信赖包的列表</td>
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+<a target="_blank" class="keyword" href="http://d.hatena.ne.jp/keyword/rpm" style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word; color:rgb(51,51,51); text-decoration:none; border-bottom-style:dashed; border-bottom-width:1px; border-bottom-color:rgb(221,221,221)">rpm</a>&nbsp;-<a target="_blank" class="keyword" href="http://d.hatena.ne.jp/keyword/qR" style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word; color:rgb(51,51,51); text-decoration:none; border-bottom-style:dashed; border-bottom-width:1px; border-bottom-color:rgb(221,221,221)">qR</a></td>
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+<a target="_blank" class="keyword" href="http://d.hatena.ne.jp/keyword/apt" style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word; color:rgb(51,51,51); text-decoration:none; border-bottom-style:dashed; border-bottom-width:1px; border-bottom-color:rgb(221,221,221)">apt</a>-<a target="_blank" class="keyword" href="http://d.hatena.ne.jp/keyword/cache" style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word; color:rgb(51,51,51); text-decoration:none; border-bottom-style:dashed; border-bottom-width:1px; border-bottom-color:rgb(221,221,221)">cache</a>&nbsp;depends</td>
+</tr>
+<tr style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word">
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+安装完的文件信赖的包</td>
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+<a target="_blank" class="keyword" href="http://d.hatena.ne.jp/keyword/rpm" style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word; color:rgb(51,51,51); text-decoration:none; border-bottom-style:dashed; border-bottom-width:1px; border-bottom-color:rgb(221,221,221)">rpm</a>&nbsp;-<a target="_blank" class="keyword" href="http://d.hatena.ne.jp/keyword/qR" style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word; color:rgb(51,51,51); text-decoration:none; border-bottom-style:dashed; border-bottom-width:1px; border-bottom-color:rgb(221,221,221)">q</a>f</td>
+<td style="margin:0px; padding:0.4em; word-break:break-all; word-wrap:break-word; color:rgb(34,34,34); border:1px solid rgb(170,170,170); line-height:1.4; font-size:13px; background:rgb(252,252,252)">
+dpkg -S</td>
+</tr>
+</tbody>
+</table>
