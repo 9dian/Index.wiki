@@ -1,4 +1,16 @@
 Welcome to the hello-world wiki!
+##Some tips
+
+[root@centos-01 yum.repos.d]# cat init/local.repo
+[InstallationMedia]
+name=CentosLocalInstallation
+#baseurl=file:///media/cdr
+baseurl=file:///media/CentOS_6.6_Final
+enabled=1
+gpgcheck=0
+#CentOS_6.6_Final
+
+
 
 <table style="margin:1em 2em; padding:0px; word-break:break-all; word-wrap:break-word; border-collapse:collapse; border:none; width:auto; font-size:14px; font-family:Helvetica,Arial,sans-serif; background:transparent">
 <tbody style="margin:0px; padding:0px; word-break:break-all; word-wrap:break-word">
