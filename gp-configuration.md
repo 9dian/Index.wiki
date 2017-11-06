@@ -5,3 +5,142 @@
 
 * 压缩.列数据具有相同的数据类型，因此在面向列的数据中可用存储大小优化，这些数据在面向行的数据中不可用。例如，许多压缩方案使用相邻数据的相似性来压缩。然而，越大的相邻压缩实现，就越难获得随机访问，因为数据必须被压缩为被读取。
 
+# 分区表中混合使用列存储和行存储
+
+归档数据使用列存储、当前月份数据使用行存储，随时间推移不但将之前换存储的“热”数据切换为归档的列存储。
+示例，一开始（2017-11）的创建表语句：
+
+    CREATE TABLE pay_order
+    ( 
+      order_no character varying(32) NOT NULL,
+      mch_id bigint,
+      out_trade_no character varying(32),
+      money bigint, 
+      trade_state bigint,
+      add_time timestamp without time zone,
+      trade_time timestamp without time zone,
+      total_fee bigint,
+      transaction_id character varying(40),
+      trade_type character varying(32), 
+      center_id bigint, 
+      fee_type character varying(10),
+      cash_fee bigint,
+      cash_fee_type character varying(10),
+      termtype character varying(32),
+      groupno character varying(32),
+      mch_no character varying(16), 
+      operno character varying(32), 
+      agentid character varying(32),
+      bank_no character varying(32),
+      bank_type character varying(32), 
+      device_info character varying(32),
+      appid character varying(64) ,
+      partner character varying(32),
+      openid character varying(255) ,
+      is_subscribe character varying(16),
+      coupon_fee bigint,
+      mch_create_ip character varying(32),
+      pay_create_ip character varying(32),
+      sub_partner character varying(32),
+      sub_appid character varying(64),
+      sub_openid character varying(255),
+      sub_is_subscribe character varying(16),
+      sign_agentno character varying(32),
+      client_ip character varying(32),
+      client_type character varying(32),
+      fld_n2 bigint,
+      modify_time timestamp without time zone,
+      fld_s1 character varying(256)
+    )
+    -- WITH (appendonly=true, orientation=column)
+    -- tablespace detail_tbs
+    DISTRIBUTED BY (order_no)
+    PARTITION BY RANGE (trade_time)
+    ( PARTITION Before201607 START (date '2010-01-01') END (date '2016-07-01') WITH (appendonly=true, orientation=column, compresstype=zlib, compresslevel=5),
+      PARTITION Q3Q4of2016 START (date '2016-07-01') END (date '2017-01-01') WITH (appendonly=true, orientation=column, compresstype=zlib, compresslevel=5),
+      PARTITION Q1Q2of2017 START (date '2017-01-01') END (date '2017-07-01') WITH (appendonly=true, orientation=column, compresstype=zlib, compresslevel=5),
+      PARTITION Q3of2017 START (date '2017-07-01') END (date '2017-10-01') WITH (appendonly=true, orientation=column, compresstype=quicklz),
+      PARTITION Oct2017 START (date '2017-10-01') END (date '2017-11-01') WITH (appendonly=true, orientation=column, compresstype=quicklz),
+      PARTITION Nov2017 START (date '2017-11-01') END (date '2017-12-01')
+    ) ;
+
+到2017-12后，增加2017-12的分区并切换2017-11的分区为列存储。
+
+首先我们将2017-11的数据转移到一个新表，然后使用交换分区(Exchanging a Partition）与上表中的nov2017分区交换，最后就是为2017-12数据增加新的分区。
+
+    CREATE TABLE pay_order_201711
+    ( 
+      order_no character varying(32) NOT NULL,
+      mch_id bigint,
+      out_trade_no character varying(32),
+      money bigint, 
+      trade_state bigint,
+      add_time timestamp without time zone,
+      trade_time timestamp without time zone,
+      total_fee bigint,
+      transaction_id character varying(40),
+      trade_type character varying(32), 
+      center_id bigint, 
+      fee_type character varying(10),
+      cash_fee bigint,
+      cash_fee_type character varying(10),
+      termtype character varying(32),
+      groupno character varying(32),
+      mch_no character varying(16), 
+      operno character varying(32), 
+      agentid character varying(32),
+      bank_no character varying(32),
+      bank_type character varying(32), 
+      device_info character varying(32),
+      appid character varying(64) ,
+      partner character varying(32),
+      openid character varying(255) ,
+      is_subscribe character varying(16),
+      coupon_fee bigint,
+      mch_create_ip character varying(32),
+      pay_create_ip character varying(32),
+      sub_partner character varying(32),
+      sub_appid character varying(64),
+      sub_openid character varying(255),
+      sub_is_subscribe character varying(16),
+      sign_agentno character varying(32),
+      client_ip character varying(32),
+      client_type character varying(32),
+      fld_n2 bigint,
+      modify_time timestamp without time zone,
+      fld_s1 character varying(256)
+    )
+    WITH (appendonly=true, orientation=column, compresstype=quicklz)
+    DISTRIBUTED BY (order_no);    
+
+    insert into pay_order_201711
+    select * from pay_order where trade_time >= timestamp '20171101 00:00:00' and trade_time <  timestamp '20171201 00:00:00'
+
+    ANALYZE pay_order_201711 ;
+
+
+（Note: I got the partition table name from pg_partitions.）
+下一步可选，可以通过truncate 'pay_order_1_prt_nov2017'字表（分区表）加快交换分区。
+ 
+    TRUNCATE TABLE  pay_order_1_prt_nov2017 ;
+
+将新建的列表pay_order_201712与分区表dec2017交换分区。
+
+    ALTER TABLE pay_order EXCHANGE PARTITION FOR (RANK(6))  WITH TABLE pay_order_201712  WITH VALIDATION;
+    or 
+    ALTER TABLE pay_order EXCHANGE PARTITION FOR (pay_order_1_prt_nov2017)  WITH TABLE pay_order_201712  WITH VALIDATION;
+
+
+(Note: I got the RANK from pg_partitions.)
+
+
+删除临时表 pay_order_201711 
+
+    drop table pay_order_201711 cascade;
+
+最后为2017-12创建dec2017分区
+
+    ALTER TABLE pay_order ADD PARTITION Dec2017 START (date '2017-11-01') END (date '2017-12-01')
+
+验证下更新的创建表的DDL语句如下：
+
