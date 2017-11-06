@@ -119,8 +119,8 @@
     ANALYZE pay_order_201711 ;
 
 
-（Note: I got the partition table name from pg_partitions.）
-下一步可选，可以通过truncate 'pay_order_1_prt_nov2017'字表（分区表）加快交换分区。
+（Note: got the partition table name from pg_partitions.）
+下一步可选，可以通过truncate 'pay_order_1_prt_nov2017'子表（分区表）加快交换分区。
  
     TRUNCATE TABLE  pay_order_1_prt_nov2017 ;
 
@@ -131,7 +131,7 @@
     ALTER TABLE pay_order EXCHANGE PARTITION FOR (pay_order_1_prt_nov2017)  WITH TABLE pay_order_201712  WITH VALIDATION;
 
 
-(Note: I got the RANK from pg_partitions.)
+(Note: got the RANK from pg_partitions.)
 
 
 删除临时表 pay_order_201711 
@@ -142,5 +142,5 @@
 
     ALTER TABLE pay_order ADD PARTITION Dec2017 START (date '2017-11-01') END (date '2017-12-01')
 
-验证下更新的创建表的DDL语句如下：
+验证下更新后的创建表的DDL语句如下：
 
