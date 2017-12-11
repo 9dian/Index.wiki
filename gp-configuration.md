@@ -144,3 +144,38 @@
 
 验证下更新后的创建表的DDL语句如下：
 
+# Greenplum集群增加Master Standby
+假定之前的集群中只有一个Master，为了提高集群的高可用性增加Master Standby节点。
+安装Greenplum软件包之前的准备工作与安装Master、Segment节点一样，安装软件包有两种方法
+* 直接在Master Standby解压安装包。
+* 在Master节点使用 gpseginstall 命令
+    
+    gpseginstall -f standby  -u gpadmin -p 'Password'
+
+增加到Greenplum集群
+直接使用 gpinitstandby -s 11_2_smdw，如果有filespace会提示创建与Master同样路径的目录，
+    [gpadmin@11_3_mdw ~]$ gpinitstandby -s 11_2_smdw
+
+    The filespace locations on the master must be mapped to
+    locations on the standby.  These locations must be empty on the
+    standby master host.  The default provided is the location of
+    the filespace on the master (except if the master and the
+standby are hosted on the same node or host). In most cases the
+defaults can be used.
+
+Enter standby filespace location for filespace detail (default: /data/detail/master/gpseg-1):
+>
+Enter standby filespace location for filespace transtemp (default: /data/transtemp/master/gpseg-1):
+>
+Enter standby filespace location for filespace dwh00 (default: /data/dwh00/master/gpseg-1):
+>
+20171211:15:47:53:018641 gpinitstandby:11_3_mdw:gpadmin-[INFO]:-Validating environment and parameters for standby initialization...
+20171211:15:47:53:018641 gpinitstandby:11_3_mdw:gpadmin-[ERROR]:-Parent directory /data/master does not exist on host 11_2_smdw
+20171211:15:47:53:018641 gpinitstandby:11_3_mdw:gpadmin-[ERROR]:-This directory must be created before running gpactivatestandby
+20171211:15:47:53:018641 gpinitstandby:11_3_mdw:gpadmin-[ERROR]:-Failed to create standby
+20171211:15:47:53:018641 gpinitstandby:11_3_mdw:gpadmin-[ERROR]:-Error initializing standby master: Parent directory /data/master does not exist
+
+也可以直接使用
+
+    gpinitstandby -s 11_2_smdw -F detail:/data/detail/master/gpseg-1,dwh00:/data/dwh00/master/gpseg-1,pg_system:/data/master/gpseg-1,transtemp:/data/transtemp/master/gpseg-1
+
