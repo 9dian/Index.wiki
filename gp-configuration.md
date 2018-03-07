@@ -124,11 +124,11 @@
  
     TRUNCATE TABLE  pay_order_1_prt_nov2017 ;
 
-将新建的列表pay_order_201712与分区表dec2017交换分区。
+将新建的列表pay_order_201711与分区表Nov2017交换分区。
 
-    ALTER TABLE pay_order EXCHANGE PARTITION FOR (RANK(6))  WITH TABLE pay_order_201712  WITH VALIDATION;
+    ALTER TABLE pay_order EXCHANGE PARTITION FOR (RANK(6))  WITH TABLE pay_order_201711  WITH VALIDATION;
     or 
-    ALTER TABLE pay_order EXCHANGE PARTITION FOR (pay_order_1_prt_nov2017)  WITH TABLE pay_order_201712  WITH VALIDATION;
+    ALTER TABLE pay_order EXCHANGE PARTITION FOR (pay_order_1_prt_nov2017)  WITH TABLE pay_order_201711  WITH VALIDATION;
 
 
 (Note: got the RANK from pg_partitions.)
