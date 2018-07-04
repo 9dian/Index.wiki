@@ -45,3 +45,5 @@ root
     [root@dev ~]$ pip -V
 
 https://github.com/greenplum-db/gpdb/tree/5X_STABLE
+
+    [root@dev ~]$ pip install psutil lockfile paramiko setuptools conan
