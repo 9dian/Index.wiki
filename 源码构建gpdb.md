@@ -7,7 +7,7 @@ root
 
 ### 相关依赖包
     [root@dev /opt]$ yum groupinstall "Development Tools"
-    [root@dev /opt]$ yum install zlib* openssl openssl-devel -y
+    [root@dev /opt]$ yum install zlib* openssl openssl-devel sqlite-devel -y
 
 ### Python2.7.2的安装源码包
     [root@dev /opt]$ wget http://www.python.org/ftp/python/2.7.12/Python-2.7.12.tar.xz
@@ -17,7 +17,7 @@ root
     [root@dev local]$ tar -vxf Python-2.7.10.tar
 
 ### 配置编译安装python2.7.12
-    [root@dev /Python-2.7.12]$ ./configure --enable-shared --with-zlib`
+    [root@dev /Python-2.7.12]$ ./configure --enable-shared --enable-loadable-sqlite-extensions --with-zlib
     #修改Setup.dist文件
     [root@dev /Python-2.7.12]$ vim ./Modules/Setup.dist
     #找到#zlib zlibmodule.c -I$(prefix)/include -L$(exec_prefix)/lib -lz去掉注释并保存`
