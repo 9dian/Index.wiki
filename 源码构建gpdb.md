@@ -57,3 +57,46 @@ https://centos.pkgs.org/6/epel-x86_64/cmake3-3.6.1-3.el6.x86_64.rpm.html
     [root@dev ~]$ rpm -Uvh epel-release*rpm
     [root@dev ~]$ yum install cmake3
     [root@dev ~]$ ln -s /usr/bin/cmake3 /usr/bin/cmake
+
+### ref mast 安装依赖，pre install orca
+
+   #README.CentOS.bash (https://github.com/greenplum-db/gpdb/blob/master/README.CentOS.bash) 
+   [root@dev ~]$  sudo yum install -y epel-release
+   [root@dev ~]$  sudo yum install -y \
+    apr-devel \
+    bison \
+    bzip2-devel \
+    cmake3 \
+    flex \
+    gcc \
+    gcc-c++ \
+    krb5-devel \
+    libcurl-devel \
+    libevent-devel \
+    libkadm5 \
+    libyaml-devel \
+    libxml2-devel \
+    openssl-devel \
+    perl-ExtUtils-Embed \
+    readline-devel \
+    xerces-c-devel \
+    zlib-devel
+
+   #python-dependencies.txt (https://github.com/greenplum-db/gpdb/blob/master/python-dependencies.txt) 
+   [root@dev ~]$  pip install argparse==1.2.1 \
+   behave==1.2.4 \
+   ecdsa==0.13 \
+   epydoc==3.0.1 \
+   lockfile==0.9.1 \
+   logilab-astng==0.20.1 \
+   logilab-common==0.50.1 \
+   MarkupSafe==1.0 \
+   mock==1.0.1 \
+   paramiko==1.18.1 \
+   parse==1.8.2 \
+   psutil==4.0.0 \
+   pycrypto==2.6.1 \
+   pylint==0.21.0 \
+   setuptools==36.6.0 \
+   unittest2==0.5.1 
+   
