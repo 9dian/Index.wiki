@@ -19,22 +19,29 @@ root
 ### 配置编译安装python2.7.12
     [root@dev /Python-2.7.12]$ ./configure --enable-shared --with-zlib`
     #修改Setup.dist文件
-    [root@dev /Python-2.7.12]$vim ./Modules/Setup.dist
+    [root@dev /Python-2.7.12]$ vim ./Modules/Setup.dist
     #找到#zlib zlibmodule.c -I$(prefix)/include -L$(exec_prefix)/lib -lz去掉注释并保存`
     [root@dev /Python-2.7.12]$make && make install
 
 ### 兼容python2.6.6的yum
-    [root@dev ~]$mv /usr/bin/python /usr/bin/python2.6.6
-    [root@dev ~]ln -s /usr/local/bin/python2.7 /usr/bin/python
+    [root@dev ~]$ mv /usr/bin/python /usr/bin/python2.6.6
+    [root@dev ~]$ ln -s /usr/local/bin/python2.7 /usr/bin/python
     #修改yum文件，将第一行的#!/usr/bin/python修改成  #!/usr/bin/python2.6.6
-    [root@dev ~]vim /usr/bin/yum
+    [root@dev ~]$ vim /usr/bin/yum
     #查看python版本，已经更新为2.7.12
-    [root@dev ~]python -V
+    [root@dev ~]$ python -V
     # 可选
-    [root@dev ~]bash -s 'cat >> /etc/ld.so.conf << eof
+    [root@dev ~]$ bash -s 'cat >> /etc/ld.so.conf << eof
     /usr/local/lib
     /usr/local/lib
     /usr/local/lib64
-    eof
-    [root@dev ~]/sbin/ldconfig
-    [root@dev ~]/sbin/ldconfig -v
+    eof'
+    [root@dev ~]$ /sbin/ldconfig
+    [root@dev ~]$ /sbin/ldconfig -v
+
+### 安装pip
+    [root@dev ~]$ curl https://bootstrap.pypa.io/get-pip.py -o get-pip.py
+    [root@dev ~]$ python get-pip.py
+    [root@dev ~]$ pip -V
+
+https://github.com/greenplum-db/gpdb/tree/5X_STABLE
