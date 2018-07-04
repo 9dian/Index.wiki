@@ -51,7 +51,7 @@ https://github.com/greenplum-db/gpdb/tree/5X_STABLE
 ### 安装cmake3
 https://centos.pkgs.org/6/epel-x86_64/cmake3-3.6.1-3.el6.x86_64.rpm.html
     # Download the latest epel-release rpm from
-    [root@dev ~]$ http://dl.fedoraproject.org/pub/epel/6/x86_64/
+    [root@dev ~]$ wget http://dl.fedoraproject.org/pub/epel/6/x86_64/epel-release-6-8.noarch.rpm
     #Install epel-release rpm:
     [root@dev ~]$ rpm -Uvh epel-release*rpm
     [root@dev ~]$ yum install cmake3
