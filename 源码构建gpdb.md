@@ -56,4 +56,4 @@ https://centos.pkgs.org/6/epel-x86_64/cmake3-3.6.1-3.el6.x86_64.rpm.html
     #Install epel-release rpm:
     [root@dev ~]$ rpm -Uvh epel-release*rpm
     [root@dev ~]$ yum install cmake3
-    [root@dev ~]$ ln xxx/cmake3 /usr/local/bin/cmake
+    [root@dev ~]$ ln -s /usr/bin/cmake3 /usr/bin/cmake
