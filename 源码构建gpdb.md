@@ -21,7 +21,7 @@ root
     #修改Setup.dist文件
     [root@dev /Python-2.7.12]$ vim ./Modules/Setup.dist
     #找到#zlib zlibmodule.c -I$(prefix)/include -L$(exec_prefix)/lib -lz去掉注释并保存`
-    [root@dev /Python-2.7.12]$make && make install
+    [root@dev /Python-2.7.12]$ make && make install
 
 ### 兼容python2.6.6的yum
     [root@dev ~]$ mv /usr/bin/python /usr/bin/python2.6.6
