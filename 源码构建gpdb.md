@@ -99,4 +99,25 @@ https://centos.pkgs.org/6/epel-x86_64/cmake3-3.6.1-3.el6.x86_64.rpm.html
    pylint==0.21.0 \
    setuptools==36.6.0 \
    unittest2==0.5.1 
+
+===================================================================
+Orca can now be installed on the local system using "make install"
+and be used as any normal system library
+
+If you'd rather compile GPDB using ORCA in it's current location and then
+install ORCA into the gpdb installation location then first run the top
+level configure as follows:
+LD_LIBRARY_PATH=/opt/gpdb-5.9.0/depends/build/lib ./configure \
+    --with-libraries=/opt/gpdb-5.9.0/depends/build/lib \
+    --with-includes=/opt/gpdb-5.9.0/depends/build/include
+
+Then run "make".
+Then run "LD_LIBRARY_PATH=/opt/gpdb-5.9.0/depends/build/lib make install"
+
+These steps should work on both MacOS and Linux
    
+### 安装devtoolset-6 with support for C++11 language features 
+   sudo yum install -y centos-release-scl
+   sudo yum install -y devtoolset-6-toolchain
+   echo 'source scl_source enable devtoolset-6' >> ~/.bashrc
+
