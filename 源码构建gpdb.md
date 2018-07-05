@@ -124,3 +124,13 @@ These steps should work on both MacOS and Linux
 
 # 安装GPDB
 
+
+# Demo Cluster
+
+    cd gpAux/gpdemo
+    . /usr/local/greenplum-db/greenplum_path.sh
+    export DATADIRS=/home/gpadmin/gp_cluster_demo
+    make cluster
+    psql -p 15432 postgres
+    make clean
+    
