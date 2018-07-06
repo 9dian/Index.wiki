@@ -45,9 +45,9 @@ root
 
 https://github.com/greenplum-db/gpdb/tree/5X_STABLE
 ### 安装依赖的python模块
-    [root@dev ~]$ pip install psutil lockfile paramiko setuptools conan
+    [root@dev ~]$ pip install conan
 
-### 安装cmake3
+### 安装cmake3(可选)
 https://centos.pkgs.org/6/epel-x86_64/cmake3-3.6.1-3.el6.x86_64.rpm.html
 
     # Download the latest epel-release rpm from
