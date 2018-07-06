@@ -141,5 +141,8 @@ These steps should work on both MacOS and Linux
 ## 迁移scl rpms包
 rpmrebuild http://rpmrebuild.sourceforge.net/
 scl-utils-20120927-27.el6_6.x86_64.rpm： http://vault.centos.org/6.6/updates/x86_64/Packages/?C=S;O=A  
+yum install -y boost-system-1.41.0-28.el6.x86_64
+yum install -y boost-thread-1.41.0-28.el6.x86_64
+
 
 
