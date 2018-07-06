@@ -117,9 +117,10 @@ These steps should work on both MacOS and Linux
    
 ### 安装devtoolset-6 with support for C++11 language features 
 
-   sudo yum install -y centos-release-scl
-   sudo yum install -y devtoolset-6-toolchain
-   echo 'source scl_source enable devtoolset-6' >> ~/.bashrc
+    sudo yum install -y centos-release-scl
+    sudo yum install -y devtoolset-6-toolchain
+    #echo 'source scl_source enable devtoolset-6' >> ~/.bashrc
+    scl enable devtoolset-6 bash
 
 # 安装GPDB
 
