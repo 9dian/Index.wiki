@@ -134,3 +134,12 @@ These steps should work on both MacOS and Linux
     psql -p 15432 postgres
     make clean
     
+# 相关技术
+在没有网络的机器编译，安装。
+## 迁移python
+
+## 迁移scl rpms包
+rpmrebuild http://rpmrebuild.sourceforge.net/
+scl-utils-20120927-27.el6_6.x86_64.rpm： http://vault.centos.org/6.6/updates/x86_64/Packages/?C=S;O=A  
+
+
