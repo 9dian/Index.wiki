@@ -130,6 +130,7 @@ These steps should work on both MacOS and Linux
     cd gpAux/gpdemo
     . /usr/local/greenplum-db/greenplum_path.sh
     export DATADIRS=/home/gpadmin/gp_cluster_demo
+    DATADIRS=/tmp/gpdb-cluster MASTER_PORT=15432 PORT_BASE=25432 make cluster
     make cluster
     psql -p 15432 postgres
     make clean
