@@ -25,14 +25,13 @@ root
 
 ### 兼容python2.6.6的yum
     [root@dev ~]$ mv /usr/bin/python /usr/bin/python2.6.6
-    [root@dev ~]$ ln -s /usr/local/bin/python2.7 /usr/bin/python
+    [root@dev ~]$ ln -s /usr/local/python/bin/python2.7 /usr/bin/python
     #修改yum文件，将第一行的#!/usr/bin/python修改成  #!/usr/bin/python2.6.6
     [root@dev ~]$ vim /usr/bin/yum
     #查看python版本，已经更新为2.7.12
     [root@dev ~]$ python -V
     # 可选
     [root@dev ~]$ bash -s 'cat >> /etc/ld.so.conf << eof
-    /usr/local/lib
     /usr/local/lib
     /usr/local/lib64
     eof'
