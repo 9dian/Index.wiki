@@ -219,13 +219,42 @@ chkconfig yum-updatesd off
 ## 非Master节点安装软件包
 gpseginstall  /home/gpadmin/addingsegs  中包含master standbymaster all segments。
 
-gpseginstall在所有机器上创建系统用户gpadmin并设置默认密码为changeme，所以配置SSH和gpadmin用户中部分操作是可选的
+gpseginstall在所有机器上创建系统用户gpadmin并设置默认密码为changeme，所以配置[配置SSH和gpadmin用户](https://github.com/qiyan9dian/Index/wiki/%E5%AE%89%E8%A3%85Greenplum%E9%9B%86%E7%BE%A4#%E9%85%8D%E7%BD%AEssh%E5%92%8Cgpadmin%E7%94%A8%E6%88%B7)中部分操作是可选的。
+<pre>
+[root@mdw greenplum-db]# gpseginstall -f hostfile_exkeys -u gpadmin -p ***
+20170830:15:25:12:003173 gpseginstall:mdw:root-[INFO]:-Installation Info:
+link_name greenplum-db
+</pre>
 
 
+## 检查系统参数
+<pre>
+[gpadmin@mdw greenplum-db]$ gpcheck -f hostfile -m mdw -s smdw
+gpcheckperf -f hostfile -r N -dsN /data > checkperf.out
+#检查网络性能
+gpcheckperf -f hostfile -r N -d /tmp > checknetwork.out
+</pre>
 
+## 安装数据库
+cp /usr/local/greenplum-db/docs/cli_help/gpconfigs/gpinitsystem_config ~
+<pre>
+gpinitsystem -c gpconfigs/gpinitsystem_config  -h onlysegs -s smdw (-S for mirror)
+</pre>
 
+## 【Tablespace & Filespace】
+* Tablespaces 允许每个节点（每台机器）使用多种文件目录或文件系统，当前所有数据都存储在默认base目录下。我们可以根据需要制定最优的物理存储方式。
 
+使用表空间的好处：
 
+1.针对数据使用频率来选择不同的存储类型
+
+2.控制某些数据库对象的 I/O 性能
+
+例如：高使用率的表可以使用SSD，以提高性能，历史数据使用SATA硬盘，频繁使用的表使用SSD盘。
+
+* Filespace（所有的存储文件系统位置的集合）可以认为是多个文件目录的集合，可以对应一个或者多个tablespace
+在GP里面tablespace必须建立在filespace上面，所以建立表空间之前，先要有指定的filespace
 
 <pre>
+
 </pre>
