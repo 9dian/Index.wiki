@@ -3,8 +3,6 @@
 <pre>
 * check and disable iptables
 * check and disable firewalld(centos7)
-* /etc/hosts
-* /etc/security/limits.conf /etc/security/limits.d/90-nproc.conf 
 
 #/sbin/chkconfig --list iptables
 #/sbin/chkconfig iptables off
