@@ -99,20 +99,26 @@ That causes it to take over the entire volume with a single partition. Actually,
 
 You could skip this step and format the entire volume with XFS. That is, you would use /dev/sdb in the example below instead of /dev/sdb1. This avoids the problem of sector alignment. In the case of a RAID array, there are no downsides worth speaking about, but I'd caution doing this on a single removable disk, since some OSes (Windows and macOS, for instance) will offer to format a partitionless hard drive for you every time you plug it in. Putting the filesystem on a partition solves this.
 
-<pre>
 Format the partition:
+
 \#mkfs.xfs -L gp-data /dev/vdb1
 
 Add the /etc/fstab entry:
+
 LABEL=somelabel    /some/mount/point    xfs     defaults   0 0
 
 Mount up!
+
 \#mount /some/mount/point
+
+<pre>
 parted /dev/vdb mklabel gpt && parted -a optimal -- /dev/vdb mkpart primary xfs 1 -1 && mkfs.xfs -L gp-data /dev/vdb1
 parted /dev/vdf mklabel gpt && parted -a optimal -- /dev/vdf mkpart primary xfs 1 -1 && mkfs.xfs -L gp-data /dev/vdf1
 parted /dev/vdg mklabel gpt && parted -a optimal -- /dev/vdg mkpart primary xfs 1 -1 && mkfs.xfs -L gp-data /dev/vdg1
 parted /dev/sda mklabel gpt && parted -a optimal -- /dev/sda mkpart primary xfs 1 -1 && mkfs.xfs -L gp-data /dev/sda1
 mount -t xfs -o nodev,noatime,nobarrier,inode64,allocsize=16m  /dev/sda1 /data
+
+/dev/vdc1            /backup/disk1                xfs        nodev,noatime,nobarrier,inode64,allocsize=16m 0 0
 </pre>
 
 ### * disk device file should have a read-ahead (blockdev) value of 16384
