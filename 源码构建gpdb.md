@@ -132,16 +132,28 @@ These steps should work on both MacOS and Linux
 
 # 安装GPDB
 
+## 构建数据库
+<pre>
+# Configure build environment to install at /usr/local/gpdb
+./configure --with-perl --with-python --with-libxml --with-gssapi --prefix=/usr/local/gpdb
 
-# Demo Cluster
+# Compile and install
+make -j8
+make -j8 install
 
-    [root@dev ~]$ cd gpAux/gpdemo
-    [root@dev gpdemo]$ . /usr/local/greenplum-db/greenplum_path.sh
+# Bring in greenplum environment into your running shell
+source /usr/local/gpdb/greenplum_path.sh
+</pre>
+
+## Demo Cluster
+
+    [gpadmin@dev ~]$ cd gpAux/gpdemo
+    [gpadmin@dev gpdemo]$ . /usr/local/greenplum-db/greenplum_path.sh
     #export DATADIRS=/home/gpadmin/gp_cluster_demo
-    [root@dev gpdemo]$ DATADIRS=/tmp/gpdb-cluster MASTER_PORT=15432 PORT_BASE=25432 make cluster
-    [root@dev gpdemo]$ make cluster
-    [root@dev gpdemo]$ psql -p 15432 postgres
-    [root@dev gpdemo]$ make clean
+    [gpadmin@dev gpdemo]$ DATADIRS=/tmp/gpdb-cluster MASTER_PORT=15432 PORT_BASE=25432 make cluster
+    [gpadmin@dev gpdemo]$ make cluster
+    [gpadmin@dev gpdemo]$ psql -p 15432 postgres
+    [gpadmin@dev gpdemo]$ make clean
     
 # 相关技术
 在没有网络的机器编译，安装。
