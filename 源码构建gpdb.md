@@ -135,13 +135,13 @@ These steps should work on both MacOS and Linux
 
 # Demo Cluster
 
-   [root@dev ~]$ cd gpAux/gpdemo
-   [root@dev gpdemo]$. /usr/local/greenplum-db/greenplum_path.sh
-   #export DATADIRS=/home/gpadmin/gp_cluster_demo
-   [root@dev gpdemo]DATADIRS=/tmp/gpdb-cluster MASTER_PORT=15432 PORT_BASE=25432 make cluster
-   [root@dev gpdemo]make cluster
-   [root@dev gpdemo]psql -p 15432 postgres
-   [root@dev gpdemo]make clean
+    [root@dev ~]$ cd gpAux/gpdemo
+    [root@dev gpdemo]$ . /usr/local/greenplum-db/greenplum_path.sh
+    #export DATADIRS=/home/gpadmin/gp_cluster_demo
+    [root@dev gpdemo]$ DATADIRS=/tmp/gpdb-cluster MASTER_PORT=15432 PORT_BASE=25432 make cluster
+    [root@dev gpdemo]$ make cluster
+    [root@dev gpdemo]$ psql -p 15432 postgres
+    [root@dev gpdemo]$ make clean
     
 # 相关技术
 在没有网络的机器编译，安装。
