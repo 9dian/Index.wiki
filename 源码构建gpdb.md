@@ -1,3 +1,5 @@
+
+
 OS: Centos6.7
 root
 
@@ -8,6 +10,7 @@ root
 ### 相关依赖包
     [root@dev /opt]$ yum groupinstall "Development Tools" -y
     [root@dev /opt]$ yum install zlib* openssl openssl-devel sqlite-devel -y
+    [root@dev /opt]$ yum install -y boost-system-1.41.0-28.el6.x86_64 boost-thread-1.41.0-28.el6.x86_64
 
 ### Python2.7.2的安装源码包
     [root@dev /opt]$ wget http://www.python.org/ftp/python/2.7.12/Python-2.7.12.tar.xz
@@ -60,6 +63,7 @@ https://centos.pkgs.org/6/epel-x86_64/cmake3-3.6.1-3.el6.x86_64.rpm.html
 ### ref mast 安装依赖，pre install orca
 
    #README.CentOS.bash (https://github.com/greenplum-db/gpdb/blob/master/README.CentOS.bash) 
+<pre>
    [root@dev ~]$  sudo yum install -y epel-release
    [root@dev ~]$  sudo yum install -y \
     apr-devel \
@@ -81,7 +85,9 @@ https://centos.pkgs.org/6/epel-x86_64/cmake3-3.6.1-3.el6.x86_64.rpm.html
     xerces-c-devel \
     zlib-devel
 
+</pre>
    #python-dependencies.txt (https://github.com/greenplum-db/gpdb/blob/master/python-dependencies.txt) 
+<pre>
    [root@dev ~]$  pip install argparse==1.2.1 \
    behave==1.2.4 \
    ecdsa==0.13 \
@@ -99,7 +105,9 @@ https://centos.pkgs.org/6/epel-x86_64/cmake3-3.6.1-3.el6.x86_64.rpm.html
    setuptools==36.6.0 \
    unittest2==0.5.1 
 
+</pre>
 ===================================================================
+
 Orca can now be installed on the local system using "make install"
 and be used as any normal system library
 
@@ -127,13 +135,13 @@ These steps should work on both MacOS and Linux
 
 # Demo Cluster
 
-    cd gpAux/gpdemo
-    . /usr/local/greenplum-db/greenplum_path.sh
-    export DATADIRS=/home/gpadmin/gp_cluster_demo
-    DATADIRS=/tmp/gpdb-cluster MASTER_PORT=15432 PORT_BASE=25432 make cluster
-    make cluster
-    psql -p 15432 postgres
-    make clean
+   [root@dev ~]$ cd gpAux/gpdemo
+   [root@dev gpdemo]$. /usr/local/greenplum-db/greenplum_path.sh
+   #export DATADIRS=/home/gpadmin/gp_cluster_demo
+   [root@dev gpdemo]DATADIRS=/tmp/gpdb-cluster MASTER_PORT=15432 PORT_BASE=25432 make cluster
+   [root@dev gpdemo]make cluster
+   [root@dev gpdemo]psql -p 15432 postgres
+   [root@dev gpdemo]make clean
     
 # 相关技术
 在没有网络的机器编译，安装。
@@ -141,9 +149,50 @@ These steps should work on both MacOS and Linux
 
 ## 迁移scl rpms包
 rpmrebuild http://rpmrebuild.sourceforge.net/
-scl-utils-20120927-27.el6_6.x86_64.rpm： http://vault.centos.org/6.6/updates/x86_64/Packages/?C=S;O=A  
-yum install -y boost-system-1.41.0-28.el6.x86_64
-yum install -y boost-thread-1.41.0-28.el6.x86_64
+
+### 使用rpmrebuild在已经安装scl环境的机器上重新生成rpm包
+
+    rpmrebuild -d .  centos-release-scl-7-3.el6.centos.noarch
+    rpmrebuild -d . centos-release-scl-rh-2-3.el6.centos.noarch
+    rpmrebuild -d . devtoolset-6-6.1-1.el6.x86_64
+    rpmrebuild -d . devtoolset-6-binutils-2.27-10.el6.1.x86_64
+    rpmrebuild -d . devtoolset-6-dwz-0.12-1.el6.x86_64
+    rpmrebuild -d . devtoolset-6-dyninst-9.2.0-4.el6.x86_64
+    rpmrebuild -d . devtoolset-6-elfutils-0.168-3.el6.x86_64
+    rpmrebuild -d . devtoolset-6-elfutils-libelf-0.168-3.el6.x86_64
+    rpmrebuild -d . devtoolset-6-elfutils-libs-0.168-3.el6.x86_64
+    rpmrebuild -d . devtoolset-6-gcc-6.3.1-3.1.el6.x86_64
+    rpmrebuild -d . devtoolset-6-gcc-c++-6.3.1-3.1.el6.x86_64
+    rpmrebuild -d . devtoolset-6-gcc-gfortran-6.3.1-3.1.el6.x86_64
+    rpmrebuild -d . devtoolset-6-gdb-7.12.1-48.el6.x86_64
+    rpmrebuild -d . devtoolset-6-libquadmath-devel-6.3.1-3.1.el6.x86_64
+    rpmrebuild -d . devtoolset-6-libstdc++-devel-6.3.1-3.1.el6.x86_64
+    rpmrebuild -d . devtoolset-6-ltrace-0.7.91-13.el6.x86_64
+    rpmrebuild -d . devtoolset-6-make-4.1-3.el6.x86_64
+    rpmrebuild -d . devtoolset-6-memstomp-0.1.5-5.el6.x86_64
+    rpmrebuild -d . devtoolset-6-oprofile-1.1.0-4.el6.x86_64
+    rpmrebuild -d . devtoolset-6-perftools-6.1-1.el6.x86_64
+    rpmrebuild -d . devtoolset-6-runtime-6.1-1.el6.x86_64
+    rpmrebuild -d . devtoolset-6-strace-4.12-3.el6.x86_64
+    rpmrebuild -d . devtoolset-6-systemtap-3.0-8s.el6.x86_64
+    rpmrebuild -d . devtoolset-6-systemtap-client-3.0-8s.el6.x86_64
+    rpmrebuild -d . devtoolset-6-systemtap-devel-3.0-8s.el6.x86_64
+    rpmrebuild -d . devtoolset-6-systemtap-runtime-3.0-8s.el6.x86_64
+    rpmrebuild -d . devtoolset-6-toolchain-6.1-1.el6.x86_64
+    rpmrebuild -d . devtoolset-6-valgrind-3.12.0-1.el6.x86_64
+    
+### 下载scl-utils-20120927-27.el6_6.x86_64.rpm
+使用rpmrebuild生成的scl-utils-201209XXX.rpm会有摘要不匹配问题。
+<pre>
+[root@11_2_smdw rpms]# rpm -Uvh scl-utils-20120927-29.el6_9.x86_64.rpm 
+Preparing...                ########################################### [100%]
+   1:scl-utils              ########################################### [100%]
+error: unpacking of archive failed on file /usr/bin/scl;5b3f0feb: cpio: Digest mismatch
+</pre>
+
+下载scl-utils-20120927-27.el6_6.x86_64.rpm： http://vault.centos.org/6.6/updates/x86_64/Packages/?C=S;O=A  
 
 
+
+   
 
