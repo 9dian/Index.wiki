@@ -1,6 +1,9 @@
 # 准备
 ## 禁用SELinux和防火墙
 <pre>
+/etc/selinux/config 
+sestatus -b
+
 * check and disable iptables
 * check and disable firewalld(centos7)
 
