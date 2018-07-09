@@ -5,9 +5,6 @@
 * check and disable firewalld(centos7)
 * /etc/hosts
 * /etc/security/limits.conf /etc/security/limits.d/90-nproc.conf 
-e.g.  mdw
-echo -e '# for gp\n* soft nofile 65536\n* hard nofile 65536\n* soft nproc 131072\n* hard nproc 131072' >> /etc/security/limits.conf
-echo -e '# for gp\n* soft nproc 131072\n* hard nproc 131072' >> /etc/security/limits.conf
 
 #/sbin/chkconfig --list iptables
 #/sbin/chkconfig iptables off
@@ -61,6 +58,11 @@ kernel.sem_next_id = -1
 * hard nofile 65536
 * soft nproc 131072
 * hard nproc 131072
+
+e.g.  mdw
+echo -e '# for gp\n* soft nofile 65536\n* hard nofile 65536\n* soft nproc 131072\n* hard nproc 131072' >> /etc/security/limits.conf
+echo -e '# for gp\n* soft nproc 131072\n* hard nproc 131072' >> /etc/security/limits.conf
+
 </pre>
 
 ## 创建XFS文件系统，挂载磁盘
