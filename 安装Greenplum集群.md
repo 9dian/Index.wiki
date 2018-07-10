@@ -135,20 +135,21 @@ echo -e '\n/sbin/blockdev --setra 16384 /dev/vda \n/sbin/blockdev --setra 16384 
 
 </pre>
 
-### * The Linux disk I/O scheduler for disk access supports different policies, such as CFQ, AS, and deadline.
-The deadline scheduler option is recommended.
+### The Linux disk I/O scheduler for disk access supports different policies, such as CFQ, AS, and deadline.
+* The deadline scheduler option is recommended.
+<pre>
+cat  /sys/block/vd{a,b,c,d}/queue/scheduler
+echo deadline > /sys/block/vd{a,b,c,d}/queue/scheduler
+</pre>
 
-echo deadline > /sys/block/sbd/queue/scheduler
-
-cat /sys/block/vd{a,b}/queue/scheduler
-
- /boot/grub/grub.conf 
-elevator=deadline
+* /boot/grub/grub.conf 
+  elevator=deadline
 
 * Disable Transparent Huge Pages (THP).
   /boot/grub/grub.conf  transparent_hugepage=never 
-
+<pre>
 cat /sys/kernel/mm/*transparent_hugepage/enabled
+</pre>
 <pre>
 sed -e 's|kernel \/boot\/vmlinuz-2.6.32-696.6.3.el6.x86_64 ro root=\/dev\/vda1 console=ttyS0 console=tty0 printk.time=1 panic=5 rd_NO_LUKS  KEYBOARDTYPE=pc KEYTABLE=us LANG=C rd_NO_MD SYSFONT=latarcyrheb-sun16 rd_NO_LVM crashkernel=auto   rd_NO_DM|kernel \/boot\/vmlinuz-2.6.32-696.6.3.el6.x86_64 ro root=\/dev\/vda1 elevator=deadline console=ttyS0 console=tty0 printk.time=1 panic=5 rd_NO_LUKS  KEYBOARDTYPE=pc KEYTABLE=us LANG=C rd_NO_MD SYSFONT=latarcyrheb-sun16 rd_NO_LVM crashkernel=auto   rd_NO_DM transparent_hugepage=never|' /boot/grub/grub.conf.bak > /boot/grub/grub.conf
 
