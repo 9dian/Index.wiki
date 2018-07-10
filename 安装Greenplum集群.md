@@ -129,9 +129,10 @@ mount -t xfs -o nodev,noatime,nobarrier,inode64,allocsize=16m  /dev/sda1 /data
 /sbin/blockdev --setra 16384 /dev/sda
 /sbin/blockdev --setra 16384 /dev/sdb (in /etc/rc.local)
 
-echo -e '/sbin/blockdev --setra 16384 /dev/vda\n/sbin/blockdev --setra 16384 /dev/vdb' >> /etc/rc.local
-echo -e '/sbin/blockdev --setra 16384 /dev/sda \n/sbin/blockdev --setra 16384 /dev/sdb \n/sbin/blockdev --setra 16384 /dev/sdc \n/sbin/blockdev --setra 16384 /dev/sdd \n/sbin/blockdev --setra 16384 /dev/sde \n/sbin/blockdev --setra 16384 /dev/sdf \n/sbin/blockdev --setra 16384 /dev/sdg \n/sbin/blockdev --setra 16384 /dev/sdh \n/sbin/blockdev --setra 16384 /dev/sdi' >> /etc/rc.local 
-echo -e '\n/sbin/blockdev --setra 16384 /dev/sdf \n/sbin/blockdev --setra 16384 /dev/sdg\n'
+echo -e '/sbin/blockdev --setra 16384 /dev/sda\n/sbin/blockdev --setra 16384 /dev/sdb' >> /etc/rc.local
+
+echo -e '\n/sbin/blockdev --setra 16384 /dev/vda \n/sbin/blockdev --setra 16384 /dev/vdb \n/sbin/blockdev --setra 16384 /dev/vdc \n/sbin/blockdev --setra 16384 /dev/vdd \n/sbin/blockdev --setra 16384 /dev/vde' >> /etc/rc.local 
+
 </pre>
 
 ### * The Linux disk I/O scheduler for disk access supports different policies, such as CFQ, AS, and deadline.
