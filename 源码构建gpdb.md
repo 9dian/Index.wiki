@@ -10,7 +10,7 @@ root
 ### 相关依赖包
     [root@dev /opt]$ yum groupinstall "Development Tools" -y
     [root@dev /opt]$ yum install zlib* openssl openssl-devel sqlite-devel -y
-    [root@dev /opt]$ yum install -y boost-system-1.41.0-28.el6.x86_64 boost-thread-1.41.0-28.el6.x86_64
+    [root@dev /opt]$ yum install -y boost-system-1.41.0-28.el6.x86_64 boost-thread-1.41.0-28.el6.x86_64 policycoreutils-python 
 
 ### Python2.7.2的安装源码包
     [root@dev /opt]$ wget http://www.python.org/ftp/python/2.7.12/Python-2.7.12.tar.xz
