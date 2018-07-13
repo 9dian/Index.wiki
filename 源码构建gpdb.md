@@ -47,6 +47,9 @@ root
     [root@dev ~]$ pip -V
 
 https://github.com/greenplum-db/gpdb/tree/5X_STABLE
+
+https://github.com/greenplum-db/gpdb/tree/5.9.0
+
 ### 安装依赖的python模块
     [root@dev ~]$ pip install conan
 
