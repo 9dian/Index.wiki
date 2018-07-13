@@ -1,4 +1,4 @@
-# 通过执行计划
+# 通过Explain
 
 ## Hash join VS Nested join
 示例表结构
