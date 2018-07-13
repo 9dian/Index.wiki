@@ -1,5 +1,4 @@
-Welcome to the hello-world wiki!
-
+# MISC
 ## Some tips
 
 <pre>
