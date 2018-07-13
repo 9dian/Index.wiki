@@ -181,8 +181,8 @@ title CentOS 6 (2.6.32-573.el6.x86_64)
  groupadd -g 560 gpmon
  useradd -u 550 -g gpadmin -m -s /bin/bash gpadmin
  useradd -u 560 -g gpmon -m -s /bin/bash gpmon
- echo 'P@word-2017Q4' | passwd gpadmin --stdin
- echo 'P@word-201710' | passwd gpmon --stdin
+ echo 'P*****-2***Q4' | passwd gpadmin --stdin
+ echo 'P*****-2***10' | passwd gpmon --stdin
  chown -R gpadmin:gpadmin /data
 
 </pre>
