@@ -266,6 +266,12 @@ gpinitsystem -c gpconfigs/gpinitsystem_config  -h onlysegs -s smdw (-S for mirro
 * Filespace（所有的存储文件系统位置的集合）可以认为是多个文件目录的集合，可以对应一个或者多个tablespace
 在GP里面tablespace必须建立在filespace上面，所以建立表空间之前，先要有指定的filespace
 
+
+psql -d payment -f /usr/local/greenplum-db/share/postgresql/contrib/dblink.sql
+
+psql -f /usr/local/greenplum-db/share/postgresql/cdb_init.d/gp_toolkit.sql
+
+
 <pre>
 
 </pre>
