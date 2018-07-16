@@ -267,9 +267,20 @@ gpinitsystem -c gpconfigs/gpinitsystem_config  -h onlysegs -s smdw (-S for mirro
 在GP里面tablespace必须建立在filespace上面，所以建立表空间之前，先要有指定的filespace
 
 
-psql -d payment -f /usr/local/greenplum-db/share/postgresql/contrib/dblink.sql
+# 附加功能
 
+##扩展
+### dblink
+psql -d payment -f /usr/local/greenplum-db/share/postgresql/contrib/dblink.sql
+### gp_toolkit
 psql -f /usr/local/greenplum-db/share/postgresql/cdb_init.d/gp_toolkit.sql
+
+## 配置类
+### 递归查询
+<pre>
+export PGPORT=15432
+gpconfig -c gp_recursive_cte_prototype -v on --skipvalidation
+</pre>
 
 
 <pre>
