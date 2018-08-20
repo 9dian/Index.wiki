@@ -165,6 +165,8 @@ source /usr/local/gpdb/greenplum_path.sh
 ## 迁移scl rpms包
 rpmrebuild http://rpmrebuild.sourceforge.net/
 
+yum install rpmrebuild
+
 ### 使用rpmrebuild在已经安装scl环境的机器上重新生成rpm包
 
     rpmrebuild -d .  centos-release-scl-7-3.el6.centos.noarch
