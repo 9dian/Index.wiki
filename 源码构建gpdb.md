@@ -16,8 +16,8 @@ root
     [root@dev /opt]$ wget http://www.python.org/ftp/python/2.7.12/Python-2.7.12.tar.xz
     [root@dev /opt]$ mv Python-2.7.12.tar.xz /usr/local
     [root@dev local]$ cd /usr/local
-    [root@dev local]$ unxz Python-2.7.10.tar.xz
-    [root@dev local]$ tar -vxf Python-2.7.10.tar
+    [root@dev local]$ unxz Python-2.7.12.tar.xz
+    [root@dev local]$ tar -vxf Python-2.7.12.tar
 
 ### 配置编译安装python2.7.12
     [root@dev /Python-2.7.12]$ ./configure --prefix=/usr/local/python --enable-shared --enable-loadable-sqlite-extensions --with-zlib
