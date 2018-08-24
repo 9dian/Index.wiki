@@ -69,8 +69,8 @@ echo -e '# for gp\n* soft nproc 131072\n* hard nproc 131072' >> /etc/security/li
 ## 创建XFS文件系统，挂载磁盘
 <pre>
 * /etc/fstab
-/dev/data /data xfs nodev,noatime,nobarrier,inode64 0 0
-/dev/vdb1            /data                xfs        nodev,noatime,nobarrier,inode64,allocsize=16m 0 0
+#...
+/dev/vdb1 /data xfs nodev,noatime,nobarrier,inode64,allocsize=16m 0 0
 
 echo -e '\n/dev/vdb1            /storage/disk1                xfs        nodev,noatime,nobarrier,inode64 0 0 \n/dev/vdc1            /storage/disk2                xfs        nodev,noatime,nobarrier,inode64 0 0 \n/dev/vdd1            /storage/disk3                xfs        nodev,noatime,nobarrier,inode64 0 0 \n/dev/vde1            /storage/disk4                xfs        nodev,noatime,nobarrier,inode64 0 0 \n/dev/vdf1            /storage/disk5                xfs        nodev,noatime,nobarrier,inode64 0 0 \n/dev/vdg1            /storage/disk6                xfs        nodev,noatime,nobarrier,inode64 0 0 \n \n/dev/vdh1            /fastdisk/ssd1                xfs        nodev,noatime,nobarrier,inode64 0 0 \n/dev/vdi1            /fastdisk/ssd2                xfs        nodev,noatime,nobarrier,inode64 0 0' >> /etc/fstab
 
@@ -121,7 +121,7 @@ mount -t xfs -o nodev,noatime,nobarrier,inode64,allocsize=16m  /dev/sda1 /data
 /dev/vdc1            /backup/disk1                xfs        nodev,noatime,nobarrier,inode64,allocsize=16m 0 0
 </pre>
 
-### * disk device file should have a read-ahead (blockdev) value of 16384
+### disk device file should have a read-ahead (blockdev) value of 16384
 <pre>
 </pre>
 
@@ -269,7 +269,7 @@ gpinitsystem -c gpconfigs/gpinitsystem_config  -h onlysegs -s smdw (-S for mirro
 
 # 附加功能
 
-##扩展
+## 扩展
 ### dblink
 psql -d payment -f /usr/local/greenplum-db/share/postgresql/contrib/dblink.sql
 ### gp_toolkit
@@ -280,9 +280,4 @@ psql -f /usr/local/greenplum-db/share/postgresql/cdb_init.d/gp_toolkit.sql
 <pre>
 export PGPORT=15432
 gpconfig -c gp_recursive_cte_prototype -v on --skipvalidation
-</pre>
-
-
-<pre>
-
 </pre>
