@@ -170,10 +170,19 @@ dpkg -S</td>
 
 # sed
 ## 匹配换行符
-<pre>
+
+`
+sed -i -e ':a' -e 'N' -e '$!ba' -e 's#trans-log-table>\n\s\+<connection />\n\s\+<schema />\n\s\+<table />\n#trans-log-table> <connection>payment_dwh</connection> <schema>public</schema> <table>audit_trans_log</table>#g' 
+ -e s'#channel-log-table>\n\s\+<connection />\n\s\+<schema />\n\s\+<table />\n#channel-log-table> <connection>payment_dwh</connection> <schema>public</schema> <table>audit_channel_log</table>#g'
+ -e s'#job-log-table>\n\s\+<connection />\n\s\+<schema />\n\s\+<table />\n#job-log-table> <connection>payment_dwh</connection> <schema>public</schema> <table>audit_job_log</table> #g' 
+ -e s'#jobentry-log-table>\n\s\+<connection />\n\s\+<schema />\n\s\+<table />\n#jobentry-log-table> <connection>payment_dwh</connection> <schema>public</schema> <table>audit_job_entry_log</table>#g' 
+  load_dim_payer\ -\ 副本.ktr  | grep xxx
+`
+
+
 sed -i -e ':a' -e 'N' -e '$!ba' -e 's#trans-log-table>\n\s\+<connection />\n\s\+<schema />\n\s\+<table />\n#trans-log-table> <connection>payment_dwh</connection> <schema>public</schema> <table>audit_trans_log</table>#g' \
  -e s'#channel-log-table>\n\s\+<connection />\n\s\+<schema />\n\s\+<table />\n#channel-log-table> <connection>payment_dwh</connection> <schema>public</schema> <table>audit_channel_log</table>#g' \
  -e s'#job-log-table>\n\s\+<connection />\n\s\+<schema />\n\s\+<table />\n#job-log-table> <connection>payment_dwh</connection> <schema>public</schema> <table>audit_job_log</table> #g' \
  -e s'#jobentry-log-table>\n\s\+<connection />\n\s\+<schema />\n\s\+<table />\n#jobentry-log-table> <connection>payment_dwh</connection> <schema>public</schema> <table>audit_job_entry_log</table>#g' \
   load_dim_payer\ -\ 副本.ktr  | grep xxx
-</pre>
+
