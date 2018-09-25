@@ -1,4 +1,9 @@
 # MISC
+
+## Maven
+
+mvn archetype:generate -DarchetypeCatalog=internal
+
 ## Some tips
 
 <pre>
