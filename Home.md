@@ -58,7 +58,6 @@ mvn archetype:generate -DarchetypeCatalog=internal
     
     </build>
 
-
 ## Some tips
 
 <pre>
