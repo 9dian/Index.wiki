@@ -1,3 +1,7 @@
+https://www.binarytides.com/remote-ubuntu-desktop-via-vnc/
+
+
+
 its name is vnc4server while previous named as vino-server.
 
 1.first install the server:
