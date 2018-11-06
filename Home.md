@@ -2,6 +2,17 @@
 
 ## Maven
 
+maven在pom文件里引用本地jar
+
+    <dependency> 
+        <groupId>org.apache</groupId> 
+        <artifactId>common</artifactId> 
+        <version>3.1</version> 
+        <scope>system</scope> 
+        <systemPath>d:/apacheXXX-common.jar</systemPath> 
+    </dependency>
+
+
 mvn archetype:generate -DarchetypeCatalog=internal
 
 
