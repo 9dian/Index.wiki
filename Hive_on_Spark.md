@@ -8,6 +8,7 @@ set mapreduce.map.java.opts=-Xmx1524m;
 set mapreduce.reduce.java.opts=-Xmx8192m;
 </pre>
 spark2_on_yarn
+
 spark-submit --class org.apache.spark.examples.SparkPi --master yarn /opt/cloudera/parcels/CDH-5.12.1-1.cdh5.12.1.p0.3/jars/spark-examples-1.6.0-cdh5.12.1-hadoop2.6.0-cdh5.12.1.jar
 
 <pre>
