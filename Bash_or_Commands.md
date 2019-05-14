@@ -24,3 +24,10 @@ hello world!
 + echo -n world
 + set +x
 </pre>
+
+## GPU/CPU/TPU
+<pre>
+ lshw -C display
+ lshw -numeric -C display
+</pre>
+
