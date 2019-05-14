@@ -1,12 +1,3 @@
---hiveconf hive.root.logger=debug,console
-<pre>
-set io.sort.mb=512;
-set hive.exec.compress.intermediate=true;
-set mapreduce.map.memory.mb=2048;
-set mapreduce.reduce.memory.mb=10240;
-set mapreduce.map.java.opts=-Xmx1524m;
-set mapreduce.reduce.java.opts=-Xmx8192m;
-</pre>
 
 ## spark2_on_yarn
 
@@ -38,7 +29,16 @@ AM3：mapreduce.map.java.opts 运行map任务的jvm参数，如-Xmx，-Xms等选
 
 AM4：mapreduce.reduce.java.opts 运行reduce任务的jvm参数，如-Xmx，-Xms等选项
 
-注：这两个值应该在AM1和AM2之间
+
+--hiveconf hive.root.logger=debug,console
+<pre>
+set io.sort.mb=512;
+set hive.exec.compress.intermediate=true;
+set mapreduce.map.memory.mb=2048;
+set mapreduce.reduce.memory.mb=10240;
+set mapreduce.map.java.opts=-Xmx1524m;
+set mapreduce.reduce.java.opts=-Xmx8192m;
+</pre>
 
 spark-submit --class org.apache.spark.examples.SparkPi --master yarn /opt/cloudera/parcels/CDH-5.12.1-1.cdh5.12.1.p0.3/jars/spark-examples-1.6.0-cdh5.12.1-hadoop2.6.0-cdh5.12.1.jar
 
