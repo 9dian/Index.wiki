@@ -15,7 +15,7 @@ spark-submit --class org.apache.spark.examples.SparkPi --master yarn /opt/cloude
 set hive.execution.engine=spark;
 set hive.prewarm.enabled=true;
 set spark.dynamicAllocation.enabled=true;
-# set spark.executor.instances=???
+# set spark.executor.instances=???;
 # set spark.dynamicAllocation.initialExecutors=?; # if spark.executor.instances > initialExecutors then use initialExecutors
 set yarn.nodemanager.resource.cpu-vcores=28;
 set yarn.nodemanager.resource.memory-mb=102400;
