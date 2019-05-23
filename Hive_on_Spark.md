@@ -77,6 +77,13 @@ hive> set spark.yarn.driver.memoryOverhead;
 spark.yarn.driver.memoryOverhead=1228
 </pre>
 
+
+# Impala 
+## impala-shell
+<pre>
+set mem_limit=20g
+</pre>
+
 # Hive CTE 
 ## Create table
 <pre>
