@@ -12,9 +12,52 @@ maven在pom文件里引用本地jar
         <systemPath>d:/apacheXXX-common.jar</systemPath> 
     </dependency>
 
-
 mvn archetype:generate -DarchetypeCatalog=internal
 
+<pre>
+mvn deploy:deploy-file \
+    -DgroupId=com.yourname.jgoodies \
+    -DartifactId=jgoodies-forms \
+    -Dversion=1.50 \
+    -Dfile=/path/to/jgoodies-1.50.jar \
+    -Dpackaging=jar \
+    -Durl=file://path/to/your/local/repository 
+	
+mvn install:install-file \
+    -DgroupId=org.python \
+    -DartifactId=jython-standalone \
+    -Dversion=2.7.1 \
+    -Dfile=/home/ubuntu/Downloads/jython-standalone-2.7.1.jar \
+    -Dpackaging=jar \
+#    -Durl=/home/ubuntu/.m2/repository/ 
+
+For the sources:
+
+mvn deploy:deploy-file \
+    -DgroupId=com.yourname.jgoodies \
+    -DartifactId=jgoodies-forms \
+    -Dversion=1.50 \
+    -Dfile=/path/to/jgoodies-sources.jar \
+    -Dpackaging=jar \
+    -Durl=file://path/to/your/local/repository \
+    -Dclassifier=sources
+
+For the javadoc:
+
+mvn deploy:deploy-file \
+    -DgroupId=com.yourname.jgoodies \
+    -DartifactId=jgoodies-forms \
+    -Dversion=1.50 \
+    -Dfile=/path/to/jgoodies-javadoc.jar \
+    -Dpackaging=jar \
+    -Durl=file://path/to/your/local/repository \
+    -Dclassifier=javadoc
+
+Note that this will generate a standard POM, so you won't have the dependencies of 
+
+JGoodies (if any) pulled automatically but have to specify them manually in your project.
+
+</pre>
 
 修改tomcat下conf目录下tomcat-users.xml
 
