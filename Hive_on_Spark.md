@@ -76,3 +76,65 @@ spark.driver.memory=11596411699
 hive> set spark.yarn.driver.memoryOverhead;
 spark.yarn.driver.memoryOverhead=1228
 </pre>
+
+# Hive CTE 
+## Create table
+<pre>
+create table ac.ac_hf_1m_continuous stored as parquet as 
+with t_hf_runafteron as (
+  select tn.appliance_id, tn.dt, hf.sampling_time, hf.run_time, hf.on_off_flag from tmp.tnext tn 
+  inner join (
+    select appliance_id, on_off_flag, sampling_time, run_time from (
+      SELECT appliance_id, on_off_flag, sampling_time, lead(sampling_time, 1) over(PARTITION BY appliance_id order by sampling_time) run_time
+      from ac.ac_hf_interval1m
+      where on_off_flag <> 1 or on_off_flag is null
+    ) t where run_time is not null and unix_timestamp(cast(run_time as string), 'yyyyMMddHHmmss') - unix_timestamp(cast(sampling_time as string), 'yyyyMMddHHmmss') < 300 
+  ) hf on tn.appliance_id = hf.appliance_id  and hf.run_time is not null and unix_timestamp(cast(hf.run_time as string), 'yyyyMMddHHmmss') - unix_timestamp(cast(hf.sampling_time as string), 'yyyyMMddHHmmss') < 300 
+  where ( hf.on_off_flag <> 1 or hf.on_off_flag is null ) and tn.dt < hf.sampling_time and hf.sampling_time < tn.dt_next 
+  and hf.run_time is not null and unix_timestamp(cast(hf.run_time as string), 'yyyyMMddHHmmss') - unix_timestamp(cast(hf.sampling_time as string), 'yyyyMMddHHmmss') < 300 
+  and (unix_timestamp(cast(tn.dt_next as string), 'yyyyMMddHHmmss') - unix_timestamp(cast(tn.dt as string), 'yyyyMMddHHmmss') <= 60*60*24 and tn.dt_next is not null)
+)
+,
+t_hf_onandrun as (
+  select hfr.appliance_id, hfr.dt, hfr.sampling_time, hfr.run_time, 1 on_off_flag from (
+    select appliance_id, dt, dt sampling_time, sampling_time run_time,
+      row_number() over(partition by appliance_id, dt order by sampling_time) as row_num, 
+      count(sampling_time) over (partition by appliance_id, dt) as cnt
+    from t_hf_runafteron where unix_timestamp(cast(sampling_time as string), 'yyyyMMddHHmmss') - unix_timestamp(cast(dt as string), 'yyyyMMddHHmmss') < 300
+  ) hfr where row_num = 1
+  union all
+  select appliance_id, dt, sampling_time, run_time, on_off_flag from 
+  t_hf_runafteron where unix_timestamp(cast(sampling_time as string), 'yyyyMMddHHmmss') - unix_timestamp(cast(dt as string), 'yyyyMMddHHmmss') < 300
+)
+,
+t_hf_onandrun_rnk as (
+  select appliance_id, dt, sampling_time, run_time, on_off_flag, dense_rank() over(partition by appliance_id order by dt) as applicance_seqno from t_hf_onandrun
+  order by appliance_id, dt, sampling_time 
+)
+
+select hfi.ac_type, hfi.appliance_id, hfo.applicance_seqno appliance_seqno, unix_timestamp(cast(hfi.sampling_time as string), 'yyyyMMddHHmmss') dt, 
+hfi.sampling_time, hfi.on_off, hfi.on_off_flag, hfi.tset, hfi.tset_flag, hfi.mode, hfi.mode_flag, hfi.wind_speed, hfi.wind_speed_flag, hfi.tin, hfi.tin_flag, hfi.tout, hfi.tout_flag
+from ac.ac_hf_interval1m hfi inner join t_hf_onandrun_rnk hfo on hfi.appliance_id = hfo.appliance_id and hfi.sampling_time = hfo.sampling_time 
+where hfo.applicance_seqno is not null
+order by hfi.appliance_id, hfi.sampling_time, hfo.applicance_seqno
+;
+
+-- end 高频数据 cte
+</pre>
+
+## insert 
+<pre>
+-- CTE insert example:
+with t1 as (
+  select * from (
+    select appliance_id, dt, dt sampling_time from tmp.tnext tn where exists (
+      select 1 from t_hf_runafteron hfr where hfr.appliance_id = tn.appliance_id and hfr.dt = tn.dt )
+    union all
+    select appliance_id, dt, sampling_time from t_hf_runafteron
+  ) t order by appliance_id, dt, sampling_time 
+)
+from t1
+insert overwrite table tmp.t_hf_onandrun
+from *;
+  
+</pre>
