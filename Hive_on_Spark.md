@@ -77,8 +77,8 @@ hive> set spark.yarn.driver.memoryOverhead;
 spark.yarn.driver.memoryOverhead=1228
 </pre>
 
-## 
-<pre> Hive partition 
+## Hive partition 
+<pre> 
 SET hive.exec.dynamic.partition.mode=nonstrict;
 
 CREATE TABLE T (key int, value string) 
