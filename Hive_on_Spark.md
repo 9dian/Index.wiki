@@ -156,5 +156,19 @@ with t1 as (
 from t1
 insert overwrite table tmp.t_hf_onandrun
 from *;
-  
+
+with t0 as (
+select appliance_id, dt, tset, run_status, sleep, tin, tout, humidity, light_ad from ac.a0_concat_a1 t 
+where t.year_month =201806 and (t.light_ad > 50 or (light_ad > 0 and light_ad <= 20))
+)
+insert into tmp.sleep_c1 partition (year_month = 201806)
+select * from (
+  select t1.appliance_id, t1.dt, t1.tset, t1.tin, t1.light_ad, t2.dt dt2, t2.tset tset2, t2.tin tin2, t2.light_ad strong_lightad,
+  first_value(t2.dt) over (partition by t1.appliance_id, t1.dt order by t2.dt desc) dt_pgt1h
+  from t0 t1, t0 t2
+  where t1.appliance_id = t2.appliance_id and t2.dt <= t1.dt - 3601000 and t2.dt > t1.dt - 7202000
+    and t2.light_ad > 50 and (t1.light_ad>0 and t1.light_ad <= 20)
+) tt where dt2 = dt_pgt1h 
+;
+
 </pre>
