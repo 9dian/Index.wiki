@@ -77,6 +77,19 @@ hive> set spark.yarn.driver.memoryOverhead;
 spark.yarn.driver.memoryOverhead=1228
 </pre>
 
+## 
+<pre> Hive partition 
+SET hive.exec.dynamic.partition.mode=nonstrict;
+
+CREATE TABLE T (key int, value string) 
+PARTITIONED BY (ds string, hr int);
+
+INSERT OVERWRITE TABLE T PARTITION(ds, hr) 
+SELECT key, value, ds, hr+1 AS hr 
+   FROM srcpart 
+   WHERE ds is not null 
+   And hr>10;
+</pre>
 
 # Impala 
 ## impala-shell
