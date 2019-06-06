@@ -1,6 +1,6 @@
 env: http://10.133.229.35:8080 
 
-zeppelin-0.8.1-bin-all war
+zeppelin-0.8.1-bin-all war, ref: http://kshitish-bigdata.blogspot.com/2016/02/hive-jdbc-connection-and-jar-file-errors.html 
 
 点击右上角账号名，如：“anonymous”，选择下拉菜单中的interpreter，创建基于JDBC的MySQL、hive、Postgresql等interpreter。
 
