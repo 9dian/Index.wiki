@@ -1,14 +1,16 @@
 # 在 Linux 上安装并运行 Jupyter
 ## 安装 Python 和 pip：
 <pre>
-sudo apt-get install python-dev python-pip
+sudo apt-get install python3-dev python3-pip 
+sudo apt install python3-virtualenv
 </pre>
 
 ## 在新目录中设置虚拟环境（这里我们称之为 mlcc-exercises）：
 <pre>
 mkdir mlcc-exercises
 cd mlcc-exercises
-virtualenv --no-site-package jupyter-env
+virtualenv --no-site-package jupyter-env -p /usr/bin/python3
+#  python3 -m virtualenv --no-site-package jupyter-env -p /usr/bin/python3
 </pre>
 
 ## 设置并运行 Jupyter。
