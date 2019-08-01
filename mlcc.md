@@ -29,4 +29,5 @@ pip install -i https://pypi.tuna.tsinghua.edu.cn/simple --ignore-installed --upg
 jupyter notebook
 <pre>
 ubuntu@dev01:/sandbox/mlcc-exercises_zh-CN$ jupyter notebook --ip=10.133.229.46 --notebook-dir=../mlcc-exercises_zh-CN
+# jupyter notebook --ip=10.133.229.34 --notebook-dir=../mlcc_cn
 </pre>
