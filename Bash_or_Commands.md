@@ -31,3 +31,13 @@ hello world!
  lshw -numeric -C display
 </pre>
 
+# VIM
+### Java变量名 to SQL字段名
+
+`:%s/\<\u\|\l\u/\= join(split(tolower(submatch(0)), '\zs'), '_')/gc`
+
+or 不是以大写字母开头
+
+`:%s/\l\u/\= join(split(tolower(submatch(0)), '\zs'), '_')/gc` 
+
+
