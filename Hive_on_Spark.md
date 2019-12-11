@@ -1,3 +1,35 @@
+## Hive
+### 参数调整
+
+`set mapreduce.job.queuename=long_running;`
+`set io.sort.mb=512;`
+`set hive.exec.compress.intermediate=true;`
+`set mapreduce.map.memory.mb=4096;`
+`set mapreduce.reduce.memory.mb=20480;`
+`set mapreduce.map.java.opts=-Xmx3048m;`
+`set mapreduce.reduce.java.opts=-Xmx16384m;`
+`set hive.auto.convert.join=false;`
+
+`set hive.execution.engine;`
+
+解决如下问题
+<pre>
+Task with the most failures(4):
+-----
+Task ID:
+  task_1525335504172_17955_m_000000
+
+URL:
+  http://mrpl101:8088/taskdetails.jsp?jobid=job_1525335504172_17955&tipid=task_1525335504172_17955_m_000000
+-----
+Diagnostic Messages for this Task:
+Error: GC overhead limit exceeded
+
+FAILED: Execution Error, return code 2 from org.apache.hadoop.hive.ql.exec.mr.MapRedTask
+MapReduce Jobs Launched:
+
+
+</pre>
 
 ## spark2_on_yarn
 
