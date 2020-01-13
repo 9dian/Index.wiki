@@ -43,8 +43,13 @@ ORDER BY c.relname;
 
 网络及带宽工具
 nload
+
 nethogs
+
 iperf -s -w 32768
+
 iperf -c server-host -w 1m -P 10 -i 10 -t 30
+
+监控工具： dstat
 
 4TB 7.2K RPM NLSAS 512n 3.5英寸热插拔硬盘
