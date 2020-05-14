@@ -33,6 +33,33 @@ MapReduce Jobs Launched:
 
 ## spark2_on_yarn
 
+ 
+NameNode HDFS master节点进程，管理文件系统元数据（metadata）。
+DataNode Daemons 进程是HDFS的slave节点（daemon），管理文件系统元数据（metadata）。
+
+ResourceManager 复杂给集群中的应用分配计算资源，资源的分配单元是是预定义的CPU核心和内存的组合称为容器（containers）。
+容器份额（分配），可以在集群中配置最小、最大阈值。
+ResourceManager跟踪应用结束并释放其资源时的可用容量，也会跟踪应用运行时的状态。
+
+NodeManager Daemons 
+YARN后台进程的slave节点，管理slave节点主机上的容器。
+容器执行一个应用的任务，任务运行于NodeManager进程所在主机的容器中。
+大多数容器只是简单的运行任务，但ApplicationMaster（特殊容器）还复杂一些针对应用的其他责任。
+
+Running an Application on YARN
+YARN schedules and orchestrates applications and tasks in Hadoop. When tasks to
+be run require data from HDFS, YARN will attempt to schedule these tasks on the
+node where the data resides, applying the concept of data locality discussed
+previously.
+YARN的设计将一个应用的负载分布到多个NodeManager（工作器后台进程或进程）.
+NodeManagers是执行任务s（一个应用的全集）的工作器or代理人
+ResourceManager（A YARN daemon）负责指定一个ApplicationMaster，作为管理应用执行和状态的代理进程
+ResourceManager（the YARN master node process）跟踪NodeManagers的可用资源，如CPU和内存。
+计算和内存资源按照称作容器的处理单元被送给（分配）给应用
+
+PS： In Hadoop or YARN 术语, an application or job就是一整套任务（独立的工作单元）,如：Map任务。
+ Figure 6.6 
+
 关于Yarn内存分配与管理，主要涉及到了ResourceManage、ApplicationMatser、NodeManager这几个概念，相关的优化也要紧紧围绕着这几方面来开展。这里还有一个Container的概念，现在可以先把它理解为运行map/reduce task的容器，后面有详细介绍。
 
 ### ResourceManager的内存资源配置, 配置的是资源调度相关
@@ -135,6 +162,7 @@ set mem_limit=20g
 解决方案1： 
 impala启动时加 -use_local_tz_for_unix_timestamp_conversions=true。 
 在cdh里面，impala->配置->mpala Daemo ->Impala Daemon 命令行参数高级配置代码段（安全阀） 加 -use_local_tz_for_unix_timestamp_conversions=true
+
 
 
 # Hive CTE 
