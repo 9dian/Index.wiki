@@ -40,4 +40,5 @@ or 不是以大写字母开头
 
 `:%s/\l\u/\= join(split(tolower(submatch(0)), '\zs'), '_')/gc` 
 
-
+### reverse the order of lines in a file
+:g/^/m0
