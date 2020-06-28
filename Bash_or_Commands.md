@@ -40,5 +40,8 @@ or 不是以大写字母开头
 
 `:%s/\l\u/\= join(split(tolower(submatch(0)), '\zs'), '_')/gc` 
 
+### SQL/json字段名 to Java变量名
+%s#_\l#\= toupper(split(submatch(0), '_')[0])#g
+
 ### reverse the order of lines in a file
 :g/^/m0
