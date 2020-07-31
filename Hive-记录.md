@@ -105,7 +105,12 @@ alter table table_name change column complete_status complete_status string；
 
 使用alter table语句更新变结构时，由于默认更行现有表结构，对历史分区表元数据无改动，导致原有分区变数据，新字段为null，
 
-![](https://img-blog.csdnimg.cn/20190123164205548.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L2dpdGh1Yl9senQ=,size_16,color_FFFFFF,t_70)
+```
+    bottom_tab_name    top_tab_name
+1    NULL               热门
+2    NULL               recommendation
+3    NULL               hot
+```
 
 重新更新历史分区表也无动于衷，没有效果。
 
@@ -117,13 +122,13 @@ alter table table_name partition(p='20190101') change column complete_status co
 
 通过添加partition一个一个分区修改 ，
 
-hive 1.1.0后可以使用cascoda，在alter table语句后添加cascoda关键字执行，一劳永逸。
+hive 1.1.0后可以使用cascoda，在alter table语句后添加cascade关键字执行，一劳永逸。
 
 注意：CASCADE命令更改表更改列将更改表元数据的列，并将相同的更改级联到所有分区元数据
 
-alter table table_name add  columns(location_id string) cascoda|restrict；
+alter table table_name add  columns(location_id string) cascade|restrict；
 
-alter table table_name change column complete_status complete_status string cascoda|restrict；
+alter table table_name change column complete_status complete_status string cascade|restrict；
 
 官方解释：
 
