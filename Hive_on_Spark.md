@@ -31,9 +31,60 @@ MapReduce Jobs Launched:
 
 </pre>
 
-## spark2_on_yarn
+
+## Notes 
+
+
+ApplicationMaster 
+mapreduce.map.memory.mb
+mapreduce.reduce.memeory.mb
 
  
+NameNode HDFS master节点进程，管理文件系统元数据（metadata）。
+DataNode Daemons 进程是HDFS的slave节点（daemon），管理文件系统元数据（metadata）。
+
+ResourceManager 复杂给集群中的应用分配计算资源，资源的分配单元是是预定义的CPU核心和内存的组合称为容器（containers）。
+容器份额（分配），可以在集群中配置最小、最大阈值。
+ResourceManager跟踪应用结束并释放其资源时的可用容量，也会跟踪应用运行时的状态。
+
+NodeManager Daemons 
+YARN后台进程的slave节点，管理slave节点主机上的容器。
+容器执行一个应用的任务，任务运行于NodeManager进程所在主机的容器中。
+大多数容器只是简单的运行任务，但ApplicationMaster（特殊容器）还复杂一些针对应用的其他责任。
+
+Running an Application on YARN
+YARN schedules and orchestrates applications and tasks in Hadoop. When tasks to
+be run require data from HDFS, YARN will attempt to schedule these tasks on the
+node where the data resides, applying the concept of data locality discussed
+previously.
+YARN的设计将一个应用的负载分布到多个NodeManager（工作器后台进程或进程）.
+NodeManagers是执行任务s（一个应用的全集）的工作器or代理人
+ResourceManager（A YARN daemon）负责指定一个ApplicationMaster，作为管理应用执行和状态的代理进程
+ResourceManager（the YARN master node process）跟踪NodeManagers的可用资源，如CPU和内存。
+计算和内存资源按照称作容器的处理单元被送给（分配）给应用
+
+PS： In Hadoop or YARN 术语, an application or job就是一整套任务（独立的工作单元）,如：Map任务。
+ Figure 6.6 
+
+
+ApplicationMaster
+ApplicationMaster是为了在NodeManager上运行一个应用前ResourceManager分配的第一个容器。
+他的工作是制定应用的计划，包括决定需要什么样的资源（经常是基于要处理的数据量），
+为应用的各个阶段计算资源量（用于实例化MapReduce的map和各个阶段的reduce）
+ApplicationMaster为应用向ResourceManager请求这些资源，ResourceManager在同一个NodeManager或其他NodeManager上
+为ApplicationMaster分配资源，供这个应用在其生命周期内使用。
+ApplicationMaster同时也监控任务的进度，阶段（按照任务可以并行执行来分组）和依赖，
+发摘要信息给ResourceManager用于在UI上显示。
+
+
+
+I cover HDFS in much more detail in Hour 4, “Understanding the Hadoop Distributed File System (HDFS)”. 
+YARN will be covered in much more detail in Hour 6,“Understanding Data Processing in Hadoop.”
+
+hour 20
+
+
+## spark2_on_yarn
 NameNode HDFS master节点进程，管理文件系统元数据（metadata）。
 DataNode Daemons 进程是HDFS的slave节点（daemon），管理文件系统元数据（metadata）。
 
