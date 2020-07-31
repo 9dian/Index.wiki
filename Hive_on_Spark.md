@@ -125,7 +125,7 @@ NM1: yarn.nodemanager.resource.memory-mb 节点最大可用内存
 
 NM2: yarn.nodemanager.vmem-pmem-ratio 虚拟内存率，默认2.1
 
-注：RM1、RM2的值均不能大于NM1的值, NM1可以计算节点最大最大Container数量，max(Container)=NM1/RM2, 一旦设置，不可动态改变
+注：RM1、RM2的值均不能大于NM1的值, NM1可以计算节点最大最大Container数量，max(Container)=NM1/RM1, 一旦设置，不可动态改变。
 
 ### ApplicationMatser内存配置相关参数，配置的是任务相关
 
