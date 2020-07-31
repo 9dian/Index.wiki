@@ -45,3 +45,23 @@ or 不是以大写字母开头
 
 ### reverse the order of lines in a file
 :g/^/m0
+
+
+### vim convert file format from dos to unix
+If you do :e +ff=dos, you convert the file to DOS format; i.e. after writing, all line endings will be converted to CR-LF. You've mentioned that you cannot convert to the whole file to Unix format, but if converting to DOS is okay, then this is the solution.
+
+For your function, you don't need to go through :normal, as the :e command is an Ex command, and those can be directly used in a function. You only need :normal for normal-mode commands like dd. Therefore, you can rewrite:
+
+function! Fix_dos()
+    " This would be the correct syntax, but no need for :normal:
+    "execute "normal :e ++ff=dos\<cr>"
+    " Also, no need for execute:
+    "execute "e ++ff=dos"
+    edit ++ff=dos
+endfunction
+In fact, I would define:
+
+:command! FixDos edit ++ff=dos
+If you cannot covert the entire file, you'll have to live with the ^M; best you can do is trying to hide them, as you've tried with concealing. This variant might catch more instances of ^M by also appying inside other syntax groups:
+
+:syntax match Todo /\r/ conceal containedin=ALL
