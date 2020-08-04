@@ -168,6 +168,7 @@ Here’s what each individual Sqoop command option means:
     --map-column-hive <arg> 生成hive标识,可以修改字段数据类型.
     --target-dir – HDFS destination directory.
     --
+    --hive-overwrite – 覆盖掉hive表中已存在的数据.
     --hive-import – Import table into Hive (Uses Hive’s default delimiters if none are set.)
     --create-hive-table – Determines if set job will fail if a Hive table already exists. It works in this case.
     --hive-table – Specifies <db_name>.<table_name>. Here it's sqoop_workspace.customers, where sqoop_workspace is my database and customers is the table name.
@@ -177,6 +178,10 @@ Here’s what each individual Sqoop command option means:
 sqoop import --connect jdbc:mysql://10.133.229.104:3306/acai --username root -P --table ac_ae_20182019 --hive-import --create-hive-table --hive-table ac.ac_ae_20182019 -m 1  
 
 sqoop import --connect jdbc:mysql://rr-bp19di1mgn34la9apeo.mysql.rds.aliyuncs.com/ai --username device_cache_readonly -P --table iot_device_cache --hive-import --create-hive-table --hive-table tmp.iot_device_cache  -m 1  
+
+***
+sqoop import --connect jdbc:mysql://rr-bp19di1mgn34la9apeo.mysql.rds.aliyuncs.com/ai --username device_cache_readonly -P --table iot_device_cache --hive-import --hive-table tmp.iot_device_cache  -m 1 -hive-overwrite
+
 
 sqoop import --connect jdbc:mysql://10.133.229.104:3306/acai --username root -P --table ac_af_20182019 --hive-import --create-hive-table --hive-table ac.ac_af_20182019 -m 1 
 
