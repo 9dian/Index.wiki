@@ -229,3 +229,312 @@ sqoop eval --connect jdbc:mysql://120.78.120.141/smartac --username u_ac --passw
 
 sqoop list-databases --connect jdbc:mysql://10.133.229.104:3306/acai --username root -P 
 ```
+
+
+## 4...
+
+
+The following refers to the use-case where no schema file is involved
+
+The schema is stored in 2 places
+1. The metastore
+2. As part of the data files
+
+All the information for the DESC/SHOW commands is taken from the metastore.
+Every DDL change impacts only the metastore.
+
+When you query the data the matching between the 2 schemas is done by the columns names.
+If there is a mismatch in the columns types you'll get an error.
+
+Demo
+create table mytable 
+stored as avro 
+as 
+select  1               as myint
+       ,'Hello'         as mystring
+       ,current_date    as mydate
+;
+select * from mytable
+;
++-------+----------+------------+
+| myint | mystring |   mydate   |
++-------+----------+------------+
+|     1 | Hello    | 2017-05-30 |
++-------+----------+------------+
+Metastore
+
+select      c.column_name
+           ,c.integer_idx
+           ,c.type_name
+
+from                metastore.DBS        as d
+            join    metastore.TBLS       as t on t.db_id = d.db_id
+            join    metastore.SDS        as s on s.sd_id = t.sd_id
+            join    metastore.COLUMNS_V2 as c on c.cd_id = s.cd_id
+
+where       d.name     = 'local_db'
+        and t.tbl_name = 'mytable'
+
+order by    integer_idx
++-------------+-------------+-----------+
+| column_name | integer_idx | type_name |
++-------------+-------------+-----------+
+| myint       |           0 | int       |
+| mystring    |           1 | string    |
+| mydate      |           2 | date      |
++-------------+-------------+-----------+
+avro-tools
+
+bash-4.1$ avro-tools getschema 000000_0 
+
+{
+  "type" : "record",
+  "name" : "mytable",
+  "namespace" : "local_db",
+  "fields" : [ {
+    "name" : "myint",
+    "type" : [ "null", "int" ],
+    "default" : null
+  }, {
+    "name" : "mystring",
+    "type" : [ "null", "string" ],
+    "default" : null
+  }, {
+    "name" : "mydate",
+    "type" : [ "null", {
+      "type" : "int",
+      "logicalType" : "date"
+    } ],
+    "default" : null
+  } ]
+}
+alter table mytable change myint dummy1 int;
+select * from mytable;
++--------+----------+------------+
+| dummy1 | mystring |   mydate   |
++--------+----------+------------+
+| (null) | Hello    | 2017-05-30 |
++--------+----------+------------+
+alter table mytable add columns (myint int);
+select * from mytable;
++--------+----------+------------+-------+
+| dummy1 | mystring |   mydate   | myint |
++--------+----------+------------+-------+
+| (null) | Hello    | 2017-05-30 |     1 |
++--------+----------+------------+-------+
+Metastore
+
++-------------+-------------+-----------+
+| column_name | integer_idx | type_name |
++-------------+-------------+-----------+
+| dummy1      |           0 | int       |
+| mystring    |           1 | string    |
+| mydate      |           2 | date      |
+| myint       |           3 | int       |
++-------------+-------------+-----------+
+avro-tools
+(same schema as the original one)
+
+bash-4.1$ avro-tools getschema 000000_0 
+
+{
+  "type" : "record",
+  "name" : "mytable",
+  "namespace" : "local_db",
+  "fields" : [ {
+    "name" : "myint",
+    "type" : [ "null", "int" ],
+    "default" : null
+  }, {
+    "name" : "mystring",
+    "type" : [ "null", "string" ],
+    "default" : null
+  }, {
+    "name" : "mydate",
+    "type" : [ "null", {
+      "type" : "int",
+      "logicalType" : "date"
+    } ],
+    "default" : null
+  } ]
+}
+Any work against that table is done based on the metadata stored in the Metastore.
+When the table is being queried, additional metadata is being used which is the metadata stored in data file.
+The query result structure is constructed from the Metastore (See in my example that 4 columns are being returned after the table was altered).
+The data returned depends on both schemes - a field with a specific name in the file schema will be mapped to the column with the same name in the Metastore schema.
+If the names match but the datatypes don't, an error will arise.
+A fields from the data file that does not have a corresponding column name in the Metastore would not be presented.
+A column in the Metastore without corresponding field in the data file schema will hold NULL values.
+
+
+
+Since the partition name is in your case dt, not date, you have to use PARTITIONED BY (dt string), and then you still need to add the partitions to the metastore :
+
+ALTER TABLE demo ADD PARTITION (dt='2016-02-01')
+If you have several partitions, you can repair the table, and it will add them automatically :
+
+msck repair table demo
+
+
+if you don't want to do this, you can use the add partition like
+
+ALTER TABLE table_nameADD PARTITION (y='01',m='02',d='03',h='03',hh='12') location '/yourpath/y=2016/m=02/d=03/h=03/hh=12/'; (or any other folder)
+
+
+
+
+
+import redis    # 导入redis模块，通过python操作redis 也可以直接在redis主机的服务端操作缓存数据库
+
+redis.StrictRedis(host='58.252.101.232',port=20140,db=0,password='bd2016mideallen',decode_responses=True)
+pool = redis.ConnectionPool(host='localhost', port=6379, decode_responses=True)   # host是redis主机，需要redis服务端和客户端都起着 redis默认端口是6379
+r = redis.Redis(connection_pool=pool)
+r.set('gender', 'male')     # key是"gender" value是"male" 将键值对存入redis缓存
+print(r.get('gender'))      # gender 取出键male对应的值
+
+llen("intent_202005")
+
+Hive makes no guarantees about the order of records if you don’t sort them, but in practice, they come back in the same order in which they’re in the file, so this is far from truly random. As a next attempt:
+
+select * from my_table
+order by rand()
+limit 10000;
+This does actually give you truly random data, but performance is not so good. In order to impose a total ordering, Hive must force all data to one single reducer. That reducer will sort the entire dataset. Not good. Luckily, Hive has a non-standard-SQL “sort by” clause that only sorts within a single reducer, and gives no guarantees that data will be sorted across reducers:
+
+
+select * from my_table
+sort by rand()
+limit 10000;
+This is much better, but I’m not convinced it’s truly random. The issue is that Hive’s method of splitting data into multiple reducers is undefined. It might be truly random, it might be based on file order, it might be based on some value in the data. How Hive implements the limit clause across reducers is also undefined. Maybe it takes data from the reducers in order- i.e., all data from reducer 0, then all from reducer 1, etc. Maybe it round-robins through them and mixes everything together.
+
+In the worst case, let’s say the reduce key is based on a column of the data, and the limit clause is in order of reducers. Then the sample will be extremely skewed.
+
+The solution is another non-standard Hive feature: “distribute by”. For queries where the reduce key is not determined by the structure of the query (no “group by”, no joins), you can specify exactly what you want the reduce key to be. If we distribute randomly, and sort within each reducer randomly, then it doesn’t matter how “limit” functions.
+
+select * from my_table
+distribute by rand()
+sort by rand()
+limit 10000;
+Finally, as one last optimization, we can do some filtering map-side. If the total size of the table is known, then you can easily randomly select some proportion of the data on a record-by-record basis, like this:
+
+select * from my_table
+where rand() <= 0.0001
+distribute by rand()
+sort by rand()
+limit 10000;
+In this case, since the total size is ten billion, and the sample size is ten thousand, I can easily calculate that’s exactly 0.000001 of the total data. However, if the where clause was “rand() < 0.000001”, it would be possible to end up with fewer than 10000 rows output. “rand() < 0.000002” would probably work, but that’s really relying on a very good implementation of rand(). Safer to fudge it by a bit more. In the end it doesn’t matter much since the bottleneck quickly becomes the simple full table scan to start the job, and not anything based on the volume sent to reducers.
+
+
+select 
+
+
+
+( select * from (select time, asr, reply_text, row_number() over() as nlg from speech_dialog where year_month=202005 and from_unixtime(unix_timestamp(time), 'yyyyMMdd') = '20200501' and asr is not null  ) t where rand() <= 0.1 distribute by rand() sort by rand() )  union all
+
+
+( select * from (select time, asr, nlg from (select time, asr, reply_text nlg, row_number() over(partition by asr, reply_text order by time) as rn from speech_dialog where year_month=202005 and from_unixtime(unix_timestamp(time), 'yyyyMMdd') = '20200501' and asr is not null ) t where rn = 1) t1 where rand() <= 0.0001 distribute by rand() sort by rand() ) union all
+( select * from (select time, asr, nlg from (select time, asr, reply_text nlg, row_number() over(partition by asr, reply_text order by time) as rn from speech_dialog where year_month=202005 and from_unixtime(unix_timestamp(time), 'yyyyMMdd') = '20200502' and asr is not null ) t where rn = 1) t1 where rand() <= 0.0001 distribute by rand() sort by rand() )
+
+
+
+
+
+
+select mid ,time,speech_source FROM speech_dialog WHERE speech_source IS NOT NULL
+GROUP BY mid,time,speech_source limit 100;
+
+
+
+select action, action_vod, bluetooth_status, mic_status, network_status, speaker_device_id, dtm_str, volume, volume_status, part_dt   
+
+select from_unixtime(cast(dtm_str/1000 as bigint), 'yyyyMMdd hh:mm:ss') as dt, action, bluetooth_status, mic_status, network_status, speaker_device_id, dtm_str, volume, volume_status, part_dt from tmp.speaker_orionstar 
+
+
+select from_unixtime(cast(timestamp/1000 as bigint), 'yyyyMMdd hh:mm:ss') as dt, action, bluetooth_status, mic_status, network_status, speaker_device_id, timestamp, volume, volume_status, part_dt from tmp.ods_smart_speaker_reportdata_state where part_dt = '2020-07-01' limit 200;
+
+
+
+
+52504-02-03
+
+
+select part_dt, count(1) from tmp.speaker_orionstar where part_dt between '2020-07-10' and '2020-08-01' group by part_dt;
+
+select part_dt, count(1) from tmp.ods_smart_speaker_reportdata_state where part_dt between '2020-07-10' and '2020-08-01' group by part_dt order by part_dt;
+
+
+1594701806590973 525040203 04:03:10
+1594701591300    20200714 12:39:51
+
+
+2020-07-30 12:20:53,213 Stage-1 map = 100%,  reduce = 100%, Cumulative CPU 2507.08 sec
+MapReduce Total cumulative CPU time: 41 minutes 47 seconds 80 msec
+Ended Job = job_1525335504172_33295
+MapReduce Jobs Launched:
+Stage-Stage-1: Map: 31  Reduce: 144   Cumulative CPU: 2507.08 sec   HDFS Read: 9649908091 HDFS Write: 323 SUCCESS
+Total MapReduce CPU Time Spent: 41 minutes 47 seconds 80 msec
+OK
+2020-07-14      1035756
+2020-07-15      6929052
+2020-07-16      8662057
+2020-07-17      8689663
+2020-07-18      8730276
+2020-07-19      8716845
+2020-07-20      8591511
+2020-07-21      8731247
+2020-07-22      8698059
+2020-07-23      8182502
+2020-07-24      8676884
+2020-07-25      8773794
+2020-07-26      8768648
+2020-07-27      8704724
+2020-07-28      8796582
+2020-07-29      8933490
+2020-07-30      3870592
+Time taken: 77.206 seconds, Fetched: 17 row(s)
+hive>
+
+
+2020-07-30 17:45:07,024 Stage-1 map = 100%,  reduce = 99%, Cumulative CPU 7090.86 sec
+2020-07-30 17:45:08,060 Stage-1 map = 100%,  reduce = 100%, Cumulative CPU 7096.63 sec
+MapReduce Total cumulative CPU time: 0 days 1 hours 58 minutes 16 seconds 630 msec
+Ended Job = job_1525335504172_33318
+MapReduce Jobs Launched:
+Stage-Stage-1: Map: 62  Reduce: 292   Cumulative CPU: 7096.63 sec   HDFS Read: 19636512279 HDFS Write: 339 SUCCESS
+Total MapReduce CPU Time Spent: 0 days 1 hours 58 minutes 16 seconds 630 msec
+OK
+2020-07-14      2071512
+2020-07-15      13858104
+2020-07-16      17324114
+2020-07-17      17379326
+2020-07-18      17460552
+2020-07-19      17433690
+2020-07-20      17183022
+2020-07-21      17462494
+2020-07-22      17396118
+2020-07-23      16365004
+2020-07-24      17353768
+2020-07-25      17547588 17547588
+2020-07-26      17537296
+2020-07-27      17409448
+2020-07-28      17593164
+2020-07-29      17866980
+2020-07-30      10628628
+
+
+
+select to_date(time) dd, nlu_classifier, count(1) from speech_dialog where year_month=202007 and to_date(time) = '2020-07-01' and speech_source = '音箱' group by to_date(time), nlu_classifier with rollup;
+
+
+
++-------------+-----------------+-----------+--+
+|     dd      | nlu_classifier  | count(1)  |
++-------------+-----------------+-----------+--+
+| 2020-07-01  | mideaDomain     | 7891      |
+| 2020-07-01  |                 | 115965    |
+| 2020-07-01  | Total           | 123856    |
++-------------+-----------------+-----------+--+
+
+
+
+### 5...
