@@ -137,3 +137,90 @@ The CASCADE|RESTRICT clause is available in Hive 1.1.0. ALTER TABLE CHANGE COLUM
 ALTER TABLE CHANGE COLUMN CASCADE clause will override the table partition’s column metadata regardless of the table or partition’s protection mode. Use with discretion.
 
 The column change command will only modify Hive’s metadata, and will not modify data. Users should make sure the actual data layout of the table/partition conforms with the metadata definition.
+
+
+# sqoop
+
+ref: [Sqoop一些常用命令及参数](https://cloud.tencent.com/developer/article/1601438)
+
+### sqoop import 
+sqoop import --connect jdbc:mysql://localhost:3306/sqoop --username root -P --split-by id --columns id,name --table customer  --target-dir /user/cloudera/ingest/raw/customers --fields-terminated-by "," --hive-import --create-hive-table --hive-table sqoop_workspace.customers
+
+Here’s what each individual Sqoop command option means:
+```
+    --connect – Provides jdbc string
+    --username – Database username
+    -P  – Will ask for the password in console. Alternatively you can use –password but this is not a good practice as its visible in your job execution logs and asking for trouble. One way to deal with this is store database passwords in a file in HDFS and provide at runtime.
+    --table – Tells the computer which table you want to import from MySQL. Here, it's customer.
+
+------------ import公用参数    
+    --enclosed-by <char> 给字段值前后加指定的字符
+    --escaped-by <char> 对字段值中特殊字符转义处理
+    --split-by – Specifies your splitting column. I am specifying id here.
+    --fields-terminated-by – 默认逗号I have specified comma (as by default it will import data into HDFS with comma-separated values)
+    --lines-terminated-by  每行的分隔符，默认 \n
+    --mysql-delimiters Mysql各个分隔符设置,默认是字段逗号分割, 行\n分割,转义\, 字段值已单引号限定.
+    --optionally-enclosed-by <char> 给带有双引号或单引号的字段值前后加上指定的字符
+
+------------ hive公用参数
+    --hive-delims-replacement <arg> 用自定义字符串替换掉数据中的\r\n, \013 \010等字符
+    --hive-drop-import-delims 在导入数据到hive时, 去掉数据中的\r\n, \013 \010等字符
+    --map-column-hive <arg> 生成hive标识,可以修改字段数据类型.
+    --target-dir – HDFS destination directory.
+    --
+    --hive-import – Import table into Hive (Uses Hive’s default delimiters if none are set.)
+    --create-hive-table – Determines if set job will fail if a Hive table already exists. It works in this case.
+    --hive-table – Specifies <db_name>.<table_name>. Here it's sqoop_workspace.customers, where sqoop_workspace is my database and customers is the table name.
+    --m or --num-mappers 启动N个map来并行导入数据，默认4个
+
+ ```
+sqoop import --connect jdbc:mysql://10.133.229.104:3306/acai --username root -P --table ac_ae_20182019 --hive-import --create-hive-table --hive-table ac.ac_ae_20182019 -m 1  
+
+sqoop import --connect jdbc:mysql://rr-bp19di1mgn34la9apeo.mysql.rds.aliyuncs.com/ai --username device_cache_readonly -P --table iot_device_cache --hive-import --create-hive-table --hive-table tmp.iot_device_cache  -m 1  
+
+sqoop import --connect jdbc:mysql://10.133.229.104:3306/acai --username root -P --table ac_af_20182019 --hive-import --create-hive-table --hive-table ac.ac_af_20182019 -m 1 
+
+>  on HDP 2.3.2 Sandbox, SQOOP-1400 bug, use --driver com.mysql.jdbc driver to overcome the problem
+
+#### 增量导入
+
+```
+    --incremental 包括: append和lastmodified.
+    --last-value <value> 指定值(包含)作为增量导入的标记.
+
+
+
+```
+
+
+### sqoop export from a Hive table into MySQL
+
+sqoop export --connect jdbc:mysql://120.78.120.141/smartac --username u_ac --password dsq4_cddddouK# --table features_ux --direct --export-dir /apps/hive/warehouse/export_table --driver com.mysql.jdbc.Driver
+
+sqoop export --connect jdbc:mysql://120.78.120.141/smartac --username u_ac --password dsq4_cddddouK# --table features_ux --hcatalog-database ac_ods --hcatalog-table features --num-mappers 1 --update-key appliance_id --update-mode updateonly  --fields-terminated-by '\t'
+
+```
+------------ export公用参数    
+    --input-enclosed-by <char> 给字段值前后加指定的字符
+    --input-escaped-by <char> 对字段值中特殊字符转义处理
+    --input-fields-terminated-by – 默认逗号I have specified comma (as by default it will import data into HDFS with comma-separated values)
+    --input-lines-terminated-by  每行的分隔符，默认 \n
+    --input-optionally-enclosed-by <char> 给带有双引号或单引号的字段值前后加上指定的字符
+    --table：MySQL库中的表名
+    --hcatalog-database：Hive中的库名   # The export-dir option conflicts with the hcatalog-table option.
+    --hcatalog-table：Hive库中的表名，需要抽数的表
+    --num-mappers or -m：执行作业的Map数
+```
+
+sqoop export --connect jdbc:mysql://120.78.120.141/smartac --username u_ac --password dsq4_cddddouK# --table features --hcatalog-database ac_ods --hcatalog-table features --num-mappers 1 --update-key appliance_id --update-mode allowinsert 
+
+
+
+### 其他命令
+```
+sqoop eval --connect 'jdbc:sqlserver://1.1.1.1;database=SomeDatabase;username=someUser;password=somePassword' --query "TRUNCATE TABLE some_table"
+
+sqoop eval --connect jdbc:mysql://120.78.120.141/smartac --username u_ac --password dsq4_cddddouK# --query "TRUNCATE TABLE smartac.features_ux;"
+
+sqoop list-databases --connect jdbc:mysql://10.133.229.104:3306/acai --username root -P 
+```
