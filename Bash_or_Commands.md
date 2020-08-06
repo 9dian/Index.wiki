@@ -65,3 +65,8 @@ In fact, I would define:
 If you cannot covert the entire file, you'll have to live with the ^M; best you can do is trying to hide them, as you've tried with concealing. This variant might catch more instances of ^M by also appying inside other syntax groups:
 
 :syntax match Todo /\r/ conceal containedin=ALL
+
+### 4.  
+1,5s/\v(0\d)/\=printf("%02d", substitute(submatch(0), '^0\+', '', 0)+1)/g
+1,5s/\v(0\d)/\=printf("%02d", substitute(submatch(0), '^0\+', '', '')+1)/g
+
