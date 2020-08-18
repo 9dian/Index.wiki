@@ -1,6 +1,13 @@
 
 ## Hive修改表名，列名，列注释，表注释，增加列，调整列顺序，属性名等操作
 
+
+<details>
+  <summary>这里是下拉</summary>
+  
+  这里是下拉内显示的内容，记得先空一行
+</details>
+
 Alter Table是在Hive中用来修改的表。
 语法
 声明接受任意属性，我们希望在一个表中修改以下语法。
@@ -104,13 +111,11 @@ alter table table_name add  columns(location_id string) ；
 alter table table_name change column complete_status complete_status string；
 
 使用alter table语句更新变结构时，由于默认更行现有表结构，对历史分区表元数据无改动，导致原有分区变数据，新字段为null，
-
-```
-    bottom_tab_name    top_tab_name
-1    NULL               热门
-2    NULL               recommendation
-3    NULL               hot
-```
+|   | bottom_tab_name | top_tab_name   |
+|---|-----------------|----------------|
+| 1 | NULL            | 热门           |
+| 2 | NULL            | recommendation |
+| 3 | NULL            | hot            |
 
 重新更新历史分区表也无动于衷，没有效果。
 
