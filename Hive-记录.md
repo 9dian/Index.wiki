@@ -200,9 +200,9 @@ sqoop import --connect jdbc:mysql://10.133.229.104:3306/acai --username root -P 
 
 ### sqoop export from a Hive table into MySQL
 
-sqoop export --connect jdbc:mysql://120.78.120.141/smartac --username u_ac --password dsq4_cddddouK# --table features_ux --direct --export-dir /apps/hive/warehouse/export_table --driver com.mysql.jdbc.Driver
+sqoop export --connect jdbc:mysql://120.78.120.141/smartac --username u_ac --password yourpw --table features_ux --direct --export-dir /apps/hive/warehouse/export_table --driver com.mysql.jdbc.Driver
 
-sqoop export --connect jdbc:mysql://120.78.120.141/smartac --username u_ac --password dsq4_cddddouK# --table features_ux --hcatalog-database ac_ods --hcatalog-table features --num-mappers 1 --update-key appliance_id --update-mode updateonly  --fields-terminated-by '\t'
+sqoop export --connect jdbc:mysql://120.78.120.141/smartac --username u_ac --password yourpw --table features_ux --hcatalog-database ac_ods --hcatalog-table features --num-mappers 1 --update-key appliance_id --update-mode updateonly  --fields-terminated-by '\t'
 
 ```
 ------------ export公用参数    
@@ -217,7 +217,7 @@ sqoop export --connect jdbc:mysql://120.78.120.141/smartac --username u_ac --pas
     --num-mappers or -m：执行作业的Map数
 ```
 
-sqoop export --connect jdbc:mysql://120.78.120.141/smartac --username u_ac --password dsq4_cddddouK# --table features --hcatalog-database ac_ods --hcatalog-table features --num-mappers 1 --update-key appliance_id --update-mode allowinsert 
+sqoop export --connect jdbc:mysql://120.78.120.141/smartac --username u_ac --password yourpw --table features --hcatalog-database ac_ods --hcatalog-table features --num-mappers 1 --update-key appliance_id --update-mode allowinsert 
 
 
 
@@ -225,7 +225,7 @@ sqoop export --connect jdbc:mysql://120.78.120.141/smartac --username u_ac --pas
 ```
 sqoop eval --connect 'jdbc:sqlserver://1.1.1.1;database=SomeDatabase;username=someUser;password=somePassword' --query "TRUNCATE TABLE some_table"
 
-sqoop eval --connect jdbc:mysql://120.78.120.141/smartac --username u_ac --password dsq4_cddddouK# --query "TRUNCATE TABLE smartac.features_ux;"
+sqoop eval --connect jdbc:mysql://120.78.120.141/smartac --username u_ac --password yourpw --query "TRUNCATE TABLE smartac.features_ux;"
 
 sqoop list-databases --connect jdbc:mysql://10.133.229.104:3306/acai --username root -P 
 ```
