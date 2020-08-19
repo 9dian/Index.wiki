@@ -1,3 +1,15 @@
+- [bugs&debug](#bugs-debug)
+  * [1.8.0 raise orm_exc.NoResultFound("No row was found for one()")](#180-raise-orm-excnoresultfound--no-row-was-found-for-one----)
+    + [异常/错误](#-----)
+    + [定位和解决](#-----)
+  * [airflow dag中的task挂住(就是log一直不刷新)](#dag--task-----log------)
+  * [clear / Mark Success的用法](#clear---mark-success---)
+    + [clear](#clear)
+    + [Mark Success](#mark-success)
+
+<small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
+
+
 # bugs&debug
 
 ## 1.8.0 raise orm_exc.NoResultFound("No row was found for one()")
@@ -86,7 +98,7 @@ vim /usr/lib/python2.7/site-packages/airflow/models.py, 将one()改为first() .
 
 ```
 
-## dag中的task挂住(就是log一直不刷新)
+## airflow dag中的task挂住(就是log一直不刷新)
 
 使用ps -ef | grep airflow查找task对应的进程
 
