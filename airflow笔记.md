@@ -208,12 +208,22 @@ root     41350 38062  2 16:43 ?        00:00:55 /usr/bin/python /usr/bin/airflow
 
 ![clear or  Mark Success ](https://github.com/9dian/Index/blob/master/images/airflow-clear-marksuccess.png)
 
+### clear
 clear主要针对出错的task, task达到重试次数后任然失败此时需clear以重新启动task(部分回填数据).
 
-Mark Success主要针对dag文件中添加了新的task, 默认情况下dag发布后再添加的task airflow默认是不会自动运行的, 1.8.0版本还会报错 raise orm_exc.NoResultFound("No row was found for one()"), 此时点击task节点在弹出的上图中选择"View Log"(可能会报错,针对黑色方块) =>  "Task Instance Details" 会得到如下提示.
+Task Instance Details
+
+Dependencies Blocking Task From Getting Scheduled
+| Dependency          | Reason                                                                                                                |
+|---------------------|-----------------------------------------------------------------------------------------------------------------------|
+| Dagrun Running      | Task instance's dagrun was not in the 'running' state but in the state 'success'.                                     |
+| Task Instance State | Task is in the 'success' state which is not a valid state for execution. The task must be cleared in order to be run. |
+
+### Mark Success
+Mark Success主要针对dag文件中添加了新的task, 默认情况下dag发布后再添加的task airflow默认是不会自动运行的, [1.8.0版本还会报错 No row was found for one()](#180-raise-orm_excnoresultfoundno-row-was-found-for-one), 此时点击task节点在弹出的上图中选择"View Log"(可能会报错,针对黑色方块) =>  "Task Instance Details" 会得到如下提示.
 > depends_on_past is true for this task, but the previous task instance is in the state 'None' which is not a successful state.
 
-此时将最近一次的白色节点(方块) Mark Success则可以使新添加的task自动运行(在下个调度点自动触发).
+此时将最近一次的白色节点(方块, the state 'None') Mark Success则可以使新添加的task自动运行(在下个调度点自动触发).
 
 
 
