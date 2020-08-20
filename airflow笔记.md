@@ -238,4 +238,54 @@ Mark Success主要针对dag文件中添加了新的task, 默认情况下dag发�
 此时将最近一次的白色节点(方块, the state 'None') Mark Success则可以使新添加的task自动运行(在下个调度点自动触发).
 
 
+## airflow1.8 删除dag
+ref: https://stackoverflow.com/questions/40651783/airflow-how-to-delete-a-dag
+
+> I just wrote a script that deletes everything related to a particular dag, but this is only for MySQL. You can write a different connector method if you are using PostgreSQL. Originally the commands where posted by Lance on https://groups.google.com/forum/#!topic/airbnb_airflow/GVsNsUxPRC0 I just put it in script. Hope this helps. Format: python script.py dag_id
+
+```
+import sys
+import MySQLdb
+
+dag_input = sys.argv[1]
+
+query = {'delete from xcom where dag_id = "' + dag_input + '"',
+        'delete from task_instance where dag_id = "' + dag_input + '"',
+        'delete from sla_miss where dag_id = "' + dag_input + '"',
+        'delete from log where dag_id = "' + dag_input + '"',
+        'delete from job where dag_id = "' + dag_input + '"',
+        'delete from dag_run where dag_id = "' + dag_input + '"',
+        'delete from dag where dag_id = "' + dag_input + '"' }
+
+def connect(query):
+        db = MySQLdb.connect(host="hostname", user="username", passwd="password", db="database")
+        cur = db.cursor()
+        cur.execute(query)
+        db.commit()
+        db.close()
+        return
+
+for value in query:
+        print value
+        connect(value)
+```
+## airflow1.8(python2.7)修改密码
+1. python代码生成加密密码.
+```
+import bcrypt
+print(bcrypt.hashpw('123', bcrypt.gensalt(12)))
+```
+2. 更新表users相关记录的password字段内容.
+```
+mysql> select * from users;
++----+----------------+--------------------------------+--------------------------------------------------------------+
+| id | username       | email                          | password                                                     |
++----+----------------+--------------------------------+--------------------------------------------------------------+
+|  1 | q              | q                              | $2b$12$V3Sy5icwW6TMKSRKOGZZLuIs3RR16YwcTcXKkLhHBxM22guieZg3y |
+|  4 | xi             | xia                            | $2b$12$.StE6ces1elR4AP8FatEMuTOoOAKmPNG2PEiqulCEfRpj51HI.l1q |
+|  5 | liuq           | ex_liu                         | $2b$12$wAgPqXKOukrVr.bsEcD9E.xaCqydrqvvlWH.7Mw.kWn5epNxdwHmq |
++----+----------------+--------------------------------+--------------------------------------------------------------+
+
+```
+
 
