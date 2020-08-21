@@ -2,13 +2,16 @@
   * [1.8.0 raise orm_exc.NoResultFound("No row was found for one()")](#180-raise-orm-excnoresultfound--no-row-was-found-for-one----)
     + [异常/错误](#-----)
     + [定位和解决](#-----)
-  * [airflow dag中的task挂住(就是log一直不刷新)](#dag--task-----log------)
+  * [airflow dag中的task挂住(就是log一直不刷新)](#airflow-dag--task-----log------)
   * [clear / Mark Success的用法](#clear---mark-success---)
     + [clear](#clear)
     + [Mark Success](#mark-success)
+  * [airflow1.8 删除dag](#airflow18---dag)
+  * [airflow1.8(python2.7)修改密码](#airflow18-python27-----)
+- [技巧](#--)
+  * [airflow1.8 task(BashOperator)中hiveql/sparksql](#airflow18-task-bashoperator--hiveql-sparksql)
 
 <small><i><a href='http://ecotrust-canada.github.io/markdown-toc/'>Table of contents generated with markdown-toc</a></i></small>
-
 
 # bugs&debug
 
@@ -240,6 +243,7 @@ Mark Success主要针对dag文件中添加了新的task, 默认情况下dag发�
 
 ## airflow1.8 删除dag
 ref: https://stackoverflow.com/questions/40651783/airflow-how-to-delete-a-dag
+https://issues.apache.org/jira/browse/AIRFLOW-1002
 
 > I just wrote a script that deletes everything related to a particular dag, but this is only for MySQL. You can write a different connector method if you are using PostgreSQL. Originally the commands where posted by Lance on https://groups.google.com/forum/#!topic/airbnb_airflow/GVsNsUxPRC0 I just put it in script. Hope this helps. Format: python script.py dag_id
 
@@ -289,3 +293,107 @@ mysql> select * from users;
 ```
 
 
+# 技巧
+## airflow1.8 task(BashOperator)中hiveql/sparksql
+使用hive -e或beeline -e时, hiveql/sparkSQL中使用 "-- sql ;" 作为注释行(注意行尾的;), 此时的hive -e或beeline -e在命令直接执行或放到某个bash shell中执行此shell都没有问题, 但如果让此shell作为airflow1.8 dag的task(BashOperator)执行则会挂起/卡住在首个"-- sql ;" 作为注释行.
+
+```
+# added @20200818 airflow调用shell中的hivesql不能有注释
+HADOOP_USER_NAME=hive hive -e " \
+set io.sort.mb=512;
+set hive.exec.compress.intermediate=true;
+set mapreduce.map.memory.mb=2048;
+set mapreduce.reduce.memory.mb=10240;
+set mapreduce.map.java.opts=-Xmx1524m;
+set mapreduce.reduce.java.opts=-Xmx8192m;
+set hive.exec.dynamic.partition=true;
+set hive.exec.dynamic.partition.mode=nostrict;
+-- 实时数据需要使用hive执行, 每天音箱数据放到 tmp.daily_speaker;
+insert into tmp.daily_speaker partition (year_month)
+select regexp_replace(part_dt, '-', '') domoy, case length(speaker_device_id) when 22 then concat(concat('00001C', speaker_device_id), '0000')  else  speaker_device_id end sn, 2, $year_month from tmp.speaker_orionstar where part_dt = '${date_start}' group by part_dt, speaker_device_id ;
+-- aipdc.intent 每天音箱数据放到 tmp.daily_speaker;
+insert into tmp.daily_speaker partition (year_month)
+select regexp_replace('${date_start}', '-', ''), sn, 1, $year_month from aipdc.intent where year_month=$year_month and to_date(time) = '${date_start}' and speech_source='speaker' group by sn;
+"
+
+beeline -u 'jdbc:hive2://10.16.5.39:10009/aipdc;' -n hive -e " \
+set io.sort.mb=512;
+set hive.exec.compress.intermediate=true;
+set mapreduce.map.memory.mb=2048;
+set mapreduce.reduce.memory.mb=10240;
+set mapreduce.map.java.opts=-Xmx1524m;
+set mapreduce.reduce.java.opts=-Xmx8192m;
+-- 将会被代替 ;
+-- insert into aipdc.device_accumulate_stage(domoy, newdevice_cnt, device_cnt, speech_source); 
+insert into aipdc.device_accumulate_stage
+select t2.domoy, COALESCE(t1.newdevice_cnt, 0) newdevice_cnt, (t2.pre_device_cnt + coalesce(t1.newdevice_cnt, 0)) as device_cnt, t2.speech_source, null, null from (
+  select regexp_replace('${date_start}', '-', '') as domoy, count(distinct sn) newdevice_cnt, case when speech_source is null then 'Total' else speech_source end as speech_source from aipdc.intent t where year_month = $year_month and to_date(t.time) = '${date_start}' and not exists (
+    select 1 from aipdc.intent n where to_date(n.time) < '${date_start}' and t.sn = n.sn
+  ) group by t.speech_source with rollup
+) t1 right join ( 
+  select regexp_replace('${date_start}', '-', '') as domoy, device_cnt as pre_device_cnt, speech_source from aipdc.device_accumulate_stage where domoy = regexp_replace(date_sub('${date_start}', 1), '-', '')  
+) t2 on t1.domoy = t2.domoy and t1.speech_source = t2.speech_source;
+
+-- 留存类指标 ;
+insert into aipdc.device_retention_stage
+select t1.domoy, t1.c1d, t2.c2d_excluding_end, t3.c3d_excluding_end, t7.c7d_excluding_end, c60_silent, t1.speech_source, null, null from (
+  select regexp_replace('${date_start}', '-', '') as domoy, count(distinct sn) c1d, case when speech_source is null then 'Total' else speech_source end as speech_source from aipdc.intent t where to_date(t.time) = date_sub('${date_start}', 1) and exists (
+    select 1 from aipdc.intent n where to_date(n.time) = '${date_start}' and n.sn = t.sn
+  ) group by speech_source with rollup
+) t1 left join (
+  select regexp_replace('${date_start}', '-', '') as domoy, count(distinct sn) c2d_excluding_end, case when speech_source is null then 'Total' else speech_source end as speech_source from aipdc.intent t where to_date(t.time) = date_sub('${date_start}', 2) and exists (
+    select 1 from aipdc.intent n where to_date(n.time) > date_sub('${date_start}', 2) and to_date(n.time) < '${date_start}' and n.sn = t.sn
+  ) group by speech_source with rollup
+) t2 on t1.domoy = t2.domoy and t1.speech_source = t2.speech_source join (
+  select regexp_replace('${date_start}', '-', '') as domoy, count(distinct sn) c3d_excluding_end, case when speech_source is null then 'Total' else speech_source end as speech_source from aipdc.intent t where to_date(t.time) = date_sub('${date_start}', 3) and exists (
+    select 1 from aipdc.intent n where to_date(n.time) > date_sub('${date_start}', 3) and to_date(n.time) < '${date_start}' and n.sn = t.sn
+  ) group by speech_source with rollup
+) t3 on t1.domoy = t3.domoy and t1.speech_source = t3.speech_source  join (
+  select regexp_replace('${date_start}', '-', '') as domoy, count(distinct sn) c7d_excluding_end, case when speech_source is null then 'Total' else speech_source end as speech_source from aipdc.intent t where to_date(t.time) = date_sub('${date_start}', 7) and exists (
+    select 1 from aipdc.intent n where to_date(n.time) > date_sub('${date_start}', 7) and to_date(n.time) < '${date_start}' and n.sn = t.sn
+  ) group by speech_source with rollup
+) t7 on t1.domoy = t7.domoy and t1.speech_source = t7.speech_source join (
+  select regexp_replace('${date_start}', '-', '') as domoy, count(distinct sn) c60_silent, case when speech_source is null then 'Total' else speech_source end as speech_source from aipdc.intent t where to_date(t.time) = date_sub('${date_start}', 60) and not exists (
+    select 1 from aipdc.intent n where to_date(n.time) > date_sub('${date_start}', 60) and to_date(n.time) <= '${date_start}' and n.sn = t.sn
+  ) group by speech_source with rollup
+) t60 on t1.domoy = t60.domoy and t1.speech_source = t60.speech_source; 
+
+-- ### begin: 每日汇总 '设备数基础指标,如:累计,新增,日活等' ;
+-- # 1)语音家电和美居(非小美音箱) ;
+insert into aipdc.device_base_stage
+select COALESCE(t1.domoy,t2.domoy,t3.domoy), COALESCE(t2.new_cnt,0) new_cnt, (t3.pre_device_cnt + coalesce(t2.new_cnt,0)) as accumulate_cnt, COALESCE(t1.active_cnt, 0), null active2_cnt, COALESCE(t1.speech_source,t2.speech_source,t3.speech_source) speech_source, COALESCE(t1.category_no, t2.category_no, t3.category_no) category_no from (
+  select regexp_replace('${date_start}','-','') domoy, count(distinct sn) active_cnt, speech_source, category_no from aipdc.intent t where year_month = $year_month and speech_source != 'speaker' and to_date(t.time) = '${date_start}' group by t.speech_source, category_no
+) t1 full join (
+  select regexp_replace('${date_start}','-','') as domoy, count(distinct sn) new_cnt, speech_source, category_no from aipdc.intent t where year_month = $year_month and speech_source != 'speaker' and to_date(t.time) = '${date_start}' and not exists ( select 1 from aipdc.intent n where to_date(n.time) < '${date_start}' and t.sn = n.sn) group by t.speech_source, category_no
+) t2 on t1.domoy = t2.domoy and t1.speech_source = t2.speech_source and t1.category_no = t2.category_no full join (
+  select regexp_replace('${date_start}','-','') as domoy, coalesce(accumulate_cnt,0) pre_device_cnt, speech_source, category_no from aipdc.device_base_stage where speech_source != 'speaker' and domoy = regexp_replace(date_sub('${date_start}',1),'-','')
+) t3 on t1.domoy = t3.domoy and t1.speech_source = t3.speech_source and t1.category_no = t3.category_no;
+
+-- # 2)小美音箱 ;
+insert into aipdc.device_base_stage
+select t1.domoy, COALESCE(t2.new_cnt, 0) new_cnt, (coalesce(t3.pre_device_cnt, 0) + coalesce(t2.new_cnt, 0)) as accumulate_cnt, t1.active_cnt, null active2_cnt, t1.speech_source, t1.category_no from (
+  select  regexp_replace('${date_start}', '-', '')  as domoy, count(distinct sn) active_cnt, 'speaker' as speech_source, '1C' as category_no from tmp.daily_speaker t where domoy =  regexp_replace('${date_start}', '-', '')
+) t1 left join (
+  select  regexp_replace('${date_start}', '-', '')  as domoy, count(distinct sn) new_cnt, 'speaker' speech_source, '1C' category_no  from tmp.daily_speaker t where t.domoy =  regexp_replace('${date_start}', '-', '')  and not exists ( select 1 from tmp.daily_speaker n where n.domoy <  regexp_replace('${date_start}', '-', '')  and t.sn = n.sn)
+) t2 on t1.domoy = t2.domoy and t1.speech_source = t2.speech_source and t1.category_no = t2.category_no left join (
+  select  regexp_replace('${date_start}', '-', '')  as domoy, coalesce(accumulate_cnt, 0) pre_device_cnt, speech_source, category_no  from aipdc.device_base_stage where speech_source = 'speaker' and domoy = regexp_replace(date_sub('${date_start}', 1), '-', '')
+) t3 on t1.domoy = t3.domoy and t1.speech_source = t3.speech_source and t1.category_no = t3.category_no;
+
+-- ### end: 每日汇总 '设备数基础指标,如:累计,新增,日活等' ;
+
+-- ### begin:  累计交互次数 ;
+insert into aipdc.device_interacted_stage
+select  regexp_replace('${date_start}', '-', '')  domoy, (t1.prev_iaccum_cnt + coalesce(t2.dicnt, 0)) iaccum_cnt, coalesce(t2.speech_source, t1.speech_source), coalesce(t2.category_no, t1.category_no) from (
+  select domoy, iaccum_cnt prev_iaccum_cnt, speech_source, category_no from aipdc.device_interacted_stage where domoy=regexp_replace(date_sub('${date_start}', 1), '-', '')
+) t1 full join (
+  select  regexp_replace('${date_start}', '-', '')  as domoy, count(1) dicnt, speech_source, category_no from aipdc.intent where year_month=$year_month and to_date(time)  =  '${date_start}' and speech_source != 'speaker' group by speech_source, category_no
+  union all
+  select domoy, sum(dicnt) as dicnt, speech_source, category_no from (
+    select  regexp_replace('${date_start}', '-', '')  as domoy, count(1) dicnt, speech_source, category_no from aipdc.intent where year_month=$year_month and to_date(time)  =  '${date_start}' and speech_source = 'speaker' group by speech_source, category_no
+    union all
+    select regexp_replace(part_dt, '-', '') domoy, count(1) dicnt, 'speaker' as speech_source, '1C' as category_no from tmp.speaker_orionstar where part_dt = '${date_start}' group by part_dt
+  ) t group by domoy, speech_source, category_no
+) t2 on  t1.speech_source = t2.speech_source and t1.category_no = t2.category_no;
+-- ### end:  累计交互次数 ;
+```
+上面的脚本在airflow1.8中执行就会卡住, 一旦airflow1.8运行了dag的此task需要参考[airflow-dag中的task挂住...](#airflow-dag中的task挂住就是log一直不刷新)解决此问题.
