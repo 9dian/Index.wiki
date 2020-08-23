@@ -67,8 +67,8 @@ If you cannot covert the entire file, you'll have to live with the ^M; best you 
 :syntax match Todo /\r/ conceal containedin=ALL
 
 ### 4.  
-1,5s/\v(0\d)/\=printf("%02d", substitute(submatch(0), '^0\+', '', 0)+1)/g
-1,5s/\v(0\d)/\=printf("%02d", substitute(submatch(0), '^0\+', '', '')+1)/g
+1,5s/\v(0\d)/\\=printf("%02d", substitute(submatch(0), '^0\+', '', 0)+1)/g
+1,5s/\v(0\d)/\\=printf("%02d", substitute(submatch(0), '^0\+', '', '')+1)/g
 
 ### sql中日期自增
-.s/\v(2020-?)([01]\d-?)([0-3]\d)/\=printf("%s%s%02d", submatch(1), submatch(2), substitute(submatch(3), '^0\+', '', '')+1)/g
+.s/\v(2020-?)([01]\d-?)([0-3]\d)/\\=printf("%s%s%02d", submatch(1), submatch(2), substitute(submatch(3), '^0\+', '', '')+1)/g
