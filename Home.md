@@ -1,3 +1,29 @@
+# curr
+
+## d etl
+
+```
+insert overwrite table ac_ods.device_base
+select domoy, new_cnt, accumulate_cnt , active_cnt, active2_cnt, speech_source , category_no  from (
+select *, row_number() over (partition by domoy,speech_source, category_no order by domoy) rn from  aipdc.device_base_stage 
+) t where rn = 1;
+insert overwrite table aipdc.device_base_stage select * from  ac_ods.device_base;
+
+insert overwrite table ac_ods.device_accumulate 
+select domoy, newdevice_cnt, device_cnt, speech_source, province, city  from (
+select domoy, newdevice_cnt, device_cnt, speech_source, province, city , row_number() over (partition by domoy, speech_source order by domoy) rn from aipdc.device_accumulate_stage
+) t where t.rn = 1;
+insert overwrite table aipdc.device_accumulate_stage  select * from  ac_ods.device_accumulate;
+
+insert overwrite table ac_ods.device_retention
+select domoy, cnt1d, cnt2d_excluding_end, cnt3d_excluding_end, cnt7d_excluding_end, c60_silent, speech_source, province, city from (
+select domoy, cnt1d, cnt2d_excluding_end, cnt3d_excluding_end, cnt7d_excluding_end, c60_silent, speech_source, province, city, row_number() over (partition by domoy, speech_source order by domoy) rn from aipdc.device_retention_stage) t where  t.rn = 1;
+insert overwrite table  aipdc.device_retention_stage select * from  ac_ods.device_retention;
+```
+
+
+
+
 # MISC
 
 ## Maven
