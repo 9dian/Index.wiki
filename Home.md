@@ -25,19 +25,14 @@ select *, row_number() over (partition by domoy,speech_source, category_no, doma
 ) t where rn = 1;
 insert overwrite table aipdc.speaker_domain select * from ac_ods.speaker_domain;
 
+-- alter table  aipdc.device_domain_stage drop if exists partition(year_month=202008);
 insert overwrite table ac_ods.device_domain
 select domoy, i_cnt, speech_source , category_no, classifier, domain from (
-  select *, row_number() over (partition by domoy,speech_source, category_no, classifier, domain order by domoy) rn from aipdc.device_domain_stage
-  where year_month=202008 and domoy < 20200824
+  select *, row_number() over (partition by domoy,speech_source, category_no, classifier, domain order by domoy) rn from aipdc.device_domain_stage_bak
+  where year_month=202008 
 ) t where  rn = 1;
-
-insert overwrite table aipdc.device_domain_stage partition(year_month=20208) 
-select domoy, i_cnt, speech_source , category_no, classifier, domain from (
-  select *, row_number() over (partition by domoy,speech_source, category_no, classifier, domain order by domoy) rn from ac_ods.device_domain
-  where domoy>=20200801
-) t where  rn = 1 order by domoy, domain;
-
-
+insert overwrite table aipdc.device_domain_stage partition(year_month=20208)
+select domoy, i_cnt, speech_source , category_no, classifier, domain from ac_ods.device_domain where domoy >=20200801
 
 
 insert overwrite table ac_ods.device_accumulate 
