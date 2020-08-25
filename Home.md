@@ -32,10 +32,11 @@ insert overwrite table aipdc.speaker_domain select * from ac_ods.speaker_domain;
 insert overwrite table ac_ods.device_domain
 select domoy, i_cnt, speech_source , category_no, classifier, domain from (
   select *, row_number() over (partition by domoy,speech_source, category_no, classifier, domain order by domoy) rn from aipdc.device_domain_stage_bak
-  where year_month=202008 
-) t where  rn = 1;
-insert overwrite table aipdc.device_domain_stage partition(year_month=20208)
-select domoy, i_cnt, speech_source , category_no, classifier, domain from ac_ods.device_domain where domoy >=20200801
+  where i_cnt is not null and year_month=202008 
+) t where rn = 1;
+insert overwrite table aipdc.device_domain_stage partition(year_month=202008) select * from ac_ods.device_domain where domoy >=20200801
+
+-- insert into table aipdc.device_domain_stage partition(year_month=202008) select domoy, i_cnt, speech_source , category_no, classifier, domain from ac_ods.device_domain where domoy >=20200801 and domoy < 20200824
 
 
 insert overwrite table ac_ods.device_accumulate 
