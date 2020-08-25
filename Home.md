@@ -1,6 +1,9 @@
 # curr
 
 ## d etl
+select domoy, i_cnt, speech_source , category_no, classifier, domain from (
+  select *, row_number() over (partition by domoy,speech_source, category_no, classifier, domain order by domoy) rn from ac_ods.device_domain
+) t where  rn = 1;
 
 ```
 insert into ac_ods.appliance_domain select  regexp_replace('2020-03-01', '-', '')  as domoy, count(1) dicnt, speech_source, category_no, nlu_l1, nlu_l2 from aipdc.intent where year_month=202003 and to_date(time)  =  '2020-03-01' group by speech_source, category_no, nlu_l1, nlu_l2 ;
