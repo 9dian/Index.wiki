@@ -3,11 +3,42 @@
 ## d etl
 
 ```
+insert into ac_ods.appliance_domain select  regexp_replace('2020-03-01', '-', '')  as domoy, count(1) dicnt, speech_source, category_no, nlu_l1, nlu_l2 from aipdc.intent where year_month=202003 and to_date(time)  =  '2020-03-01' group by speech_source, category_no, nlu_l1, nlu_l2 ;
+insert into aipdc.speaker_domain select 20200501, count(1), 'speaker', '1C', get_json_object(action_vod, '$.domain') as domain from tmp.ods_smart_speaker_reportdata_state where part_dt = '2020-05-01' group by get_json_object(action_vod, '$.domain') ;
+
+insert into ac_ods.slient60 select regexp_replace('2020-05-01', '-', '') as domoy, count(distinct sn) c60_silent, case when speech_source is null then 'Total' else speech_source end as speech_source from aipdc.intent t where to_date(t.time) < date_sub('2020-05-01', 60) and not exists ( select 1 from aipdc.intent n where to_date(n.time) > date_sub('2020-05-01', 60) and to_date(n.time) <= '2020-05-01' and n.sn = t.sn) group by speech_source with rollup ;
+
+insert into aipdc.device_domain_stage partition(year_month=202008) select 20200802, sum(i_cnt),  speech_source, category_no, classifier, domain from ac_ods.appliance_domain where domoy <= 20200802 group by speech_source, category_no, classifier, domain order by speech_source , category_no, classifier, domain;
+insert into aipdc.device_domain_stage partition(year_month=202008) select 20200802, sum(i_cnt), speech_source, category_no, 'publicDomain', domain from ac_ods.speaker_domain where domoy <= 20200802 group by speech_source, category_no, domain order by speech_source , category_no, domain;
+
+
+-- curr
 insert overwrite table ac_ods.device_base
 select domoy, new_cnt, accumulate_cnt , active_cnt, active2_cnt, speech_source , category_no  from (
 select *, row_number() over (partition by domoy,speech_source, category_no order by domoy) rn from  aipdc.device_base_stage 
 ) t where rn = 1;
 insert overwrite table aipdc.device_base_stage select * from  ac_ods.device_base;
+
+insert overwrite table ac_ods.speaker_domain
+select domoy, i_cnt, speech_source , category_no, domain from (
+select *, row_number() over (partition by domoy,speech_source, category_no, domain order by domoy) rn from  aipdc.speaker_domain
+) t where rn = 1;
+insert overwrite table aipdc.speaker_domain select * from ac_ods.speaker_domain;
+
+insert overwrite table ac_ods.device_domain
+select domoy, i_cnt, speech_source , category_no, classifier, domain from (
+  select *, row_number() over (partition by domoy,speech_source, category_no, classifier, domain order by domoy) rn from aipdc.device_domain_stage
+  where year_month=202008 and domoy < 20200824
+) t where  rn = 1;
+
+insert overwrite table aipdc.device_domain_stage partition(year_month=20208) 
+select domoy, i_cnt, speech_source , category_no, classifier, domain from (
+  select *, row_number() over (partition by domoy,speech_source, category_no, classifier, domain order by domoy) rn from ac_ods.device_domain
+  where domoy>=20200801
+) t where  rn = 1 order by domoy, domain;
+
+
+
 
 insert overwrite table ac_ods.device_accumulate 
 select domoy, newdevice_cnt, device_cnt, speech_source, province, city  from (
