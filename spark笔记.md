@@ -1,4 +1,18 @@
 # 配置
+###begin: Kafka2HiverSpeakerDataLoader ###
+
+export SPARK_KAFKA_VERSION=0.10
+
+export SPARK_DIST_CLASSPATH=$(hadoop classpath)
+
+export YARN_CONF_DIR=/etc/hadoop/conf.cloudera.yarn/
+
+export SPARK_HOME=/opt/cloudera/parcels/SPARK2/lib/spark2
+
+nohup spark2-submit --class midea.ai.Kafka2HiverSpeakerDataLoader --master yarn --deploy-mode cluster --driver-memory 4G --conf spark.driver.memoryOverhead=512 --executor-memory 12G --num-executors 6 /cdhdata/aipdc/aip-rt-speaker-jar-with-dependencies.jar  --files /cdhdata/aipdc/speaker.conf --conf "spark.driver.extraJavaOptions=-Dconfig.file=/cdhdata/aipdc/speaker.conf" --conf "spark.executor.extraJavaOptions=-Dconfig.file=/cdhdata/aipdc/speaker.conf"  --conf hive.exec.max.dynamic.partitions=10000 --conf yarn.nodemanager.resource.memory-mb=16384 --conf mapreduce.map.memory.mb=4096 --conf mapreduce.reduce.memory.mb=8192 --conf spark.yarn.am.memory=2g --conf spark.task.maxFailures=1 >> logs/speaker.log  2>&1 &
+
+###end: Kafka2HiverSpeakerDataLoader ###
+
 
 # stream
 ## socket
