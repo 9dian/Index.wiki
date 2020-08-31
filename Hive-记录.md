@@ -1,4 +1,91 @@
 # Hive
+
+<details>
+  <summary>这里是下拉</summary>
+  
+  这里是下拉内显示的内容，记得先空一行
+</details>
+
+## exported avro hdfs file to hive data
+### avro-tools功能键生成Avro Schema
+
+avro-tools getschema  hdfs://**101:8020/tmp/dataset/iottest/part_dt=2019-12-12/sdc-7beee5c9-d805-11e8-9a10-11ff78c635e0_167951a2-e1fc-47a0-b0f7-0c904ce1ab49 | tee ~/xx.avsc
+
+```
+xx.avsc
+{
+  "type" : "record",
+  "name" : "ods_smart_speaker_reportdata_state",
+  "namespace" : "smart_ods",
+  "fields" : [ {
+    "name" : "action",
+    "type" : [ "null", "string" ],
+    "default" : null
+  }, {
+    "name" : "action_vod",
+    "type" : [ "null", "string" ],
+    "default" : null
+  }, {
+    "name" : "bluetooth_status",
+    "type" : [ "null", "string" ],
+    "default" : null
+  }, {
+    "name" : "mic_status",
+    "type" : [ "null", "string" ],
+    "default" : null
+  }, {
+    "name" : "network_status",
+    "type" : [ "null", "string" ],
+    "default" : null
+  }, {
+    "name" : "speaker_device_id",
+    "type" : [ "null", "string" ],
+    "default" : null
+  }, {
+    "name" : "timestamp",
+    "type" : [ "null", "string" ],
+    "default" : null
+  }, {
+    "name" : "volume",
+    "type" : [ "null", "string" ],
+    "default" : null
+  }, {
+    "name" : "volume_status",
+    "type" : [ "null", "string" ],
+    "default" : null
+  }, {
+    "name" : "timestamp_dt",
+    "type" : [ "null", "string" ],
+    "default" : null
+  }, {
+    "name" : "day",
+    "type" : [ "null", "string" ],
+    "default" : null
+  }, {
+    "name" : "w_insert_dt",
+    "type" : [ "null", "string" ],
+    "default" : null
+  } ]
+}
+```
+
+### 将Avro文件的Schema文件上传到HDFS
+hadoop fs -put ~/speaker.avsc hdfs://**101:8020/tmp/dataset/iottest/
+hadoop fs -ls  hdfs://**:8020/tmp/dataset/iottest/
+
+### 创建Hive表
+CREATE EXTERNAL table ods_smart_speaker_reportdata_state
+stored as avro 
+LOCATION 'hdfs://**101:8020/tmp/dataset/iottest/' 
+tblproperties('avro.schema.url'='hdfs://**1010:8020/tmp/dataset/iottest/speaker.avsc')
+
+### 增加对应的分区location
+
+alter table ods_smart_speaker_reportdata_state add partition (part_dt='2019-12-12') location 'hdfs://**101:8020/tmp/dataset/iottest/part_dt=2019-12-12' ;
+
+### 从表中查询数据
+select * from ods_smart_speaker_reportdata_state limit 5;
+
 ## Hive增加删除分区
 alter table tmp.ods_smart_speaker_reportdata_state add partition (part_dt='2020-08-01') location 'hdfs://mrpl101:8020/user/hive/speaker/ods_smart_speaker_reportdata_state/part_dt=2020-08-01';
 
@@ -6,14 +93,10 @@ alter table tmp.ods_smart_speaker_reportdata_state add partition (part_dt='2020-
 
 alter table aipdc.device_domain_stage drop partition(year_month=202008)
 
+
 ## Hive修改表名，列名，列注释，表注释，增加列，调整列顺序，属性名等操作
 
 
-<details>
-  <summary>这里是下拉</summary>
-  
-  这里是下拉内显示的内容，记得先空一行
-</details>
 
 Alter Table是在Hive中用来修改的表。
 语法
