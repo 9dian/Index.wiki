@@ -1,3 +1,25 @@
+# 常用命令
+##  命令获取外网IP 
+If the Linux system is connected directly to the internet, the public and private IP addresses will be the same. However, in most cases they differ. Here is an example using the curl command.
+```
+$ curl ifconfig.me
+216.239.32.10
+$ curl icanhazip.com
+216.239.32.10
+$ curl ipecho.net/plain
+216.239.32.10
+$ curl ident.me
+216.239.32.10
+$ curl bot.whatismyipaddress.com
+216.239.32.10
+$ curl https://diagnostic.opendns.com/myip
+216.239.32.10
+$ curl http://checkip.amazonaws.com
+216.239.32.10
+$ curl http://whatismyip.akamai.com
+216.239.32.10
+```
+
 # Debug
 ## With bash 4.1 or later:
 <pre>
