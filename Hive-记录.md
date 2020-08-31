@@ -1,3 +1,10 @@
+# Hive
+## Hive增加删除分区
+alter table tmp.ods_smart_speaker_reportdata_state add partition (part_dt='2020-08-01') location 'hdfs://mrpl101:8020/user/hive/speaker/ods_smart_speaker_reportdata_state/part_dt=2020-08-01';
+
+alter table tmp.ods_smart_speaker_reportdata_state add partition (part_dt='2020-08-02') location  'hdfs://mrpl101:8020/user/hive/speaker/ods_smart_speaker_reportdata_state/part_dt=2020-08-02';
+
+alter table aipdc.device_domain_stage drop partition(year_month=202008)
 
 ## Hive修改表名，列名，列注释，表注释，增加列，调整列顺序，属性名等操作
 
@@ -105,7 +112,7 @@ alter table table_name add  columns(location_id string) ；
 alter table table_name change column complete_status complete_status string；
 </pre>
 
-# 修改字段名
+## 修改字段名
 alter table table_name add  columns(location_id string) ；
 
 alter table table_name change column complete_status complete_status string；
