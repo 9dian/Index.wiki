@@ -19,7 +19,7 @@ nohup spark2-submit --class midea.ai.Kafka2HiverSpeakerDataLoader --master yarn 
 
 ```
 // Socket2HiveDataLoader
-package midea.ai;
+package xx;
 
 import com.typesafe.config.Config;
 import com.typesafe.config.ConfigFactory;
@@ -137,7 +137,7 @@ speaker.conf
 ```
 
 ```
-package midea.ai;
+package xx;
 
 import com.typesafe.config.Config;
 import com.typesafe.config.ConfigFactory;
