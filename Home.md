@@ -31,7 +31,7 @@ insert overwrite table aipdc.speaker_domain select * from ac_ods.speaker_domain;
 -- alter table  aipdc.device_domain_stage drop if exists partition(year_month=202008);
 insert overwrite table ac_ods.device_domain
 select domoy, i_cnt, speech_source , category_no, classifier, domain from (
-  select *, row_number() over (partition by domoy,speech_source, category_no, classifier, domain order by domoy) rn from aipdc.device_domain_stage_bak
+  select *, row_number() over (partition by domoy,speech_source, category_no, classifier, domain order by domoy) rn from aipdc.device_domain_stage
   where i_cnt is not null and year_month=202008 
 ) t where rn = 1;
 insert overwrite table aipdc.device_domain_stage partition(year_month=202008) select * from ac_ods.device_domain where domoy >=20200801
