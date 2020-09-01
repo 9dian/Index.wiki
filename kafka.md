@@ -308,14 +308,13 @@ bin/kafka-configs.sh --zookeeper 192.168.1.10:2181 --alter --entity-name kafka_t
 --time -1表示最大位移 --time -2表示最早位移
 kafka-run-class kafka.tools.GetOffsetShell --broker-list mvxl58434:9092,mvxl65161:9092,mvxl74089:9092  --topic 1sftest --time -1
 
-kafka-run-class kafka.tools.GetOffsetShell --broker-list mvxl58434:9092,mvxl65161:9092,mvxl74089:9092  --topic  datarev_0x1c_state_prod_iot --time 2
+kafka-run-class kafka.tools.GetOffsetShell --broker-list mvxl58434:9092,mvxl65161:9092,mvxl74089:9092  --topic  datarev_0x1c_state_prod_iot --time -2
 
 kafka-run-class kafka.tools.DumpLogSegments --files /data/kafka-logs/datarev_0x1c_state_prod_iot-0/00000000000074859490.log --print-data-log --deep-iteration > /tmp/secLog.log
 
 kafka-consumer-groups  --bootstrap-server mvxl58434:9092,mvxl65161:9092,mvxl74089:9092 --group iot00 --describe
 kafka-consumer-groups  --bootstrap-server mvxl58434:9092,mvxl65161:9092,mvxl74089:9092 --reset-offsets --group "iot01" --topic "datarev_0x1c_state_prod_iot" --partition 0 --to-latest
 
-kafka-run-class kafka.tools.ConsumerOffsetChecker --bootstrap-server mvxl58434:9092,mvxl65161:9092,mvxl74089:9092 --group "iot01"
 
 kafka-console-consumer --consumer.config /tmp/consumer.config --formatter "kafka.coordinator.group.GroupMetadataManager\$OffsetsMessageFormatter"  $bs --topic __consumer_offsets --from-beginning
 
