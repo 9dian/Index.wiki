@@ -2883,7 +2883,137 @@ sqoop import --connect jdbc:mysql://rr-bp19di1mgn34la9apeo.mysql.rds.aliyuncs.co
 
 .s/\v(2020-?)([01]\d-?)([0-3]\d)/\=printf("%s%s%02d", submatch(1), submatch(2), substitute(submatch(3), '^0\+', '', '')+1)/g
 
--- 2020-08
+
+@20200824
+
+/usr/local/aipdc/vision_inferimage_et.sh 2020-07-31 20200823
+ 
+
+
+with t as (
+select domoy, sum(i_cnt) vv from aipdc.device_domain_stage where speech_source != 'meiju' group by domoy order by domoy desc
+)
+select *, lag(vv, 1) over(order by domoy) lagvv, (vv - lag(vv, 1, 0) over(order by domoy)) as currd from t;
+
+
+
+20200829 OT:
+ods_smart_speaker_reportdata_state 
+1. 20200722及以前，20200801至20200827（distcp from IoT）。
+2. 20200723至20200731，20200828及之后（from自己的kafka）。 
+
+-- sql ---
+select part_dt, count(1) from tmp.ods_smart_speaker_reportdata_state where part_dt >= '2020-08-20' group by part_dt order by part_dt;
+| 20200825  | 8929587     |
+| 20200826  | 8972880     |
+| 20200827  | 9082214     |
+| 20200828  | 9117033     |
+| 20200829  | 9198569    
+Total MapReduce CPU Time Spent: 47 minutes 10 seconds 770 msec
+OK
+2020-08-21      8950180
+2020-08-22      8953491
+2020-08-23      8927693
+2020-08-24      8932894
+2020-08-25      8930409
+2020-08-26      8973519
+2020-08-27      8773706
+Time taken: 85.373 seconds, Fetched: 7 row(s)
+
+select part_dt, count(distinct sn) from tmp.ods_smart_speaker_reportdata_state where part_dt > '2020-08-21' group by part_dt order by part_dt;
+select part_dt, count(1) from tmp.ods_smart_speaker_reportdata_state where part_dt >= '2020-08-01' group by part_dt order by part_dt;
+Total MapReduce CPU Time Spent: 16 minutes 56 seconds 130 msec
+OK
+2020-08-26      8973519
+2020-08-27      8773706
+2020-08-28      9117033
+Time taken: 49.728 seconds, Fetched: 3 row(s)
+hive>
+
+select part_dt, count(1) from tmp.speaker_orionstar_20200828partial where part_dt > '2020-08-20' group by part_dt order by part_dt;
+select part_dt, count(1) from tmp.speaker_orionstar where part_dt > '2020-08-20' group by part_dt order by part_dt;
+
+insert into ac_ods.speaker_orionstar_20200730 partition (part_dt) select action, action_vod, bluetooth_status, mic_status, network_status, speaker_device_id, dtm_str, volume, volume_status, part_dt from (
+  select *, row_number() over(partition by speaker_device_id, dtm_str order by dtm_str) as rn from tmp.speaker_orionstar_20200730 where part_dt >= '2020-07-15' and part_dt < '2020-07-30' 
+) t where rn = 1;
+
+20200831: daily
+login mrpl100 as hive:
+hadoop distcp /user/hive/speaker/ods_smart_speaker_reportdata_state/part_dt=2020-09-01 hdfs://retail4:8020/user/hive/speaker/ods_smart_speaker_reportdata_state/
+hadoop distcp /user/hive/speaker/ods_smart_speaker_reportdata_state/part_dt=2020-09-02 hdfs://10.18.60.113:8020/user/hive/speaker/ods_smart_speaker_reportdata_state/
+
+
+select part_dt, count(1) from tmp.speaker_orionstar where part_dt >= '2020-08-01' group by part_dt order by part_dt;
+
+ac_ods.speaker_orionstar_20200828partial
+20/09/01 15:11:06 INFO scheduler.DAGScheduler: Asked to cancel job group cbd04934-70e7-49fe-8598-2591d13dca6a
++-------------+-----------+--+
+|   part_dt   | count(1)  |
++-------------+-----------+--+
+| 2020-08-22  | 8953300   |
+| 2020-08-23  | 8926931   |
+| 2020-08-24  | 8932299   |
+| 2020-08-25  | 8929587   |
+| 2020-08-26  | 8972880   |
+| 2020-08-27  | 9082214   |
+| 2020-08-28  | 9117033   |
+| 2020-08-29  | 12        |
++-------------+-----------+--+
+
+
+
+tmp.speaker_orionstar
+20/09/01 15:10:13 INFO scheduler.DAGScheduler: Asked to cancel job group d8c93d32-87f3-41b1-84a2-be0081ad5f35
++-------------+-----------+--+
+|   part_dt   | count(1)  |
++-------------+-----------+--+
+| 2020-08-28  | 9117033   |
+| 2020-08-29  | 9198569   |
+| 2020-08-30  | 9175466   |
+| 2020-08-31  | 9051432   |
+| 2020-09-01  | 5375135   |
+| 2071-04-17  | 255       |
+| 2071-04-21  | 250       |
++-------------+-----------+--+
+
+前端展示的累计交互数2184628918
+
+select count(1) from tmp.ods_smart_speaker_reportdata_state where part_dt between '2019-10-18' and '2020-08-31';
+-- 2178819104
+
+select count(1) from tmp.ods_smart_speaker_reportdata_state where part_dt between '2019-10-18' and '2020-07-31';
+-- 1902472911
+
+select count(distinct speaker_device_id) from tmp.ods_smart_speaker_reportdata_state where part_dt between '2019-10-18' and '2020-07-31';
+-- 96400
+ select count(distinct sn) from tmp.daily_speaker where domoy < 20200801 and type=2;
+-- 96400
+
+select count(distinct speaker_device_id) from tmp.ods_smart_speaker_reportdata_state where part_dt between '2019-10-18' and '2020-08-31';
+-- 105123
+ select count(distinct sn) from tmp.daily_speaker where domoy < 20200001 and type=2;
+-- 105123
+
+insert overwrite table tmp.ods_smart_speaker_reportdata_state partition(part_dt='${date_start}') select action, action_vod, bluetooth_status, mic_status, network_status, speaker_device_id, dtm_str, volume, volume_status, null, null, null from tmp.speaker_orionstar where part_dt = '${date_start}' ;
+
+insert overwrite table tmp.ods_smart_speaker_reportdata_state partition(part_dt='2020-09-01')   select action, action_vod, bluetooth_status, mic_status, network_status, speaker_device_id, dtm_str, volume, volume_status, null, null, null from (
+  select *, row_number() over(partition by speaker_device_id, dtm_str order by dtm_str) as rn from  tmp.speaker_orionstar where part_dt = '2020-09-01'
+) t where rn = 1;
+
+
+select count(distinct sn) from tmp.daily_speaker where domoy < 20200801;
+102411
+
+
+select count(distinct sn) from tmp.daily_speaker where domoy < 20200901;
+-- 111647
+ select count(distinct sn) from aipdc.intent where to_date(time) < '2020-09-01' and category_no != '1C';
+-- 17228
+
+8886762
+
+
+
 
 
 
