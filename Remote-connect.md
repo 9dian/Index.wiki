@@ -22,7 +22,23 @@ I have read all the comments below… and tried again was successfull… Here’
 2. If you try Xorg session and it quickly disconnect… select the X11rdp from the drop-down list.. it will hang and not fully logon… close the session and try the Xorg session again… that time it will work… but keep prompting you to authenticate… you can cancel the prompt windows…
 3. Restart again if step two doesn’t work right away..
 
+# static IP
+/etc/netplan/01-network-manager-all.yaml
+```
+# Let NetworkManager manage all devices on this system
+network:
+  ethernets:
+    enp1s0:
+      addresses: [10.133.229.234/24]
+      gateway4: 10.133.229.1
+      dhcp4: no
+      nameservers:
+        addresses: [10.133.144.249,10.133.144.248]
+      optional: true
 
+  version: 2
+  renderer: NetworkManager
+```
 
 # vnc4server
 
