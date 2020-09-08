@@ -22,7 +22,7 @@ I have read all the comments below… and tried again was successfull… Here’
 2. If you try Xorg session and it quickly disconnect… select the X11rdp from the drop-down list.. it will hang and not fully logon… close the session and try the Xorg session again… that time it will work… but keep prompting you to authenticate… you can cancel the prompt windows…
 3. Restart again if step two doesn’t work right away..
 
-# static IP
+# ubuntu18.04 static IP
 /etc/netplan/01-network-manager-all.yaml
 ```
 # Let NetworkManager manage all devices on this system
