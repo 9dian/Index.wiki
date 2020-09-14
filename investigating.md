@@ -194,39 +194,6 @@ Scheduling Delay: time taken by streaming scheduler to submit jobs of a batch
 
 
 
-
-### 4. Zeppelin & Hive
-
-
-libthrift-0.9.0-cdh5-2.jar
-httpclient-4.2.5.jar
-httpcore-4.2.5.jar
-commons-logging-1.1.3.jar
-hive-common.jar
-slf4j-api-1.7.5.jar
-hive-metastore.jar
-hive-service.jar
-hadoop-common.jar
-hive-jdbc.jar
-guava-11.0.2.jar
-zeppelin-0.8.1-bin-all 删除自带的guava-20.0.jar，从https://github.com/google/guava/releases/tag/v23.0下载guava-23.0.jar
--- mysql -- 
--rw-r--r-- 1 ubuntu ubuntu  982K 4月  22 15:55 mysql-connector-java-5.1.46.jar
-
--- hive --
--rw-r--r-- 1 ubuntu ubuntu   61K 6月   6 10:29 commons-logging-1.2.jar
--rw-r--r-- 1 ubuntu ubuntu  325K 6月   6 10:29 hive-common-1.1.0-cdh5.12.1.jar
--rw-r--r-- 1 ubuntu ubuntu  110K 6月   6 10:29 hive-jdbc-1.1.0-cdh5.12.1.jar
--rw-r--r-- 1 ubuntu ubuntu   19M 6月   6 10:29 hive-exec-1.1.0-cdh5.12.1.jar
--rw-r--r-- 1 ubuntu ubuntu   23M 6月   6 10:29 hive-jdbc-1.1.0-cdh5.12.1-standalone.jar
--rwxr-xr-x 1 ubuntu ubuntu  229K 6月   6 10:29 libthrift-0.9.3.jar
--rw-r--r-- 1 ubuntu ubuntu  276K 6月   6 10:29 httpcore-4.3.jar
--rw-r--r-- 1 ubuntu ubuntu  572K 6月   6 10:29 httpclient-4.3.jar
--rw-r--r-- 1 ubuntu ubuntu  2.0M 6月   6 10:29 hive-service-1.1.0-cdh5.12.1.jar
--rw-r--r-- 1 ubuntu ubuntu  5.5M 6月   6 10:29 hive-metastore-1.1.0-cdh5.12.1.jar
--rw-r--r-- 1 ubuntu ubuntu  110K 6月   6 10:34 commons-el-1.0.jar
--rw-rw-r-- 1 ubuntu ubuntu  2.5M 6月   6 11:00 guava-23.0.jar
-
 ### 5. 特征和标签
 
 
