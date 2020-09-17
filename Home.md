@@ -58,6 +58,8 @@ insert overwrite table  aipdc.device_retention_stage select * from  ac_ods.devic
 
 ## Maven
 
+mvn archetype:generate -DarchetypeGroupId=org.apache.flink -DarchetypeArtifactId=flink-quickstart-java -DarchetypeVersion=1.11.1
+
 maven在pom文件里引用本地jar
 
     <dependency> 
