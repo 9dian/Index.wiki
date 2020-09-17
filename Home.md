@@ -58,10 +58,12 @@ insert overwrite table  aipdc.device_retention_stage select * from  ac_ods.devic
 
 ## Maven
 
-mvn archetype:generate -DarchetypeGroupId=org.apache.flink -DarchetypeArtifactId=flink-quickstart-java -DarchetypeVersion=1.11.1 -DinteractiveMode=false 
+mvn archetype:generate -DarchetypeGroupId=org.apache.flink -DarchetypeArtifactId=flink-quickstart-java -DarchetypeVersion=1.11.1 -DinteractiveMode=false  -DarchetypeCatalog=local 
 ```
 ...
+[DEBUG] -- end configuration --
 [INFO] Generating project in Interactive mode
+[DEBUG] Searching for remote catalog: http://repo1.maven.org/maven2/archetype-catalog.xml
 ... 
 ```
 禁用Interactive mode，避免网络不好时连接时间过长。
