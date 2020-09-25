@@ -55,6 +55,17 @@ hello world!
 
 # sed
 ## add BOM to csv file
+
+### UTF-8
+
+```
+
+sed -i '1s/^\(\xef\xbb\xbf\)\?/\xef\xbb\xbf/' foo-*
+
+sed -i '1s/^/\xef\xbb\xbf/' foo-*
+```
+
+### UTF-16
 To add BOMs to the all the files that start with "foo-", you can use sed. sed has an option to make a backup.
 ```
 sed -i '1s/^\(\xff\xfe\)\?/\xff\xfe/' foo-*
