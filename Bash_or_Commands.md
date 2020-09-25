@@ -53,6 +53,18 @@ hello world!
  lshw -numeric -C display
 </pre>
 
+# sed
+## add BOM to csv file
+To add BOMs to the all the files that start with "foo-", you can use sed. sed has an option to make a backup.
+```
+sed -i '1s/^\(\xff\xfe\)\?/\xff\xfe/' foo-*
+```
+straceing this shows sed creates a temp file with a name starting with "sed". If you know for sure there is no BOM already, you can simplify the command:
+```
+sed -i '1s/^/\xff\xfe/' foo-*
+```
+Make sure you need to set UTF-16, because i.e. UTF-8 is different.
+
 # VIM
 ### Java变量名 to SQL字段名
 
