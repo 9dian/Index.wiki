@@ -65,6 +65,10 @@ sed -i '1s/^/\xff\xfe/' foo-*
 ```
 Make sure you need to set UTF-16, because i.e. UTF-8 is different.
 
+##  delete all blank lines.
+```
+sed '/./!d' intputfile
+```
 # VIM
 ### Java变量名 to SQL字段名
 
