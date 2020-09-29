@@ -93,6 +93,9 @@ alter table tmp.ods_smart_speaker_reportdata_state add partition (part_dt='2020-
 
 alter table aipdc.device_domain_stage drop partition(year_month=202008)
 
+## Hive查看分区信息
+show table extended like ods_smart_speaker_reportdata_state partition (part_dt='2020-09-01');
+
 
 ## Hive修改表名，列名，列注释，表注释，增加列，调整列顺序，属性名等操作
 
