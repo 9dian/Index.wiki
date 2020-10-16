@@ -151,7 +151,7 @@ kafka-consumer-groups --bootstrap-server dev01:9092,dev02:9092,dev03:9092 --grou
 ```
 
 
-## 2020=07 
+## 2020-07 
 
 in kafka-run-classh.sh - kafka uses the following variables:
 
@@ -283,7 +283,8 @@ or in /bin/kafka-run-class.sh:
 KAFKA_JVM_PERFORMANCE_OPTS="-server -XX:+UseCompressedOops -XX:+UseParNewGC -XX:+UseConcMarkSweepGC -XX:+CMSClassUnloadingEnabled -XX:+CMSScavengeBeforeRemark -XX:+DisableExplicitGC -Djava.awt.headless=true"
 
 
-
+```
+log info:
  Error processing append operation on partition __consumer_offsets-17 (kafka.server.ReplicaManager)
 org.apache.kafka.common.errors.NotEnoughReplicasException: The size of the current ISR Set(3) is insufficient to satisfy the min.isr requirement of 2 for partition __consumer_offsets-17
 
@@ -296,23 +297,31 @@ org.apache.kafka.common.errors.NotEnoughReplicasException: The size of the curre
 
 /opt/confluent/logs/server.log.2020-07-21-12:org.apache.kafka.common.errors.NotEnoughReplicasException: The size of the current ISR Set(2) is insufficient to satisfy the min.isr requirement of 2 for partition __consum
 er_offsets-16
+```
 
 Soft deletion:- (rentention.ms=1000) (using kafka-configs.sh).
+```
 bin/kafka-configs.sh --zookeeper 192.168.1.10:2181 --alter --entity-name kafka_topic3p3r --entity-type topics  --add-config retention.ms=1000
 Completed Updating config for entity: topic 'kafka_topic3p3r'.
+```
 Setting to default:- 7 days 
+```
 bin/kafka-configs.sh --zookeeper 192.168.1.10:2181 --alter --entity-name kafka_topic3p3r --entity-type topics  --add-config retention.ms=604800000
-
+```
 
 获取 topic 当前消息数
+
 --time -1表示最大位移 --time -2表示最早位移
+```
 kafka-run-class kafka.tools.GetOffsetShell --broker-list mvxl58434:9092,mvxl65161:9092,mvxl74089:9092  --topic 1sftest --time -1
 
 kafka-run-class kafka.tools.GetOffsetShell --broker-list mvxl58434:9092,mvxl65161:9092,mvxl74089:9092  --topic  datarev_0x1c_state_prod_iot --time -2
+```
 
 kafka-run-class kafka.tools.DumpLogSegments --files /data/kafka-logs/datarev_0x1c_state_prod_iot-0/00000000000074859490.log --print-data-log --deep-iteration > /tmp/secLog.log
 
 kafka-consumer-groups  --bootstrap-server mvxl58434:9092,mvxl65161:9092,mvxl74089:9092 --group iot00 --describe
+
 kafka-consumer-groups  --bootstrap-server mvxl58434:9092,mvxl65161:9092,mvxl74089:9092 --reset-offsets --group "iot01" --topic "datarev_0x1c_state_prod_iot" --partition 0 --to-latest
 
 
