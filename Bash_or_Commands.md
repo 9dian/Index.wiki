@@ -20,6 +20,15 @@ $ curl http://whatismyip.akamai.com
 216.239.32.10
 ```
 
+## sed中特殊字符
+https://unix.stackexchange.com/questions/32907/what-characters-do-i-need-to-escape-when-using-sed-in-a-sh-script
+
+
+
+## grep中特殊字符
+
+## awk中特殊字符
+
 # Debug
 ## With bash 4.1 or later:
 <pre>
