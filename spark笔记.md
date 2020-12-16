@@ -1,3 +1,5 @@
+https://github.com/cloudera/spark/blob/spark2-2.4.0-cloudera1/pom.xml
+
 # 配置
 ###begin: Kafka2HiverSpeakerDataLoader ###
 
