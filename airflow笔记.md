@@ -318,6 +318,7 @@ user = PasswordUser(models.User())
 user.username = 'admin'
 user.email = ''
 user.password = '*'
+user.superuser = 1
 session = settings.Session()
 session.add(user)
 session.commit()
