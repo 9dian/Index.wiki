@@ -292,6 +292,39 @@ mysql> select * from users;
 
 ```
 
+## 1.10.14 
+```
+# navigate to the airflow installation directory
+$ cd ~/airflow
+$ python
+Python 2.7.9 (default, Feb 10 2015, 03:28:08)
+Type "help", "copyright", "credits" or "license" for more information.
+>>> from airflow import models, settings
+>>> from airflow.contrib.auth.backends.password_auth import PasswordUser
+>>> user = PasswordUser(models.User())
+>>> user.username = 'new_user_name'
+>>> user.email = 'new_user_email@example.com'
+>>> user.password = 'set_the_password'
+>>> session = settings.Session()
+>>> session.add(user)
+>>> session.commit()
+>>> session.close()
+>>> exit()
+```
+```
+from airflow import models, settings
+from airflow.contrib.auth.backends.password_auth import PasswordUser
+user = PasswordUser(models.User())
+user.username = 'admin'
+user.email = ''
+user.password = '*'
+session = settings.Session()
+session.add(user)
+session.commit()
+session.close()
+exit()
+```
+
 
 # 技巧
 ## airflow1.8 task(BashOperator)中hiveql/sparksql
