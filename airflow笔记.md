@@ -291,8 +291,8 @@ mysql> select * from users;
 +----+----------------+--------------------------------+--------------------------------------------------------------+
 
 ```
-
-## 1.10.14 
+## airflow1.8(python2.7)新建用户
+ Python 
 ```
 # navigate to the airflow installation directory
 $ cd ~/airflow
@@ -327,7 +327,38 @@ exit()
 ```
 
 
+## 1.10.14 用户
+命令行 (RBAC UI)
+```
+airflow users create  --username admin --role Admin --password ***12**** --email ''  --firstname '' --lastname ''
+```
+
+WEB authenticate is not effective in (so disable it) RBAC UI
+
+
+
 # 技巧
+## Backfill:
+
+光从字面意思比较难理解，但是后来去查了一下文档结合他的行为看了一下可以把它简单的理解成当你错过了某一次执行时间之后，往回去补充执行的行为。我们可以使用手动方法来执行这个行为。
+```
+airflow backfill aipdc*_et -s 2015-06-01 -e 2015-06-07
+```
+他会回补这个时间段开始的 和 -e 后面时间段结束期间所有的任务执行。回补的意思就是把没有执行的操作都执行一遍。
+
+这个特性想法很好，但是自自动触发的时候不注意就会产生非常不可预期的问题。
+
+在给 dag 配置的时候指定的 default_args 上面有一个参数 start_date。如果我们不给 dag 指定不回补，那么 airflow 会默认回补从系统当前时间到我们指定的 start_date 期间的任务。如果这个参数设置得不恰当会打来恐怖的回补，所以一般我都会禁用回补。
+```
+the_dag = DAG(
+    '**_dag',
+    default_args=default_args,
+    schedule_interval=u'0 0 * * *',
+    catchup=False)
+```
+指定 _catchup=False _。让他从最新的任务时间点开始执行，详细内容参考官方文档[Catchup](https://airflow.apache.org/docs/apache-airflow/1.10.14/dag-run.html?highlight=catchup#catchup)。
+
+
 ## airflow1.8 task(BashOperator)中hiveql/sparksql
 使用hive -e或beeline -e时, hiveql/sparkSQL中使用 "-- sql ;" 作为注释行(注意行尾的;), 此时的hive -e或beeline -e在命令直接执行或放到某个bash shell中执行此shell都没有问题, 但如果让此shell作为airflow1.8 dag的task(BashOperator)执行则会挂起/卡住在首个"-- sql ;" 作为注释行.
 
