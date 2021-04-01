@@ -338,6 +338,19 @@ WEB authenticate is not effective in (so disable it) RBAC UI
 
 
 # 技巧
+## BashOperator
+BashOperator 的bash_command值最后必须加一个空格符。
+```
+speech_dialog_et = BashOperator(
+    task_id='speech_dialog_et',
+    bash_command='{{ params.shell_dir }}/speech_dialog_et.sh {{ yesterday_ds }} {{ ds_nodash }} ',
+    params={'shell_dir': script_dir},
+    retries=1,
+    dag=dag,
+)
+
+```
+
 ## Backfill:
 
 光从字面意思比较难理解，但是后来去查了一下文档结合他的行为看了一下可以把它简单的理解成当你错过了某一次执行时间之后，往回去补充执行的行为。我们可以使用手动方法来执行这个行为。
