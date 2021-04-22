@@ -171,20 +171,10 @@ REPLACE语句
 hive> ALTER TABLE employee REPLACE COLUMNS (id int, name string);
 </pre>
 #### （4）、增加表的属性
-<pre>
-ALTER TABLE table_name SET TBLPEOPERTIES table_properties;
-</pre>
-用户可以使用这个语句增加表属性,table_properties的结构为(property_name=property_value,property_name=property_value, ...)，目前last_modified_time(最后修改时间)，last_modified_user(做最后修改的用户)是由Hive自动管理的。用户可以向列中添加自己的属性，然后使用DISCRIBE EXTEBDED TABLE来获取这些信息。
-
 #### （5）、增加SerDE属性
-<pre>
-ALTER TABLE table_name SET SERDE serde_class_name
-[WHIT SERDEPROPERTIES serde_properties];
-ALTER TABLE table_name SET SERDEPROPERTIES serde_properties;
-</pre>
-上面两个命令都允许用户想SerDE对象增加用户定义的元数据。Hive为了序列化和反序列化数据，将会初始化SerDE属性，并将属性传给表的SerDE。这样用户可以为自定义的SerDe存储属性。上面serde_properties的结构为(property_name=property_value,property_name=property_value, ...)。
-
 #### （6）、修改表文件格式和组织
+
+https://cwiki.apache.org/confluence/display/Hive/LanguageManual+DDL#LanguageManualDDL-Add/ReplaceColumns
 <pre>
 ALTER TABLE table_name SET FILEFORMAT file_format;
 ALTER TABLE table_name CLUSTERED BY (col_name, col_name, ...)
@@ -200,7 +190,7 @@ alter table table_name change column complete_status complete_status string；
 </pre>
 
 ## 修改字段名
-alter table table_name add  columns(location_id string) ；
+alter table table_name add columns(location_id string) ；
 
 alter table table_name change column complete_status complete_status string；
 
@@ -221,7 +211,7 @@ alter table table_name partition(p='20190101') change column complete_status co
 
 通过添加partition一个一个分区修改 ，
 
-hive 1.1.0后可以使用cascoda，在alter table语句后添加cascade关键字执行，一劳永逸。
+hive 1.1.0后可以使用cascade，在alter table语句后添加cascade关键字执行，一劳永逸。
 
 注意：CASCADE命令更改表更改列将更改表元数据的列，并将相同的更改级联到所有分区元数据
 
