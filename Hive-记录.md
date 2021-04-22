@@ -157,7 +157,8 @@ hive> ALTER TABLE employee CHANGE salary salary Double;
 
 #### （3）、增加/更新列
 
-ADD COLUMNS允许用户在当前列的末尾，分区列之前添加新的列，REPLACE COLUMNS允许用户更新列，更新的过程是先删除当前的列，然后在加入新的列。注：只有在使用native的SerDE时才可以这么做。
+ADD COLUMNS允许用户在当前列的末尾，分区列之前添加新的列。
+REPLACE COLUMNS 删除所有现有的列并添加新的列集。这仅适用于具有本机SerDe（DynamicSerDe，MetadataTypedColumnsetSerDe，LazySimpleSerDe和ColumnarSerDe）的表。有关更多信息，请参考Hive SerDe。替换列也可用于删除列。例如，"ALTER TABLE test_change REPLACE COLUMNS (a int, b int);" 。
 <pre>
 ALTER TABLE table_name ADD|REPLACE COLUMNS (col_name data_type [CONMMENT col_comment], ...);
 </pre>
@@ -166,10 +167,8 @@ ALTER TABLE table_name ADD|REPLACE COLUMNS (col_name data_type [CONMMENT col_com
 hive> ALTER TABLE employee ADD COLUMNS (dept STRING COMMENT 'Department name');
 </pre>
 REPLACE语句
-
-以下从employee表中查询删除的所有列，并使用emp替换列：
 <pre>
-hive> ALTER TABLE employee REPLACE COLUMNS ( eid INT empid Int, ename STRING name String);
+hive> ALTER TABLE employee REPLACE COLUMNS (id int, name string);
 </pre>
 #### （4）、增加表的属性
 <pre>
