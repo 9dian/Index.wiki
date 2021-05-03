@@ -6,7 +6,10 @@ mvn -e  archetype:generate -DarchetypeGroupId=org.apache.flink -DarchetypeArtifa
 ```
 
 # build & deploy record
+ref:  https://ci.apache.org/projects/flink/flink-docs-master/docs/flinkdev/building/
 
+## old version: 1.10.1
+```
 wget https://github.com/apache/flink/archive/release-1.10.1.tar.gz
 ls -lhtr
 rm release-1.10.1.tar.gz
@@ -79,25 +82,18 @@ find . -name pom.xml -exec grep 'commons-cli' {} \; -print
 find . -name pom.xml -exec grep 'commons' {} \; -print
 ls
 
-
-
 <dependency>
 	<groupId>org.apache.flink</groupId>
 	<artifactId>flink-hadoop-compatibility_2.11</artifactId>
 	<version>${flink.version}</version>
 </dependency>
 
+```
 
 
+## Sample Code
 
-
-
-
-
-
-
-
-
+```
 
 val streamEnv = StreamExecutionEnvironment.getExecutionEnvironment
 streamEnv.setStreamTimeCharacteristic(TimeCharacteristic.EventTime)
@@ -110,7 +106,7 @@ val tableEnvSettings = EnvironmentSettings.newInstance()
 val tableEnv = StreamTableEnvironment.create(streamEnv, tableEnvSettings)
 tableEnv.getConfig.getConfiguration.set(ExecutionCheckpointingOptions.CHECKPOINTING_MODE, CheckpointingMode.EXACTLY_ONCE)
 tableEnv.getConfig.getConfiguration.set(ExecutionCheckpointingOptions.CHECKPOINTING_INTERVAL, Duration.ofSeconds(20))
-注册HiveCatalog
+//  注册HiveCatalog
 val catalogName = "my_catalog"
 val catalog = new HiveCatalog(
   catalogName,              // catalog name
@@ -120,8 +116,8 @@ val catalog = new HiveCatalog(
 )
 tableEnv.registerCatalog(catalogName, catalog)
 tableEnv.useCatalog(catalogName)
-创建Kafka流表
-Kafka topic中存储的是JSON格式的埋点日志，建表时用计算列生成事件时间与水印。1.11版本SQL Kafka Connector的参数相比1.10版本有一定简化。
+// 创建Kafka流表
+// Kafka topic中存储的是JSON格式的埋点日志，建表时用计算列生成事件时间与水印。1.11版本SQL Kafka Connector的参数相比1.10版本有一定简化。
 
 tableEnv.executeSql("CREATE DATABASE IF NOT EXISTS stream_tmp")
 tableEnv.executeSql("DROP TABLE IF EXISTS stream_tmp.analytics_access_log_kafka")
@@ -153,8 +149,12 @@ tableEnv.executeSql(
     |)
   """.stripMargin
 )
-前面已经注册了HiveCatalog，故在Hive中可以观察到创建的Kafka流表的元数据（注意该表并没有事实上的列）。
+// 前面已经注册了HiveCatalog，故在Hive中可以观察到创建的Kafka流表的元数据（注意该表并没有事实上的列）。
 
+
+```
+
+```
 hive> DESCRIBE FORMATTED stream_tmp.analytics_access_log_kafka;
 OK
 # col_name              data_type               comment
@@ -320,167 +320,7 @@ streaming-source.consume-start-offset：开始消费的时间戳，同样需要�
 
 The End
 Flink 1.11的Hive Streaming功能大大提高了Hive数仓的实时性，对ETL作业非常有利，同时还能够满足流式持续查询的需求，具有一定的灵活性。
+```
 
 
-
-
-'00001C11100001021301970522740000', '00001C11100001021301991731480000', '00001C11100001021301970570840000'
-
-
-
-
-
-
-
-
-
-select * from speech_dialog where year_month=202009 and to_date(time) between '2020-09-07' and '2020-09-13'
-where length(nlu_classifier)>0 and length(nlu_domain)>0 and nlu_domain = 'DeviceControl'
-limit 10
-
-select time, asr, client_id, mid, sn, speech_source, reply_text, reply_tts_url, audio_uri, nlu from speech_dialog where year_month=202009 and to_date(time) between '2020-09-07' and '2020-09-13'
-and  length(nlu_classifier)>0 and length(nlu_domain)>0 and nlu_domain = 'DeviceControl'
-order by time
-limit 10
-
-select distinct nlu_l3 from  intent where year_month=202008
-
-select time, asr, client_id, mid, sn, speech_source, reply_text, reply_tts_url, audio_uri, nlu from speech_dialog where year_month=202009 and to_date(time) between '2020-09-07' and '2020-09-13'
-and  length(nlu_classifier)>0 and length(nlu_domain)>0 and nlu_intent = 'DeviceControl'
-order by time
-limit 10
-
-
-select to_date(time) dd, count(1) from speech_dialog where year_month=202009 and to_date(time) between '2020-09-07' and '2020-09-13'
-and  length(nlu_classifier)>0 and length(nlu_domain)>0 and nlu_domain = 'DeviceControl'
-group by dd order by dd
-limit 10
-
-
-
-hive> desc formatted speaker_orionstar;
-OK
-# col_name              data_type               comment
-
-action                  string
-action_vod              string
-bluetooth_status        string
-mic_status              string
-network_status          string
-speaker_device_id       string
-dtm_str                 string
-volume                  string
-volume_status           string
-
-# Partition Information
-# col_name              data_type               comment
-
-part_dt                 string
-
-# Detailed Table Information
-Database:               tmp
-Owner:                  hive
-CreateTime:             Fri Aug 28 16:39:27 CST 2020
-LastAccessTime:         UNKNOWN
-Protect Mode:           None
-Retention:              0
-Location:               hdfs://mrpl101:8020/user/hive/warehouse/tmp.db/speaker_orionstar
-Table Type:             MANAGED_TABLE
-Table Parameters:
-        numPartitions           76
-        spark.sql.create.version        2.2 or prior
-        spark.sql.sources.schema.numPartCols    1
-        spark.sql.sources.schema.numParts       1
-        spark.sql.sources.schema.part.0 {\"type\":\"struct\",\"fields\":[{\"name\":\"action\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"action_vod\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"bluetooth_status\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"mic_status\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"network_status\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"speaker_device_id\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"dtm_str\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"volume\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"volume_status\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}},{\"name\":\"part_dt\",\"type\":\"string\",\"nullable\":true,\"metadata\":{}}]}
-        spark.sql.sources.schema.partCol.0      part_dt
-        transient_lastDdlTime   1598605829
-
-# Storage Information
-SerDe Library:          org.apache.hadoop.hive.ql.io.parquet.serde.ParquetHiveSerDe
-InputFormat:            org.apache.hadoop.hive.ql.io.parquet.MapredParquetInputFormat
-OutputFormat:           org.apache.hadoop.hive.ql.io.parquet.MapredParquetOutputFormat
-Compressed:             No
-Num Buckets:            -1
-Bucket Columns:         []
-Sort Columns:           []
-Storage Desc Params:
-        serialization.format    1
-Time taken: 0.336 seconds, Fetched: 45 row(s)
-hive>
-
-
-
-
-
-
-datadir=/var/lib/mysql
-socket=/var/lib/mysql/mysql.sock
-
-# Disabling symbolic-links is recommended to prevent assorted security risks
-symbolic-links=0
-
-log-error=/var/log/mysqld.log
-pid-file=/var/run/mysqld/mysqld.pid
-
-
-mysql     3321     1  0 Jul06 ?        14:44:28 /usr/sbin/mysqld --daemonize --pid-file=/var/run/mysqld/mysqld.pid
-
-/opt/cloudera/parcels/CDH/lib/hue/build/env
-
-2
-
-
---cm-managed
-
-D9（复式洗衣机）、DA（波轮洗衣机）、 DB （滚筒洗衣机）、 DC
-
-
-
-kinit cdh-master/admin@DOMAIN.COM
-kadmin -q  "addprinc test/DOMAIN.COM@DOMAIN.COM"
-kdestroy
-klist -f
-kinit test/DOMAIN.COM@DOMAIN.COM
-klist -f
-su - hive
-
- !connect jdbc:hive2://retail3:10000/aipdc;principal=hive/retail3@DOMAIN.COM
-
- !connect jdbc:hive2://retail3:10000/aipdc;principal=hive/retail1@DOMAIN.COM
- 
- beeline -u 'jdbc:hive2://retail3:10000/aipdc;principal=hive/retail3@DOMAIN.COM'
- 
-+------------------------+--------------+------------------+-----------+---------------------------------------+-----------------+-----------------------------------+-------------+--+
-|          time          | category_no  |  iot_device_id   | is_batch  |                  mid                  | operate_status  |                sn                 | year_month  |
-+------------------------+--------------+------------------+-----------+---------------------------------------+-----------------+-----------------------------------+-------------+--+
-| 2020-03-01 00:03:29.0  | 21           | 1099512809079    | true      | 4ecf8c80-4455-4fd0-8153-a7ce998203b1  | success         | 00158D0001F1E9D4                  | 202003      |
-| 2020-03-01 00:03:37.0  | AC           | 145135535479630  | false     | 049f33b0f955f37edced0fb3061d8f66      | success         | 000000311222509479C0703901160000  | 202003      |
-+------------------------+--------------+------------------+-----------+---------------------------------------+-----------------+-----------------------------------+-------------+--+
-
-
-
-
-2020-10-30 22:11:07,496 WARN  org.apache.hadoop.security.UserGroupInformation: [HiveServer2-Background-Pool: Thread-87]: PriviledgedActionException as:hive/retail3@DOMAIN.COM (auth:KERBEROS) cause:org.apache.thrift.transport.TTransportException: Peer indicated failure: Problem with callback handler
-
-
-2020-10-30 22:11:07,496 WARN  org.apache.sentry.provider.db.SimpleDBProviderBackend: [HiveServer2-Background-Pool: Thread-87]: Unable to obtain privileges from server: null. Will retry for 3 time(s)
-
-也就是说在sentry-site里sentry.hive.sync.drop 设置为false 即可；
-
-
-Error: Error while compiling statement: FAILED: SemanticException No valid privileges
- User hive does not have privileges for SWITCHDATABASE
- The required privileges: Server=retail4->Db=tmp->Table=*->Column=*->action=select;Server=retail4->Db=tmp->Table=*->Column=*->action=insert; (state=42000,code=40000) 
-
- 
- 
-https://ts-bp1945kekiak44xv9.influxdata.tsdb.aliyuncs.com:8086   
-ops_ro_1
-ai12#$56
-
-curl -u 'ops_ro_1:ai12#$56' -G 'https://ts-bp1945kekiak44xv9.influxdata.tsdb.aliyuncs.com:8086/query?pretty=true&db=ai_plat_speech'  --data-urlencode "q=select \"device.aiDeviceId\",\"device.iotDeviceId\",\"device.serialNo\" from \"midea.ai.speech.intent\"  where time >= '2020-07-10 00:00:00' and time < '2020-07-11 00:00:00' limit 10  TZ('Asia/Shanghai')"
-
-curl -u 'ops_ro_1:ai12#$56' -G 'https://ts-bp1945kekiak44xv9.influxdata.tsdb.aliyuncs.com:8086/query?db=ai_plat_speech'  --data-urlencode "q=select \"device.aiDeviceId\",\"device.iotDeviceId\",\"device.serialNo\" from \"midea.ai.speech.intent\"  where time >= '2020-07-10 00:00:00' and time < '2020-07-11 00:00:00' limit 10  TZ('Asia/Shanghai')"
-
- 
  
