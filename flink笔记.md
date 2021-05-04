@@ -5,6 +5,85 @@
 mvn -e  archetype:generate -DarchetypeGroupId=org.apache.flink -DarchetypeArtifactId=flink-quickstart-java -DarchetypeVersion=1.11.1 -DinteractiveMode=false -DarchetypeCatalog=local  -Dpackage=ai -Da tifactId=rtflow1 -DgroupId=ai
 ```
 
+## 增加Test类
+基于quick start Project， 增加org.myorg.quickstart.Test类。
+
+Java project dir： /home/ubuntu/dev/quickstart/
+
+Java Class文件路径：/home/ubuntu/dev/quickstart/src/main/java/org/myorg/quickstart, org.myorg.quickstart.Test
+
+```
+package org.myorg.quickstart;
+
+import org.apache.flink.api.common.functions.FlatMapFunction;
+import org.apache.flink.api.java.tuple.Tuple2;
+import org.apache.flink.api.java.utils.ParameterTool;
+import org.apache.flink.streaming.api.datastream.DataStreamSource;
+import org.apache.flink.streaming.api.datastream.SingleOutputStreamOperator;
+import org.apache.flink.streaming.api.environment.StreamExecutionEnvironment;
+import org.apache.flink.util.Collector;
+
+public class Test {
+
+    public static void main(String[] args) throws Exception {
+        final String hostname;
+        final int port;
+        try {
+            ParameterTool params = ParameterTool.fromArgs(args);
+            port = params.getInt("port");
+            hostname = params.get("hostname");
+        } catch (Exception e) {
+            System.err.println("USAGE: Please run 'Test --hostname <hostname> --port <port>'");
+            return;
+        }
+        // set up the streaming execution environment
+        final StreamExecutionEnvironment env = StreamExecutionEnvironment.getExecutionEnvironment();
+
+        // get data from **stream
+        DataStreamSource<String> stream = env.socketTextStream(hostname, port);
+
+        // aggregation
+        SingleOutputStreamOperator<Tuple2<String, Integer>> sum = stream.flatMap(new LineSplitter())
+                .keyBy(0)
+                .sum(1);
+
+        sum.print();
+
+        env.execute("Test: WordCount from SocketTextStream");
+    }
+
+    public static final class LineSplitter implements FlatMapFunction<String, Tuple2<String, Integer>> {
+
+        public void flatMap(String s, Collector<Tuple2<String, Integer>> collector) {
+            String[] tokens = s.toLowerCase().split("\\W+");
+
+            for (String token: tokens) {
+                if (token.length() > 0) {
+                    collector.collect(new Tuple2<String, Integer>(token, 1));
+                }
+            }
+        }
+    }
+}
+
+```
+## build quickstart project
+```
+mvn clean package -DskipTests
+```
+
+## test Socket Server 
+```
+nc -lk 127.0.0.1 9000
+```
+
+## Flink运行
+
+```
+flink run -c org.myorg.quickstart.Test quickstart-0.1.jar --port 9000 --hostname 127.0.0.1
+
+```
+
 # build & deploy record
 ref:  https://ci.apache.org/projects/flink/flink-docs-master/docs/flinkdev/building/
 
