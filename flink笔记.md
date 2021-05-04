@@ -77,12 +77,18 @@ mvn clean package -DskipTests
 nc -lk 127.0.0.1 9999
 ```
 
+此处输入的内容作为flink应用的输入。
+
 ## Flink运行
 
 ```
-flink run -c org.myorg.quickstart.Test quickstart-0.1.jar --port 9999 --hostname 127.0.0.1
+/home/ubuntu/dev/flink-1.12.2/build-target/bin/flink run -c org.myorg.quickstart.Test quickstart-0.1.jar --port 9999 --hostname 127.0.0.1
 
 ```
+flink应用运行后，可以在flink UI查看相关信息。
+
+另外在flink的log目录（/home/ubuntu/dev/flink-1.12.2/build-target/log）下的 .out 文件中查看运行信息。
+
 
 # build & deploy record
 ref:  https://ci.apache.org/projects/flink/flink-docs-master/docs/flinkdev/building/
