@@ -40,9 +40,9 @@ mapreduce.reduce.memeory.mb
 ```
 
 NameNode HDFS master节点进程，管理文件系统元数据（metadata）。
-DataNode Daemons 进程是HDFS的slave节点（daemon），管理文件系统元数据（metadata）。
+DataNode Daemons 进程是HDFS的slave节点（daemon），
 
-ResourceManager 复杂给集群中的应用分配计算资源，资源的分配单元是是预定义的CPU核心和内存的组合称为容器（containers）。
+ResourceManager 负责给集群中的应用分配计算资源，资源的分配单元是是预定义的CPU核心和内存的组合称为容器（containers）。
 容器份额（分配），可以在集群中配置最小、最大阈值。
 ResourceManager跟踪应用结束并释放其资源时的可用容量，也会跟踪应用运行时的状态。
 
