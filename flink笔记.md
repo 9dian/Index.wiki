@@ -1,4 +1,12 @@
 # 开发环境
+## Build from source
+ref:  https://ci.apache.org/projects/flink/flink-docs-master/docs/flinkdev/building/
+
+```
+mvn clean install -DskipTests -Dfast
+```
+
+
 ##  quick start
 创建工程: mvn -e  archetype:generate -DarchetypeGroupId=org.apache.flink -DarchetypeArtifactId=flink-quickstart-java -DarchetypeVersion=1.11.1 -DinteractiveMode=false -DarchetypeCatalog=local  -Dpackage=ai -Da tifactId=rtflow1 -DgroupId=ai
 ```
