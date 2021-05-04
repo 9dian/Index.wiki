@@ -74,13 +74,13 @@ mvn clean package -DskipTests
 
 ## test Socket Server 
 ```
-nc -lk 127.0.0.1 9000
+nc -lk 127.0.0.1 9999
 ```
 
 ## Flink运行
 
 ```
-flink run -c org.myorg.quickstart.Test quickstart-0.1.jar --port 9000 --hostname 127.0.0.1
+flink run -c org.myorg.quickstart.Test quickstart-0.1.jar --port 9999 --hostname 127.0.0.1
 
 ```
 
