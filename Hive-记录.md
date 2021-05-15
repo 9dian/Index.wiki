@@ -177,6 +177,9 @@ hive> ALTER TABLE employee REPLACE COLUMNS (id int, name string);
 https://cwiki.apache.org/confluence/display/Hive/LanguageManual+DDL#LanguageManualDDL-Add/ReplaceColumns
 <pre>
 ALTER TABLE table_name SET FILEFORMAT file_format;
+
+ALTER TABLE table_name SET TBLPROPERTIES ('comment' = new_comment);
+
 ALTER TABLE table_name CLUSTERED BY (col_name, col_name, ...)
 [SORTED By (col_name, ...)] INTO num_buckets BUCKETS;
 </pre>
