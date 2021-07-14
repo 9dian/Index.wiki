@@ -96,6 +96,10 @@ alter table tmp.ods_smart_speaker_reportdata_state add partition (part_dt='2020-
 
 alter table aipdc.device_domain_stage drop partition(year_month=202008)
 
+## update分区
+
+ALTER TABLE dwd_vision_inferimage_d PARTITION(year = 2020) SET LOCATION 'hdfs://user/user1/dwd_vision_inferimage_d/2020';
+
 ## Hive查看分区信息
 show table extended like ods_smart_speaker_reportdata_state partition (part_dt='2020-09-01');
 
