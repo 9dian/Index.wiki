@@ -185,9 +185,10 @@ set mem_limit=20g
 解决方案1： 
 impala启动时加 -use_local_tz_for_unix_timestamp_conversions=true。 
 在cdh里面，impala->配置->mpala Daemo ->Impala Daemon 命令行参数高级配置代码段（安全阀） 加:
-`-use_local_tz_for_unix_timestamp_conversions`
-`-convert_legacy_hive_parquet_utc_timestamps`
-
+<pre>
+-use_local_tz_for_unix_timestamp_conversions
+-convert_legacy_hive_parquet_utc_timestamps
+</pre>
 
 
 # Hive CTE 
