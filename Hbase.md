@@ -144,8 +144,9 @@ Valid starting       Expires              Service principal
 
 # 问题处理
 ## RpcRetryingCaller - Call exception
-用JAVA API连接HBase的过程中出现了RpcRetryingCaller Call exception问题，Log日志显示多次连接Hbase数据库失败（实际上应该是请求Zookeeper服务器），异常日志。
+用JAVA API连接HBase的过程中出现了RpcRetryingCaller Call exception，日志显示多次连接失败并重试，示例异常日志如下。
 <pre>
+看着像是请求Zookeeper服务器的报错 ... 待分析。 
 [INFO ] 2021-07-20 20:24:41.154 [hconnection-0x71cf1b07-metaLookup-shared--pool2-t1] RpcRetryingCaller - Call exception, tries=10, retries=35, started=38390 ms ago, cancelled=false, msg=retail3 row 'speechdialog,,99999999999999' on table 'hbase:meta' at region=hbase:meta,,1.1588230740, hostname=retail3,60020,1626745338656, seqNum=0
 [INFO ] 2021-07-20 20:24:51.234 [hconnection-0x71cf1b07-metaLookup-shared--pool2-t1] RpcRetryingCaller - Call exception, tries=11, retries=35, started=48472 ms ago, cancelled=false, msg=retail3 row 'speechdialog,,99999999999999' on table 'hbase:meta' at region=hbase:meta,,1.1588230740, hostname=retail3,60020,1626745338656, seqNum=0
 [INFO ] 2021-07-20 20:25:29.671 [hconnection-0x71cf1b07-metaLookup-shared--pool2-t2] RpcRetryingCaller - Call exception, tries=10, retries=35, started=38330 ms ago, cancelled=false, msg=retail3 row 'speechdialog,,99999999999999' on table 'hbase:meta' at region=hbase:meta,,1.1588230740, hostname=retail3,60020,1626745338656, seqNum=0
