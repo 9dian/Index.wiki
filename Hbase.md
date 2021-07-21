@@ -142,6 +142,30 @@ Valid starting       Expires              Service principal
 
 [root@retail1 ~]# hdfs dfs -cp -f  hdfs://retail4:8020/tmp/bak/archive/data/default/TestTable hdfs://retail4:8020/hbase/archive/data/default/
 
+# 问题处理
+## RpcRetryingCaller - Call exception
+用JAVA API连接HBase的过程中出现了RpcRetryingCaller Call exception问题，Log日志显示多次连接Hbase数据库失败（实际上应该是请求Zookeeper服务器），异常日志。
+<pre>
+[INFO ] 2021-07-20 20:24:41.154 [hconnection-0x71cf1b07-metaLookup-shared--pool2-t1] RpcRetryingCaller - Call exception, tries=10, retries=35, started=38390 ms ago, cancelled=false, msg=retail3 row 'speechdialog,,99999999999999' on table 'hbase:meta' at region=hbase:meta,,1.1588230740, hostname=retail3,60020,1626745338656, seqNum=0
+[INFO ] 2021-07-20 20:24:51.234 [hconnection-0x71cf1b07-metaLookup-shared--pool2-t1] RpcRetryingCaller - Call exception, tries=11, retries=35, started=48472 ms ago, cancelled=false, msg=retail3 row 'speechdialog,,99999999999999' on table 'hbase:meta' at region=hbase:meta,,1.1588230740, hostname=retail3,60020,1626745338656, seqNum=0
+[INFO ] 2021-07-20 20:25:29.671 [hconnection-0x71cf1b07-metaLookup-shared--pool2-t2] RpcRetryingCaller - Call exception, tries=10, retries=35, started=38330 ms ago, cancelled=false, msg=retail3 row 'speechdialog,,99999999999999' on table 'hbase:meta' at region=hbase:meta,,1.1588230740, hostname=retail3,60020,1626745338656, seqNum=0
+[INFO ] 2021-07-20 20:25:39.687 [hconnection-0x71cf1b07-metaLookup-shared--pool2-t2] RpcRetryingCaller - Call exception, tries=11, retries=35, started=48346 ms ago, cancelled=false, msg=retail3 row 'speechdialog,,99999999999999' on table 'hbase:meta' at region=hbase:meta,,1.1588230740, hostname=retail3,60020,1626745338656, seqNum=0
+[INFO ] 2021-07-20 20:26:18.125 [hconnection-0x71cf1b07-metaLookup-shared--pool2-t3] RpcRetryingCaller - Call exception, tries=10, retries=35, started=38231 ms ago, cancelled=false, msg=retail3 row 'speechdialog,,99999999999999' on table 'hbase:meta' at region=hbase:meta,,1.1588230740, hostname=retail3,60020,1626745338656, seqNum=0
+[INFO ] 2021-07-20 20:26:28.178 [hconnection-0x71cf1b07-metaLookup-shared--pool2-t3] RpcRetryingCaller - Call exception, tries=11, retries=35, started=48285 ms ago, cancelled=false, msg=retail3 row 'speechdialog,,99999999999999' on table 'hbase:meta' at region=hbase:meta,,1.1588230740, hostname=retail3,60020,1626745338656, seqNum=0
+[INFO ] 2021-07-20 20:27:06.826 [hconnection-0x71cf1b07-metaLookup-shared--pool2-t4] RpcRetryingCaller - Call exception, tries=10, retries=35, started=38342 ms ago, cancelled=false, msg=retail3 row 'speechdialog,,99999999999999' on table 'hbase:meta' at region=hbase:meta,,1.1588230740, hostname=retail3,60020,1626745338656, seqNum=0
+[INFO ] 2021-07-20 20:27:16.858 [hconnection-0x71cf1b07-metaLookup-shared--pool2-t4] RpcRetryingCaller - Call exception, tries=11, retries=35, started=48374 ms ago, cancelled=false, msg=retail3 row 'speechdialog,,99999999999999' on table 'hbase:meta' at region=hbase:meta,,1.1588230740, hostname=retail3,60020,1626745338656, seqNum=0
+</pre>
+
+解决方法：
+hosts文件添加HBase集群各个节点hostname，如：
+<pre>
+**.**.**.114 retail*
+**.**.**.1*5 retail*
+**.**.**.1*2 retail*
+**.**.**.1*3 retail*
+</pre>
+
+
 # HDFS Read调优
 
 在基于 HDFS 存储的 HBase 中，主要有两种调优方式：
