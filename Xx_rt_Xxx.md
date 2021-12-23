@@ -7,7 +7,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
-  <groupId>com.midea.ai</groupId>
+  <groupId>com.aai</groupId>
   <artifactId>aip-rt-speaker</artifactId>
   <version>1.0-SNAPSHOT</version>
 
@@ -427,7 +427,7 @@ export SPARK_KAFKA_VERSION=0.10
 export SPARK_DIST_CLASSPATH=$(hadoop classpath)
 export YARN_CONF_DIR=/etc/hadoop/conf.cloudera.yarn/
 export SPARK_HOME=/opt/cloudera/parcels/SPARK2/lib/spark2
-nohup spark2-submit --class midea.ai.Kafka2HiverSpeakerDataLoader --master yarn --deploy-mode cluster --driver-memory 4G --conf spark.driver.memoryOverhead=512 --executor-memory 12G --num-executors 6 /cdhdata/aipdc/aip-rt-speaker-jar-with-dependencies.jar  --files /cdhdata/aipdc/speaker.conf --conf "spark.driver.extraJavaOptions=-Dconfig.file=/cdhdata/aipdc/speaker.conf" --conf "spark.executor.extraJavaOptions=-Dconfig.file=/cdhdata/aipdc/speaker.conf"  --conf hive.exec.max.dynamic.partitions=10000 --conf yarn.nodemanager.resource.memory-mb=16384 --conf mapreduce.map.memory.mb=4096 --conf mapreduce.reduce.memory.mb=8192 --conf spark.yarn.am.memory=2g --conf spark.task.maxFailures=1 >> logs/speaker.log  2>&1 &
+nohup spark2-submit --class aai.Kafka2HiverSpeakerDataLoader --master yarn --deploy-mode cluster --driver-memory 4G --conf spark.driver.memoryOverhead=512 --executor-memory 12G --num-executors 6 /cdhdata/aipdc/aip-rt-speaker-jar-with-dependencies.jar  --files /cdhdata/aipdc/speaker.conf --conf "spark.driver.extraJavaOptions=-Dconfig.file=/cdhdata/aipdc/speaker.conf" --conf "spark.executor.extraJavaOptions=-Dconfig.file=/cdhdata/aipdc/speaker.conf"  --conf hive.exec.max.dynamic.partitions=10000 --conf yarn.nodemanager.resource.memory-mb=16384 --conf mapreduce.map.memory.mb=4096 --conf mapreduce.reduce.memory.mb=8192 --conf spark.yarn.am.memory=2g --conf spark.task.maxFailures=1 >> logs/speaker.log  2>&1 &
 
 ###end: Kafka2HiverSpeakerDataLoader ###
 ```
@@ -442,7 +442,7 @@ nohup spark2-submit --class midea.ai.Kafka2HiverSpeakerDataLoader --master yarn 
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
-  <groupId>com.midea.ai</groupId>
+  <groupId>com.aai</groupId>
   <artifactId>aip-rtd-flow</artifactId>
   <version>1.0-SNAPSHOT</version>
 <!--
@@ -1243,7 +1243,7 @@ public class SwaggerConfig  {
                 .version("0.1-snapshot")
                 .contact(new Contact("aipdc",
                         "aipdc",
-                        "xiaoqiaoxq@midea.com"))
+                        ""))
                 .build();
     }
 }
