@@ -96,13 +96,13 @@ ubuntu@dev01:/usr/local/confluent-4.0.0/etc$ vim ./kafka-rest/kafka-rest.propert
 	
 80/80	地址段访问
 	
-122.226.185.212
+
 
 允许	自定义 TCP
 	
 5001/5001	地址段访问
 	
-122.226.185.212
+
 
 [zk: 172.18.98.75,172.18.98.76,172.18.98.77(CONNECTED) 2] get /controller
 {"version":1,"brokerid":1,"timestamp":"1535473474613"}
