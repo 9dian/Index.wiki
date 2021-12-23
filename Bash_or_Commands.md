@@ -20,11 +20,6 @@ $ curl http://whatismyip.akamai.com
 216.239.32.10
 ```
 
-## sed中特殊字符
-https://unix.stackexchange.com/questions/32907/what-characters-do-i-need-to-escape-when-using-sed-in-a-sh-script
-
-
-
 ## grep中特殊字符
 
 ## awk中特殊字符
@@ -63,6 +58,14 @@ hello world!
 </pre>
 
 # sed
+
+## sed中特殊字符
+https://unix.stackexchange.com/questions/32907/what-characters-do-i-need-to-escape-when-using-sed-in-a-sh-script
+
+## 支持换号匹配
+sed ':a;N;$!ba;s/\t#\n\tpap/NewString/g' file
+
+
 ## add BOM to csv file
 
 ### UTF-8
