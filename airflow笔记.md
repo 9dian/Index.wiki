@@ -394,7 +394,7 @@ insert into tmp.daily_speaker partition (year_month)
 select regexp_replace('${date_start}', '-', ''), sn, 1, $year_month from aipdc.intent where year_month=$year_month and to_date(time) = '${date_start}' and speech_source='speaker' group by sn;
 "
 
-beeline -u 'jdbc:hive2://10.16.5.39:10009/aipdc;' -n hive -e " \
+beeline -u 'jdbc:hive2://ip:10009/aipdc;' -n hive -e " \
 set io.sort.mb=512;
 set hive.exec.compress.intermediate=true;
 set mapreduce.map.memory.mb=2048;
@@ -437,7 +437,7 @@ select t1.domoy, t1.c1d, t2.c2d_excluding_end, t3.c3d_excluding_end, t7.c7d_excl
 ) t60 on t1.domoy = t60.domoy and t1.speech_source = t60.speech_source; 
 
 -- ### begin: 每日汇总 '设备数基础指标,如:累计,新增,日活等' ;
--- # 1)语音家电和美居(非小美音箱) ;
+-- # 1)
 insert into aipdc.device_base_stage
 select COALESCE(t1.domoy,t2.domoy,t3.domoy), COALESCE(t2.new_cnt,0) new_cnt, (t3.pre_device_cnt + coalesce(t2.new_cnt,0)) as accumulate_cnt, COALESCE(t1.active_cnt, 0), null active2_cnt, COALESCE(t1.speech_source,t2.speech_source,t3.speech_source) speech_source, COALESCE(t1.category_no, t2.category_no, t3.category_no) category_no from (
   select regexp_replace('${date_start}','-','') domoy, count(distinct sn) active_cnt, speech_source, category_no from aipdc.intent t where year_month = $year_month and speech_source != 'speaker' and to_date(t.time) = '${date_start}' group by t.speech_source, category_no
