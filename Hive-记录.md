@@ -90,9 +90,9 @@ alter table ods_smart_speaker_reportdata_state add partition (part_dt='2019-12-1
 select * from ods_smart_speaker_reportdata_state limit 5;
 
 ## Hive增加删除分区
-alter table tmp.ods_smart_speaker_reportdata_state add partition (part_dt='2020-08-01') location 'hdfs://mrpl101:8020/user/hive/speaker/ods_smart_speaker_reportdata_state/part_dt=2020-08-01';
+alter table tmp.ods_smart_speaker_reportdata_state add partition (part_dt='2020-08-01') location 'hdfs://**:8020/user/hive/speaker/ods_smart_speaker_reportdata_state/part_dt=2020-08-01';
 
-alter table tmp.ods_smart_speaker_reportdata_state add partition (part_dt='2020-08-02') location  'hdfs://mrpl101:8020/user/hive/speaker/ods_smart_speaker_reportdata_state/part_dt=2020-08-02';
+alter table tmp.ods_smart_speaker_reportdata_state add partition (part_dt='2020-08-02') location  'hdfs://**:8020/user/hive/speaker/ods_smart_speaker_reportdata_state/part_dt=2020-08-02';
 
 alter table aipdc.device_domain_stage drop partition(year_month=202008)
 
@@ -485,7 +485,7 @@ ALTER TABLE table_nameADD PARTITION (y='01',m='02',d='03',h='03',hh='12') locati
 
 import redis    # 导入redis模块，通过python操作redis 也可以直接在redis主机的服务端操作缓存数据库
 
-redis.StrictRedis(host='58.252.101.232',port=20140,db=0,password='bd2016mideallen',decode_responses=True)
+redis.StrictRedis(host='ip',port=20140,db=0,password='**',decode_responses=True)
 pool = redis.ConnectionPool(host='localhost', port=6379, decode_responses=True)   # host是redis主机，需要redis服务端和客户端都起着 redis默认端口是6379
 r = redis.Redis(connection_pool=pool)
 r.set('gender', 'male')     # key是"gender" value是"male" 将键值对存入redis缓存
@@ -629,7 +629,7 @@ select to_date(time) dd, nlu_classifier, count(1) from speech_dialog where year_
 +-------------+-----------------+-----------+--+
 |     dd      | nlu_classifier  | count(1)  |
 +-------------+-----------------+-----------+--+
-| 2020-07-01  | mideaDomain     | 7891      |
+| 2020-07-01  | **Domain     | 7891      |
 | 2020-07-01  |                 | 115965    |
 | 2020-07-01  | Total           | 123856    |
 +-------------+-----------------+-----------+--+
