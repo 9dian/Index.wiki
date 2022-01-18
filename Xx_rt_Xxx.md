@@ -229,7 +229,7 @@ public class Kafka2HiverSpeakerDataLoader {
         JavaStreamingContext streamingContext = new JavaStreamingContext(conf, Durations.seconds(sparkConfig.getInt("streaming-duration")));
 
 
-//        streamingContext.checkpoint("hdfs://mrpl101:8020/tmp/hive/iot/speaker_online");
+//        streamingContext.checkpoint("hdfs://**101:8020/tmp/hive/iot/speaker_online");
 
         Collection<String> topics = Arrays.asList(kafkaConfig.getString("topic"));
         Map<String, Object> kafkaParams = new HashMap<>();
@@ -1916,14 +1916,14 @@ spring:
 
 #  data:
 #    hadoop:
-#      fs-uri: hdfs://mrpl101:8020
+#      fs-uri: hdfs://**101:8020
 #      user: hive
 #      config:
 #        fs.defaultFS: hdfs://10.16.5.36:8020
 #    hbase:
 #      zk-quorum: 10.16.5.36:2181,10.16.5.37:2181,10.16.5.38:2181
 #      zk-base-path: /hbase
-#      root-dir: hdfs://mrpl101:8020/hbase
+#      root-dir: hdfs://**101:8020/hbase
 #      # Increase RPC timeout, in case of a slow computation
 #      rpc-timeout: 600000
 #      # // Default is 1, set to a higher value for faster scanner.next(..)
