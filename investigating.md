@@ -7,7 +7,7 @@ lang=log
 20/07/30 17:36:44 INFO yarn.Client:
          client token: N/A
          diagnostics: Application application_1525335504172_33279 failed 2 times due to AM Container for appattempt_1525335504172_33279_000002 exited with  exitCode: -104
-For more detailed output, check application tracking page:http://mrpl101:8088/proxy/application_1525335504172_33279/Then, click on links to logs of each attempt.
+For more detailed output, check application tracking page:http://**101:8088/proxy/application_1525335504172_33279/Then, click on links to logs of each attempt.
 Diagnostics: Container [pid=17340,containerID=container_1525335504172_33279_02_000001] is running beyond physical memory limits. Current usage: 1.5 GB of 1.5 GB physical memory used; 3.7 GB of 3.1 GB virtual memory used. Killing container.
 Dump of the process-tree for container_1525335504172_33279_02_000001 :
         |- PID PPID PGRPID SESSID CMD_NAME USER_MODE_TIME(MILLIS) SYSTEM_TIME(MILLIS) VMEM_USAGE(BYTES) RSSMEM_USAGE(PAGES) FULL_CMD_LINE
@@ -22,11 +22,11 @@ Failing this attempt. Failing the application.
          queue: root.users.hive
          start time: 1596078877600
          final status: FAILED
-         tracking URL: http://mrpl101:8088/cluster/app/application_1525335504172_33279
+         tracking URL: http://**101:8088/cluster/app/application_1525335504172_33279
          user: hive
-20/07/30 17:36:44 INFO yarn.Client: Deleted staging directory hdfs://mrpl101:8020/user/hive/.sparkStaging/application_1525335504172_33279
+20/07/30 17:36:44 INFO yarn.Client: Deleted staging directory hdfs://**101:8020/user/hive/.sparkStaging/application_1525335504172_33279
 20/07/30 17:36:44 ERROR yarn.Client: Application diagnostics message: Application application_1525335504172_33279 failed 2 times due to AM Container for appattempt_1525335504172_33279_000002 exited with  exitCode: -104
-For more detailed output, check application tracking page:http://mrpl101:8088/proxy/application_1525335504172_33279/Then, click on links to logs of each attempt.
+For more detailed output, check application tracking page:http://**101:8088/proxy/application_1525335504172_33279/Then, click on links to logs of each attempt.
 Diagnostics: Container [pid=17340,containerID=container_1525335504172_33279_02_000001] is running beyond physical memory limits. Current usage: 1.5 GB of 1.5 GB physical memory used; 3.7 GB of 3.1 GB virtual memory used. Killing container.
 Dump of the process-tree for container_1525335504172_33279_02_000001 :
         |- PID PPID PGRPID SESSID CMD_NAME USER_MODE_TIME(MILLIS) SYSTEM_TIME(MILLIS) VMEM_USAGE(BYTES) RSSMEM_USAGE(PAGES) FULL_CMD_LINE
@@ -114,8 +114,8 @@ linux会在物理内存不足时，使用交换分区的虚拟内存。内核会
 ### 3 logging
 #### checkpoint
 ```
-20/08/03 10:30:27 INFO streaming.CheckpointWriter: Deleting hdfs://mrpl101:8020/tmp/hive/iot/speaker_online/checkpoint-1596421797000
-20/08/03 10:30:27 INFO streaming.CheckpointWriter: Checkpoint for time 1596421827000 ms saved to file 'hdfs://mrpl101:8020/tmp/hive/iot/speaker_online/checkpoint-1596421827000', took 8189 bytes and 20 ms
+20/08/03 10:30:27 INFO streaming.CheckpointWriter: Deleting hdfs://**101:8020/tmp/hive/iot/speaker_online/checkpoint-1596421797000
+20/08/03 10:30:27 INFO streaming.CheckpointWriter: Checkpoint for time 1596421827000 ms saved to file 'hdfs://**101:8020/tmp/hive/iot/speaker_online/checkpoint-1596421827000', took 8189 bytes and 20 ms
 20/08/03 10:30:30 INFO internals.Fetcher: [Consumer clientId=consumer-1, groupId=iot01] Resetting offset for partition datarev_0x1c_state_prod_iot-1 to offset 84851284.
 20/08/03 10:30:30 INFO internals.Fetcher: [Consumer clientId=consumer-1, groupId=iot01] Resetting offset for partition datarev_0x1c_state_prod_iot-0 to offset 84852374.
 20/08/03 10:30:30 INFO scheduler.JobScheduler: Added jobs for time 1596421830000 ms
@@ -123,9 +123,9 @@ linux会在物理内存不足时，使用交换分区的虚拟内存。内核会
 20/08/03 10:30:30 INFO streaming.DStreamGraph: Updating checkpoint data for time 1596421830000 ms
 20/08/03 10:30:30 INFO streaming.DStreamGraph: Updated checkpoint data for time 1596421830000 ms
 20/08/03 10:30:30 INFO streaming.CheckpointWriter: Submitted checkpoint of time 1596421830000 ms to writer queue
-20/08/03 10:30:30 INFO streaming.CheckpointWriter: Saving checkpoint for time 1596421830000 ms to file 'hdfs://mrpl101:8020/tmp/hive/iot/speaker_online/checkpoint-1596421830000'
-20/08/03 10:30:30 INFO streaming.CheckpointWriter: Deleting hdfs://mrpl101:8020/tmp/hive/iot/speaker_online/checkpoint-1596421800000
-20/08/03 10:30:30 INFO streaming.CheckpointWriter: Checkpoint for time 1596421830000 ms saved to file 'hdfs://mrpl101:8020/tmp/hive/iot/speaker_online/checkpoint-1596421830000', took 8217 bytes and 20 ms
+20/08/03 10:30:30 INFO streaming.CheckpointWriter: Saving checkpoint for time 1596421830000 ms to file 'hdfs://**101:8020/tmp/hive/iot/speaker_online/checkpoint-1596421830000'
+20/08/03 10:30:30 INFO streaming.CheckpointWriter: Deleting hdfs://**101:8020/tmp/hive/iot/speaker_online/checkpoint-1596421800000
+20/08/03 10:30:30 INFO streaming.CheckpointWriter: Checkpoint for time 1596421830000 ms saved to file 'hdfs://**101:8020/tmp/hive/iot/speaker_online/checkpoint-1596421830000', took 8217 bytes and 20 ms
 20/08/03 10:30:33 INFO internals.Fetcher: [Consumer clientId=consumer-1, groupId=iot01] Resetting offset for partition datarev_0x1c_state_prod_iot-1 to offset 84851377.
 20/08/03 10:30:33 INFO internals.Fetcher: [Consumer clientId=consumer-1, groupId=iot01] Resetting offset for partition datarev_0x1c_state_prod_iot-0 to offset 84852467.
 20/08/03 10:30:33 INFO scheduler.JobScheduler: Added jobs for time 1596421833000 ms
@@ -133,9 +133,9 @@ linux会在物理内存不足时，使用交换分区的虚拟内存。内核会
 20/08/03 10:30:33 INFO streaming.DStreamGraph: Updating checkpoint data for time 1596421833000 ms
 20/08/03 10:30:33 INFO streaming.DStreamGraph: Updated checkpoint data for time 1596421833000 ms
 20/08/03 10:30:33 INFO streaming.CheckpointWriter: Submitted checkpoint of time 1596421833000 ms to writer queue
-20/08/03 10:30:33 INFO streaming.CheckpointWriter: Saving checkpoint for time 1596421833000 ms to file 'hdfs://mrpl101:8020/tmp/hive/iot/speaker_online/checkpoint-1596421833000'
-20/08/03 10:30:33 INFO streaming.CheckpointWriter: Deleting hdfs://mrpl101:8020/tmp/hive/iot/speaker_online/checkpoint-1596421803000
-20/08/03 10:30:33 INFO streaming.CheckpointWriter: Checkpoint for time 1596421833000 ms saved to file 'hdfs://mrpl101:8020/tmp/hive/iot/speaker_online/checkpoint-1596421833000', took 8282 bytes and 156 ms
+20/08/03 10:30:33 INFO streaming.CheckpointWriter: Saving checkpoint for time 1596421833000 ms to file 'hdfs://**101:8020/tmp/hive/iot/speaker_online/checkpoint-1596421833000'
+20/08/03 10:30:33 INFO streaming.CheckpointWriter: Deleting hdfs://**101:8020/tmp/hive/iot/speaker_online/checkpoint-1596421803000
+20/08/03 10:30:33 INFO streaming.CheckpointWriter: Checkpoint for time 1596421833000 ms saved to file 'hdfs://**101:8020/tmp/hive/iot/speaker_online/checkpoint-1596421833000', took 8282 bytes and 156 ms
 20/08/03 10:30:36 INFO internals.Fetcher: [Consumer clientId=consumer-1, groupId=iot01] Resetting offset for partition datarev_0x1c_state_prod_iot-1 to offset 84851596.
 20/08/03 10:30:36 INFO internals.Fetcher: [Consumer clientId=consumer-1, groupId=iot01] Resetting offset for partition datarev_0x1c_state_prod_iot-0 to offset 84852686.
 20/08/03 10:30:36 INFO scheduler.JobScheduler: Added jobs for time 1596421836000 ms
@@ -143,9 +143,9 @@ linux会在物理内存不足时，使用交换分区的虚拟内存。内核会
 20/08/03 10:30:36 INFO streaming.DStreamGraph: Updating checkpoint data for time 1596421836000 ms
 20/08/03 10:30:36 INFO streaming.DStreamGraph: Updated checkpoint data for time 1596421836000 ms
 20/08/03 10:30:36 INFO streaming.CheckpointWriter: Submitted checkpoint of time 1596421836000 ms to writer queue
-20/08/03 10:30:36 INFO streaming.CheckpointWriter: Saving checkpoint for time 1596421836000 ms to file 'hdfs://mrpl101:8020/tmp/hive/iot/speaker_online/checkpoint-1596421836000'
-20/08/03 10:30:36 INFO streaming.CheckpointWriter: Deleting hdfs://mrpl101:8020/tmp/hive/iot/speaker_online/checkpoint-1596421806000
-20/08/03 10:30:36 INFO streaming.CheckpointWriter: Checkpoint for time 1596421836000 ms saved to file 'hdfs://mrpl101:8020/tmp/hive/iot/speaker_online/checkpoint-1596421836000', took 8324 bytes and 19 ms
+20/08/03 10:30:36 INFO streaming.CheckpointWriter: Saving checkpoint for time 1596421836000 ms to file 'hdfs://**101:8020/tmp/hive/iot/speaker_online/checkpoint-1596421836000'
+20/08/03 10:30:36 INFO streaming.CheckpointWriter: Deleting hdfs://**101:8020/tmp/hive/iot/speaker_online/checkpoint-1596421806000
+20/08/03 10:30:36 INFO streaming.CheckpointWriter: Checkpoint for time 1596421836000 ms saved to file 'hdfs://**101:8020/tmp/hive/iot/speaker_online/checkpoint-1596421836000', took 8324 bytes and 19 ms
 
 ```
 
