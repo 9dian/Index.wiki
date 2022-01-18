@@ -2,25 +2,25 @@
 
 ## ExportSnapshot 
 ### In Kerberos 
-[root@retail2 ~]# hbase org.apache.hadoop.hbase.snapshot.ExportSnapshot -snapshot TestTable-snapshot1 -copy-to hdfs://retail4:8020/tmp/bak/
+[root@**2 ~]# hbase org.apache.hadoop.hbase.snapshot.ExportSnapshot -snapshot TestTable-snapshot1 -copy-to hdfs://**4:8020/tmp/bak/
 <pre>
 Java HotSpot(TM) 64-Bit Server VM warning: Using incremental CMS is deprecated and will likely be removed in a future release
 21/02/05 14:22:40 INFO snapshot.ExportSnapshot: Copy Snapshot Manifest
-21/02/05 14:22:40 INFO hdfs.DFSClient: Created token for hdfs: HDFS_DELEGATION_TOKEN owner=hdfs/retail2@DOMAIN.COM, renewer=yarn, realUser=, issueDate=1612506160711, maxDate=1613110960711, sequenceNumber=285, masterKeyId=112 on 10.18.60.113:8020
-21/02/05 14:22:40 INFO security.TokenCache: Got dt for hdfs://retail4:8020; Kind: HDFS_DELEGATION_TOKEN, Service: 10.18.60.113:8020, Ident: (token for hdfs: HDFS_DELEGATION_TOKEN owner=hdfs/retail2@DOMAIN.COM, renewer=yarn, realUser=, issueDate=1612506160711, maxDate=1613110960711, sequenceNumber=285, masterKeyId=112)
-21/02/05 14:22:40 INFO client.RMProxy: Connecting to ResourceManager at retail4/10.18.60.113:8032
+21/02/05 14:22:40 INFO hdfs.DFSClient: Created token for hdfs: HDFS_DELEGATION_TOKEN owner=hdfs/**2@DOMAIN.COM, renewer=yarn, realUser=, issueDate=1612506160711, maxDate=1613110960711, sequenceNumber=285, masterKeyId=112 on 10.18.60.113:8020
+21/02/05 14:22:40 INFO security.TokenCache: Got dt for hdfs://**4:8020; Kind: HDFS_DELEGATION_TOKEN, Service: 10.18.60.113:8020, Ident: (token for hdfs: HDFS_DELEGATION_TOKEN owner=hdfs/**2@DOMAIN.COM, renewer=yarn, realUser=, issueDate=1612506160711, maxDate=1613110960711, sequenceNumber=285, masterKeyId=112)
+21/02/05 14:22:40 INFO client.RMProxy: Connecting to ResourceManager at **4/10.18.60.113:8032
 21/02/05 14:22:41 INFO snapshot.ExportSnapshot: Loading Snapshot 'TestTable-snapshot1' hfile list
 21/02/05 14:22:41 INFO Configuration.deprecation: hadoop.native.lib is deprecated. Instead, use io.native.lib.available
 21/02/05 14:22:41 INFO mapreduce.JobSubmitter: number of splits:1
 21/02/05 14:22:41 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1612494344882_0001
-21/02/05 14:22:41 INFO mapreduce.JobSubmitter: Kind: HDFS_DELEGATION_TOKEN, Service: 10.18.60.113:8020, Ident: (token for hdfs: HDFS_DELEGATION_TOKEN owner=hdfs/retail2@DOMAIN.COM, renewer=yarn, realUser=, issueDate=1612506160711, maxDate=1613110960711, sequenceNumber=285, masterKeyId=112)
+21/02/05 14:22:41 INFO mapreduce.JobSubmitter: Kind: HDFS_DELEGATION_TOKEN, Service: 10.18.60.113:8020, Ident: (token for hdfs: HDFS_DELEGATION_TOKEN owner=hdfs/**2@DOMAIN.COM, renewer=yarn, realUser=, issueDate=1612506160711, maxDate=1613110960711, sequenceNumber=285, masterKeyId=112)
 21/02/05 14:22:42 INFO impl.YarnClientImpl: Submitted application application_1612494344882_0001
-21/02/05 14:22:42 INFO mapreduce.Job: The url to track the job: http://retail4:8088/proxy/application_1612494344882_0001/
+21/02/05 14:22:42 INFO mapreduce.Job: The url to track the job: http://**4:8088/proxy/application_1612494344882_0001/
 21/02/05 14:22:42 INFO mapreduce.Job: Running job: job_1612494344882_0001
 21/02/05 14:22:45 INFO mapreduce.Job: Job job_1612494344882_0001 running in uber mode : false
 21/02/05 14:22:45 INFO mapreduce.Job:  map 0% reduce 0%
 21/02/05 14:22:46 INFO mapreduce.Job: Job job_1612494344882_0001 failed with state FAILED due to: Application application_1612494344882_0001 failed 2 times due to AM Container for appattempt_1612494344882_0001_000002 exited with  exitCode: -1000
-For more detailed output, check application tracking page:http://retail4:8088/proxy/application_1612494344882_0001/Then, click on links to logs of each attempt.
+For more detailed output, check application tracking page:http://**4:8088/proxy/application_1612494344882_0001/Then, click on links to logs of each attempt.
 Diagnostics: Application application_1612494344882_0001 initialization failed (exitCode=255) with output: main : command provided 0
 main : run as user is hdfs
 main : requested yarn user is hdfs
@@ -39,131 +39,131 @@ org.apache.hadoop.hbase.snapshot.ExportSnapshotException: Copy Files Map-Reduce 
 
 '_Requested user hdfs is banned_', Yarn的配置中banned.users包括：hdfs, yar, mapred, bin 。
 
-[root@retail2 ~]#  hdfs dfs -ls hdfs://retail4:8020/tmp/
+[root@**2 ~]#  hdfs dfs -ls hdfs://**4:8020/tmp/
 <pre>
 Found 6 items
-drwxrwxrwx   - hdfs   supergroup          0 2021-02-05 14:26 hdfs://retail4:8020/tmp/.cloudera_health_monitoring_canary_files
-drwxrwxr-x   - hbase  supergroup          0 2021-02-04 14:45 hdfs://retail4:8020/tmp/bak
-drwxr-xr-x   - yarn   supergroup          0 2020-07-09 22:47 hdfs://retail4:8020/tmp/hadoop-yarn
-drwx--x--x   - hbase  supergroup          0 2020-11-11 16:50 hdfs://retail4:8020/tmp/hbase-staging
-drwx-wx-wx   - hive   supergroup          0 2020-10-30 15:15 hdfs://retail4:8020/tmp/hive
-drwxrwxrwt   - mapred hadoop              0 2020-09-16 17:14 hdfs://retail4:8020/tmp/logs
+drwxrwxrwx   - hdfs   supergroup          0 2021-02-05 14:26 hdfs://**4:8020/tmp/.cloudera_health_monitoring_canary_files
+drwxrwxr-x   - hbase  supergroup          0 2021-02-04 14:45 hdfs://**4:8020/tmp/bak
+drwxr-xr-x   - yarn   supergroup          0 2020-07-09 22:47 hdfs://**4:8020/tmp/hadoop-yarn
+drwx--x--x   - hbase  supergroup          0 2020-11-11 16:50 hdfs://**4:8020/tmp/hbase-staging
+drwx-wx-wx   - hive   supergroup          0 2020-10-30 15:15 hdfs://**4:8020/tmp/hive
+drwxrwxrwt   - mapred hadoop              0 2020-09-16 17:14 hdfs://**4:8020/tmp/logs
 </pre>
 
-[root@retail2 ~]#  hdfs dfs -ls hdfs://retail4:8020/tmp/bak/
+[root@**2 ~]#  hdfs dfs -ls hdfs://**4:8020/tmp/bak/
 <pre>
 Found 1 items
-drwxr-xr-x   - hbase supergroup          0 2021-02-04 14:45 hdfs://retail4:8020/tmp/bak/.hbase-snapshot
+drwxr-xr-x   - hbase supergroup          0 2021-02-04 14:45 hdfs://**4:8020/tmp/bak/.hbase-snapshot
 </pre>
 
-[root@retail2 ~]#  hdfs dfs -chmod -R g+w  hdfs://retail4:8020/tmp/bak/
+[root@**2 ~]#  hdfs dfs -chmod -R g+w  hdfs://**4:8020/tmp/bak/
 
-[root@retail2 ~]#  hdfs dfs -ls hdfs://retail4:8020/tmp/bak/
+[root@**2 ~]#  hdfs dfs -ls hdfs://**4:8020/tmp/bak/
 <pre>
 Found 1 items
-drwxrwxr-x   - hbase supergroup          0 2021-02-04 14:45 hdfs://retail4:8020/tmp/bak/.hbase-snapshot
+drwxrwxr-x   - hbase supergroup          0 2021-02-04 14:45 hdfs://**4:8020/tmp/bak/.hbase-snapshot
 </pre>
-[root@retail2 ~]#  hdfs dfs -ls hdfs://retail4:8020/tmp/bak/.hbase-snapshot
+[root@**2 ~]#  hdfs dfs -ls hdfs://**4:8020/tmp/bak/.hbase-snapshot
 <pre>
 Found 1 items
-drwxrwxr-x   - hbase supergroup          0 2021-02-05 14:22 hdfs://retail4:8020/tmp/bak/.hbase-snapshot/.tmp
+drwxrwxr-x   - hbase supergroup          0 2021-02-05 14:22 hdfs://**4:8020/tmp/bak/.hbase-snapshot/.tmp
 </pre>
-[root@retail1 ~]# pssh -h /cdhdata/bak/list_krb_clients -P -l root usermod -a -G supergroup hive
+[root@**1 ~]# pssh -h /cdhdata/bak/list_krb_clients -P -l root usermod -a -G supergroup hive
 <pre>
-[1] 15:06:31 [SUCCESS] retail1
-[2] 15:06:31 [SUCCESS] retail3
-[3] 15:06:31 [SUCCESS] retail2
-[4] 15:06:31 [SUCCESS] retail4
+[1] 15:06:31 [SUCCESS] **1
+[2] 15:06:31 [SUCCESS] **3
+[3] 15:06:31 [SUCCESS] **2
+[4] 15:06:31 [SUCCESS] **4
 </pre>
-[root@retail1 ~]# pssh -h /cdhdata/bak/list_krb_clients -P -l root usermod -a -G supergroup hbase
+[root@**1 ~]# pssh -h /cdhdata/bak/list_krb_clients -P -l root usermod -a -G supergroup hbase
 <pre>
-[1] 15:06:38 [SUCCESS] retail1
-[2] 15:06:38 [SUCCESS] retail3
-[3] 15:06:38 [SUCCESS] retail2
-[4] 15:06:38 [SUCCESS] retail4
+[1] 15:06:38 [SUCCESS] **1
+[2] 15:06:38 [SUCCESS] **3
+[3] 15:06:38 [SUCCESS] **2
+[4] 15:06:38 [SUCCESS] **4
 </pre>
-[root@retail1 ~]# pssh -h /cdhdata/bak/list_krb_clients -P -l root tail -2 /etc/group
+[root@**1 ~]# pssh -h /cdhdata/bak/list_krb_clients -P -l root tail -2 /etc/group
 <pre>
-retail2: yy:x:1006:
+**2: yy:x:1006:
 supergroup:x:1101:hive,hbase
-[1] 15:06:49 [SUCCESS] retail2
-retail1: yy:x:1007:
+[1] 15:06:49 [SUCCESS] **2
+**1: yy:x:1007:
 supergroup:x:1101:hbase,hive
-[2] 15:06:49 [SUCCESS] retail1
-retail4: yy:x:1009:
+[2] 15:06:49 [SUCCESS] **1
+**4: yy:x:1009:
 supergroup:x:1103:hive,hbase
-[3] 15:06:49 [SUCCESS] retail4
-retail3: yy:x:1009:
+[3] 15:06:49 [SUCCESS] **4
+**3: yy:x:1009:
 supergroup:x:1103:hive,hbase
-[4] 15:06:49 [SUCCESS] retail3
+[4] 15:06:49 [SUCCESS] **3
 </pre>
-[root@retail1 ~]# su - hive
+[root@**1 ~]# su - hive
 
-[hive@retail1 ~]$ hdfs dfs -rm -f -skipTrash hdfs://retail4:8020/tmp/bak/info.txt
+[hive@**1 ~]$ hdfs dfs -rm -f -skipTrash hdfs://**4:8020/tmp/bak/info.txt
 <pre>
-Deleted hdfs://retail4:8020/tmp/bak/info.txt
+Deleted hdfs://**4:8020/tmp/bak/info.txt
 </pre>
-[hive@retail1 ~]$ hdfs dfs -copyFromLocal /cdhdata/bak/list_krb_clients hdfs://retail4:8020/tmp/bak/
+[hive@**1 ~]$ hdfs dfs -copyFromLocal /cdhdata/bak/list_krb_clients hdfs://**4:8020/tmp/bak/
 
-[hive@retail1 ~]$ hdfs dfs -ls hdfs://retail4:8020/tmp/bak
+[hive@**1 ~]$ hdfs dfs -ls hdfs://**4:8020/tmp/bak
 <pre>
 Found 1 items
--rw-r--r--   3 hive supergroup         32 2021-02-05 15:11 hdfs://retail4:8020/tmp/bak/list_krb_clients
+-rw-r--r--   3 hive supergroup         32 2021-02-05 15:11 hdfs://**4:8020/tmp/bak/list_krb_clients
 </pre>
 
-[root@retail1 ~]# sudo -u hbase hdfs dfs -cp hdfs://retail4:8020/tmp/bak/.hbase-snapshot/TestTable-snapshot1 hdfs://retail4:8020/hbase/.hbase-snapshot/
+[root@**1 ~]# sudo -u hbase hdfs dfs -cp hdfs://**4:8020/tmp/bak/.hbase-snapshot/TestTable-snapshot1 hdfs://**4:8020/hbase/.hbase-snapshot/
 <pre>
 21/02/05 16:27:02 WARN security.UserGroupInformation: PriviledgedActionException as:hbase (auth:KERBEROS) cause:javax.security.sasl.SaslException: GSS initiate failed [Caused by GSSException: No valid credentials provided (Mechanism level: Failed to find any Kerberos tgt)]
 21/02/05 16:27:02 WARN ipc.Client: Exception encountered while connecting to the server : javax.security.sasl.SaslException: GSS initiate failed [Caused by GSSException: No valid credentials provided (Mechanism level: Failed to find any Kerberos tgt)]
 21/02/05 16:27:02 WARN security.UserGroupInformation: PriviledgedActionException as:hbase (auth:KERBEROS) cause:java.io.IOException: javax.security.sasl.SaslException: GSS initiate failed [Caused by GSSException: No valid credentials provided (Mechanism level: Failed to find any Kerberos tgt)]
-cp: Failed on local exception: java.io.IOException: javax.security.sasl.SaslException: GSS initiate failed [Caused by GSSException: No valid credentials provided (Mechanism level: Failed to find any Kerberos tgt)]; Host Details : local host is: "retail1/10.18.60.114"; destination host is: "retail4":8020;
+cp: Failed on local exception: java.io.IOException: javax.security.sasl.SaslException: GSS initiate failed [Caused by GSSException: No valid credentials provided (Mechanism level: Failed to find any Kerberos tgt)]; Host Details : local host is: "**1/10.18.60.114"; destination host is: "**4":8020;
 </pre>
-[root@retail1 ~]# klist
+[root@**1 ~]# klist
 <pre>
 Ticket cache: FILE:/tmp/krb5cc_0
-Default principal: hbase/retail1@DOMAIN.COM
+Default principal: hbase/**1@DOMAIN.COM
 
 Valid starting       Expires              Service principal
 02/05/2021 14:36:36  02/06/2021 14:36:36  krbtgt/DOMAIN.COM@DOMAIN.COM
         renew until 02/09/2021 18:16:03
 </pre>
 
-[root@retail1 ~]# hdfs dfs -cp hdfs://retail4:8020/tmp/bak/.hbase-snapshot/TestTable-snapshot1 hdfs://retail4:8020/hbase/.hbase-snapshot/
+[root@**1 ~]# hdfs dfs -cp hdfs://**4:8020/tmp/bak/.hbase-snapshot/TestTable-snapshot1 hdfs://**4:8020/hbase/.hbase-snapshot/
 
-[root@retail1 ~]# hdfs dfs -ls hdfs://retail4:8020/tmp/bak/
+[root@**1 ~]# hdfs dfs -ls hdfs://**4:8020/tmp/bak/
 
-[root@retail1 ~]# hdfs dfs -ls hdfs://retail4:8020/tmp/bak/archive/
+[root@**1 ~]# hdfs dfs -ls hdfs://**4:8020/tmp/bak/archive/
 
-[root@retail1 ~]# hdfs dfs -ls hdfs://retail4:8020/tmp/bak/archive/data/
+[root@**1 ~]# hdfs dfs -ls hdfs://**4:8020/tmp/bak/archive/data/
 
-[root@retail1 ~]# hdfs dfs -ls hdfs://retail4:8020/tmp/bak/archive/data/default/
+[root@**1 ~]# hdfs dfs -ls hdfs://**4:8020/tmp/bak/archive/data/default/
 
-[root@retail1 ~]# hbase hbck -details
+[root@**1 ~]# hbase hbck -details
 
-[root@retail1 ~]# hdfs dfs -cp -f  hdfs://retail4:8020/tmp/bak/archive/data/default/TestTable hdfs://retail4:8020/hbase/archive/data/default/
+[root@**1 ~]# hdfs dfs -cp -f  hdfs://**4:8020/tmp/bak/archive/data/default/TestTable hdfs://**4:8020/hbase/archive/data/default/
 
 # 问题处理
 ## RpcRetryingCaller - Call exception
 用JAVA API连接HBase的过程中出现了RpcRetryingCaller Call exception，日志显示多次连接失败并重试，示例异常日志如下。
 <pre>
 看着像是请求Zookeeper服务器的报错 ... 待分析。 
-[INFO ] 2021-07-20 20:24:41.154 [hconnection-0x71cf1b07-metaLookup-shared--pool2-t1] RpcRetryingCaller - Call exception, tries=10, retries=35, started=38390 ms ago, cancelled=false, msg=retail3 row 'speechdialog,,99999999999999' on table 'hbase:meta' at region=hbase:meta,,1.1588230740, hostname=retail3,60020,1626745338656, seqNum=0
-[INFO ] 2021-07-20 20:24:51.234 [hconnection-0x71cf1b07-metaLookup-shared--pool2-t1] RpcRetryingCaller - Call exception, tries=11, retries=35, started=48472 ms ago, cancelled=false, msg=retail3 row 'speechdialog,,99999999999999' on table 'hbase:meta' at region=hbase:meta,,1.1588230740, hostname=retail3,60020,1626745338656, seqNum=0
-[INFO ] 2021-07-20 20:25:29.671 [hconnection-0x71cf1b07-metaLookup-shared--pool2-t2] RpcRetryingCaller - Call exception, tries=10, retries=35, started=38330 ms ago, cancelled=false, msg=retail3 row 'speechdialog,,99999999999999' on table 'hbase:meta' at region=hbase:meta,,1.1588230740, hostname=retail3,60020,1626745338656, seqNum=0
-[INFO ] 2021-07-20 20:25:39.687 [hconnection-0x71cf1b07-metaLookup-shared--pool2-t2] RpcRetryingCaller - Call exception, tries=11, retries=35, started=48346 ms ago, cancelled=false, msg=retail3 row 'speechdialog,,99999999999999' on table 'hbase:meta' at region=hbase:meta,,1.1588230740, hostname=retail3,60020,1626745338656, seqNum=0
-[INFO ] 2021-07-20 20:26:18.125 [hconnection-0x71cf1b07-metaLookup-shared--pool2-t3] RpcRetryingCaller - Call exception, tries=10, retries=35, started=38231 ms ago, cancelled=false, msg=retail3 row 'speechdialog,,99999999999999' on table 'hbase:meta' at region=hbase:meta,,1.1588230740, hostname=retail3,60020,1626745338656, seqNum=0
-[INFO ] 2021-07-20 20:26:28.178 [hconnection-0x71cf1b07-metaLookup-shared--pool2-t3] RpcRetryingCaller - Call exception, tries=11, retries=35, started=48285 ms ago, cancelled=false, msg=retail3 row 'speechdialog,,99999999999999' on table 'hbase:meta' at region=hbase:meta,,1.1588230740, hostname=retail3,60020,1626745338656, seqNum=0
-[INFO ] 2021-07-20 20:27:06.826 [hconnection-0x71cf1b07-metaLookup-shared--pool2-t4] RpcRetryingCaller - Call exception, tries=10, retries=35, started=38342 ms ago, cancelled=false, msg=retail3 row 'speechdialog,,99999999999999' on table 'hbase:meta' at region=hbase:meta,,1.1588230740, hostname=retail3,60020,1626745338656, seqNum=0
-[INFO ] 2021-07-20 20:27:16.858 [hconnection-0x71cf1b07-metaLookup-shared--pool2-t4] RpcRetryingCaller - Call exception, tries=11, retries=35, started=48374 ms ago, cancelled=false, msg=retail3 row 'speechdialog,,99999999999999' on table 'hbase:meta' at region=hbase:meta,,1.1588230740, hostname=retail3,60020,1626745338656, seqNum=0
+[INFO ] 2021-07-20 20:24:41.154 [hconnection-0x71cf1b07-metaLookup-shared--pool2-t1] RpcRetryingCaller - Call exception, tries=10, retries=35, started=38390 ms ago, cancelled=false, msg=**3 row 'speechdialog,,99999999999999' on table 'hbase:meta' at region=hbase:meta,,1.1588230740, hostname=**3,60020,1626745338656, seqNum=0
+[INFO ] 2021-07-20 20:24:51.234 [hconnection-0x71cf1b07-metaLookup-shared--pool2-t1] RpcRetryingCaller - Call exception, tries=11, retries=35, started=48472 ms ago, cancelled=false, msg=**3 row 'speechdialog,,99999999999999' on table 'hbase:meta' at region=hbase:meta,,1.1588230740, hostname=**3,60020,1626745338656, seqNum=0
+[INFO ] 2021-07-20 20:25:29.671 [hconnection-0x71cf1b07-metaLookup-shared--pool2-t2] RpcRetryingCaller - Call exception, tries=10, retries=35, started=38330 ms ago, cancelled=false, msg=**3 row 'speechdialog,,99999999999999' on table 'hbase:meta' at region=hbase:meta,,1.1588230740, hostname=**3,60020,1626745338656, seqNum=0
+[INFO ] 2021-07-20 20:25:39.687 [hconnection-0x71cf1b07-metaLookup-shared--pool2-t2] RpcRetryingCaller - Call exception, tries=11, retries=35, started=48346 ms ago, cancelled=false, msg=**3 row 'speechdialog,,99999999999999' on table 'hbase:meta' at region=hbase:meta,,1.1588230740, hostname=**3,60020,1626745338656, seqNum=0
+[INFO ] 2021-07-20 20:26:18.125 [hconnection-0x71cf1b07-metaLookup-shared--pool2-t3] RpcRetryingCaller - Call exception, tries=10, retries=35, started=38231 ms ago, cancelled=false, msg=**3 row 'speechdialog,,99999999999999' on table 'hbase:meta' at region=hbase:meta,,1.1588230740, hostname=**3,60020,1626745338656, seqNum=0
+[INFO ] 2021-07-20 20:26:28.178 [hconnection-0x71cf1b07-metaLookup-shared--pool2-t3] RpcRetryingCaller - Call exception, tries=11, retries=35, started=48285 ms ago, cancelled=false, msg=**3 row 'speechdialog,,99999999999999' on table 'hbase:meta' at region=hbase:meta,,1.1588230740, hostname=**3,60020,1626745338656, seqNum=0
+[INFO ] 2021-07-20 20:27:06.826 [hconnection-0x71cf1b07-metaLookup-shared--pool2-t4] RpcRetryingCaller - Call exception, tries=10, retries=35, started=38342 ms ago, cancelled=false, msg=**3 row 'speechdialog,,99999999999999' on table 'hbase:meta' at region=hbase:meta,,1.1588230740, hostname=**3,60020,1626745338656, seqNum=0
+[INFO ] 2021-07-20 20:27:16.858 [hconnection-0x71cf1b07-metaLookup-shared--pool2-t4] RpcRetryingCaller - Call exception, tries=11, retries=35, started=48374 ms ago, cancelled=false, msg=**3 row 'speechdialog,,99999999999999' on table 'hbase:meta' at region=hbase:meta,,1.1588230740, hostname=**3,60020,1626745338656, seqNum=0
 </pre>
 
 解决方法：
 hosts文件添加HBase集群各个节点hostname，如：
 <pre>
-**.**.**.114 retail*
-**.**.**.1*5 retail*
-**.**.**.1*2 retail*
-**.**.**.1*3 retail*
+**.**.**.114 ***
+**.**.**.1*5 ***
+**.**.**.1*2 ***
+**.**.**.1*3 ***
 </pre>
 
 
