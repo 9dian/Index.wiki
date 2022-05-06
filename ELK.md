@@ -1,4 +1,6 @@
 ES bool combination
+
+
 ex1:
 (city = 'New York' AND state = 'NY') AND ((businessName='Java' and businessName='Shop') OR (category='Java' and category = 'Shop'))
 <==>
