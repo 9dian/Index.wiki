@@ -415,5 +415,11 @@ The End
 Flink 1.11的Hive Streaming功能大大提高了Hive数仓的实时性，对ETL作业非常有利，同时还能够满足流式持续查询的需求，具有一定的灵活性。
 ```
 
+# Exactly Once语义理解
+分布式快照（Lightweight Asynchronous Snapshot for Distributed Dataflows, Chandy-Lamport algorithm）和两相位提交.
 
- 
+两相位提交 (Two phase submission)
+1.4版本引入，两相位结合source和sink(尤其是kafka0.11+)使得处理语义exactly once成为可能。
+
+flink　two-stage commit的实现封装在抽象类
+
