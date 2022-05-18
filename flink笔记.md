@@ -418,8 +418,20 @@ Flink 1.11的Hive Streaming功能大大提高了Hive数仓的实时性，对ETL�
 # Exactly Once语义理解
 分布式快照（Lightweight Asynchronous Snapshot for Distributed Dataflows, Chandy-Lamport algorithm）和两相位提交.
 
+传统方法缺电：目前的方法依赖于周期性的全局快照，发生故障时的数据恢复。这些方法有两个主要缺点。首先，这些方法往往会使整体计算停滞
+不前，影响数据的摄入。其次，这些方法都渴望保存所有运行状态变化的记录。这种行为会导致大量的超快照信息，而这些快照信息不是必需的。
+ 快照技术可以让分布式计算节点的同步全部停止，从而获得一致的全局状态。此外，据我们所知，分布式算法的所有当前快照都在整个执行图中>由通道或消息处理，作为快照状态的一部分。通常，这些数据比必要的要大得多。
+
 两相位提交 (Two phase submission)
 1.4版本引入，两相位结合source和sink(尤其是kafka0.11+)使得处理语义exactly once成为可能。
 
-flink　two-stage commit的实现封装在抽象类
+flink　two-stage commit的实现封装在抽象类org.apache.flink.streaming.api.functions.sink.TwoPhaseCommitSinkFunction,我们只需要实现
+beginTransaction、preCommit、commit、abort这四种方法就可以实现“精确一次”的处理语义.
+
+* beginTransaction: 在开始事务之前，我们在目标文件系统的临时目录下创建一个临时文件，然后在处理数据时将数据写入这个文件。
+* preCommit: 在预提交阶段，你可以刷新文件，关闭文件，然后你不能再次写入文件。我们还将为属于下一个检查点的任何后续写入启动一个新>事务。
+* commit: 在提交阶段，我们会将预先提交的文件原子性地移动到真正的目标目录，这会增加输出数据可见性的延迟. 如果失败了， flink会restart并调用recoverAndCommit。
+* abort: 在中止阶段，删除临时文件。
+
+
 
