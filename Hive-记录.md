@@ -107,6 +107,12 @@ truncate table tmp.speaker_orionstar partition(part_dt='2073-01-22');
 show table extended like ods_smart_speaker_reportdata_state partition (part_dt='2020-09-01');
 
 
+# Hive表distcp同步
+`set -e`
+
+`hadoop distcp -D ipc.client.fallback-to-simple-auth-allowed=true -p -delete -overwrite ${hive_dw_src}/d.db/tt ${hive_dw_dest}/d.db/tt && hive -e "msck repair table d.tt sync partitions" && impala-shell -i ${IMPALA_SHELL_HOST}:${IMPALA_SHELL_PORT} -q "refresh d.tt"`
+
+
 ## Hive修改表名，列名，列注释，表注释，增加列，调整列顺序，属性名等操作
 
 
@@ -236,6 +242,152 @@ The CASCADE|RESTRICT clause is available in Hive 1.1.0. ALTER TABLE CHANGE COLUM
 ALTER TABLE CHANGE COLUMN CASCADE clause will override the table partition’s column metadata regardless of the table or partition’s protection mode. Use with discretion.
 
 The column change command will only modify Hive’s metadata, and will not modify data. Users should make sure the actual data layout of the table/partition conforms with the metadata definition.
+
+
+# Hive导致的hdfs小文件
+## 原因
+* 分区表插入（可能启用动态分区）数据的时候，由于参数配置不合理（如： hive.exec.reducers.bytes.per.reducer=67108864 64MB）会产生大量的小文件，reduce数量越多小文件也越多，reduce的个数和输出文件个数一致；
+* 数据源本身就包含有大量的小文件；
+* 增量(如:Sqoop数据导入，一些增量insert等)；
+* 分桶表，分桶表通常也会遇到小文件，本质上还是增量导入的问题；
+* 有的场景小文件过多的表主要是入库表和一些中间表，单个中间表每小时产生的小文件达到了100K+，一天产生接近几M小文件；
+1. 有些分区下面的小文件个数和mapper数量一致，说明每个分区下的小文件个数和map数有关
+1. 如果map数量很大，并且分区数也很大的情况下，就会产生大量的小文件，小文件个数 和 Map数 * 分区数正相关
+
+* 通过配置stored as orc TBLPROPERTIES ("transactional"="true")可以修改的表，每天都会有一个快照，到后面1G大小的数据，表文件体积可以达到几十G，时间越长越大；
+
+
+## 解决方法
+1. 减小表的分区数
+1. 减小任务map数
+1. 减小任务reduce数
+1. 在任务输出端进行合并
+1. 使用sort by, distrubute by 合并小文件
+
+### 减小表的分区数
+有的场景可能不太适用。
+
+### 减小任务map数
+`hive.input.format`
+`Default Value: [org.apache.hadoop.hive.ql.io](http://org.apache.hadoop.hive.ql.io/).CombineHiveInputFormat`
+`Added In: Hive 0.5.0`
+`The default input format. Set this to HiveInputFormat if you encounter problems with CombineHiveInputFormat.`
+
+`https://cwiki.apache.org/confluence/display/Hive/Configuration+Properties`
+
+`-- 设置hive输入端端进行小文件合并`
+`set hive.input.format=org.apache.hadoop.hive.ql.io.CombineHiveInputFormat`
+
+
+
+`set mapreduce.input.fileinputformat.split.minsize=`
+
+`-- 每个Map最大输入大小，调大可以减小mapper数 (是最核心的一个参数)`
+`set mapreduce.input.fileinputformat.split.maxsize=536870912     --512M`
+
+`-- 一个交换机下split的至少的大小,如果小于这个参数，则进行合并`
+`set mapreduce.input.fileinputformat.split.minsize.per.rack =536870912  `
+
+`-- 一个节点上split的至少的大小 ，如果小于这个数会进行合并`
+`set mapreduce.input.fileinputformat.split.minsize.per.node =536870912`
+
+`set mapreduce.job.maps=`
+
+`-- The maximum permissible size of the split metainfo file. The JobTracker won't attempt to read split metainfo files bigger than the configured value. No limits if set to -1.`
+`set mapreduce.job.split.metainfo.maxsize = 10000000;`
+
+`set  dfs.blocksize=128MB`
+
+https://hadoop.apache.org/docs/r2.7.2/hadoop-project-dist/hadoop-common/DeprecatedProperties.html
+
+### 减小任务reduce数
+<pre>
+hive cli output 
+In order to change the average load for a reducer (in bytes):
+  set hive.exec.reducers.bytes.per.reducer=<number>
+In order to limit the maximum number of reducers:
+  set hive.exec.reducers.max=<number>
+In order to set a constant number of reducers:
+  set mapreduce.job.reduces=<number>
+<pre>
+
+`-- Size per reducer. If the input size is 10GiB and this is set to 1GiB, Hive will use 10 reducers.`
+`hive.exec.reducers.bytes.per.reducer`
+
+when set hive.exec.reducers.bytes.per.reducer=67108864 64MB, then log printed:
+
+Number of reduce tasks not specified. Estimated from input data size: 1099
+
+after set hive.exec.reducers.bytes.per.reducer=1073741824 1GB, log printed: 
+Number of reduce tasks not specified. Estimated from input data size: 221
+
+reducer根据输入的数据大小估算需要的reduce个数。
+
+如果set mapreduce.job.reduces=16， reduce个数就是16， 此配置项优先级高于 hive.exec.reducers.bytes.per.reducer。
+
+reduce相关配置项优先级高于 hive.merge**配置项。
+
+<pre>
+[root@retail1 mrpl100.bak]# hdfs dfs -ls -h /user/hive/warehouse/***.db/speech_dialog/year_month=202202
+Found 16 items
+-rwxrwxrwt   3 hive hive    685.8 M 2022-05-27 16:19 /user/hive/warehouse/***.db/speech_dialog/year_month=202202/000000_0
+-rwxrwxrwt   3 hive hive    687.7 M 2022-05-27 16:20 /user/hive/warehouse/***.db/speech_dialog/year_month=202202/000001_0
+-rwxrwxrwt   3 hive hive    686.5 M 2022-05-27 16:20 /user/hive/warehouse/***.db/speech_dialog/year_month=202202/000002_0
+-rwxrwxrwt   3 hive hive    687.9 M 2022-05-27 16:20 /user/hive/warehouse/***.db/speech_dialog/year_month=202202/000003_0
+-rwxrwxrwt   3 hive hive    688.7 M 2022-05-27 16:19 /user/hive/warehouse/***.db/speech_dialog/year_month=202202/000004_0
+-rwxrwxrwt   3 hive hive    685.4 M 2022-05-27 16:20 /user/hive/warehouse/***.db/speech_dialog/year_month=202202/000005_0
+-rwxrwxrwt   3 hive hive    683.2 M 2022-05-27 16:20 /user/hive/warehouse/***.db/speech_dialog/year_month=202202/000006_0
+-rwxrwxrwt   3 hive hive    682.6 M 2022-05-27 16:20 /user/hive/warehouse/***.db/speech_dialog/year_month=202202/000007_0
+-rwxrwxrwt   3 hive hive    686.5 M 2022-05-27 16:20 /user/hive/warehouse/***.db/speech_dialog/year_month=202202/000008_0
+-rwxrwxrwt   3 hive hive    682.1 M 2022-05-27 16:20 /user/hive/warehouse/***.db/speech_dialog/year_month=202202/000009_0
+-rwxrwxrwt   3 hive hive    688.4 M 2022-05-27 16:21 /user/hive/warehouse/***.db/speech_dialog/year_month=202202/000010_0
+-rwxrwxrwt   3 hive hive    683.9 M 2022-05-27 16:19 /user/hive/warehouse/***.db/speech_dialog/year_month=202202/000011_0
+-rwxrwxrwt   3 hive hive    682.4 M 2022-05-27 16:20 /user/hive/warehouse/***.db/speech_dialog/year_month=202202/000012_0
+-rwxrwxrwt   3 hive hive    686.9 M 2022-05-27 16:20 /user/hive/warehouse/***.db/speech_dialog/year_month=202202/000013_0
+-rwxrwxrwt   3 hive hive    682.7 M 2022-05-27 16:20 /user/hive/warehouse/***.db/speech_dialog/year_month=202202/000014_0
+-rwxrwxrwt   3 hive hive    682.4 M 2022-05-27 16:20 /user/hive/warehouse/***.db/speech_dialog/year_month=202202/000015_0
+</pre>
+
+### 在任务输出端进行合并
+
+<html>
+<body>
+<!--StartFragment-->
+
+hive.default.fileformat | Default file format for CREATE TABLE statement. Options are TextFile, SequenceFile, RCFile, and Orc. | TextFile
+-- | -- | --
+hive.merge.mapfiles | Merge small files at the end of a map-only job. | true
+hive.merge.mapredfiles | Merge small files at the end of a map-reduce job. | false
+hive.merge.size.per.task | Size of merged files at the end of the job. | 256000000
+hive.merge.smallfiles.avgsize | When the average output file size of a job is less than this number, Hive will start an additional map-reduce job to merge the output files into bigger files. This is only done for map-only jobs if hive.merge.mapfiles is true, and for map-reduce jobs if hive.merge.mapredfiles is true. | 16000000
+
+<!--EndFragment-->
+</body>
+</html>
+
+
+### 使用sort by, distrubute by 合并小文件
+
+sort by 实际上将Map-only 任务变为了Map-reduce 任务，主要由reduce任务数决定，且sort 会对shuffle-read的数据进行排序合并（reducer 内部排序合并） ，使用sort by 小文件会大幅下降
+
+`select * from uu where id>=100`
+`sort by id`
+
+
+
+distribute by id会将同一个id的数据shuffle到同一个reducer（sort by不会），然后在reducer内部进行聚合合并，最终写到对应id的分区。最终目标表的小文件从200K降到了1K左右，数量级和分区数数量级一致（小文件数<=分区数）
+
+`select * from uu where id>=100`
+`sort by id`
+
+distribute by如果出现数据倾斜，会导致任务运行时间变长（用时间换空间），这时候可以采取数据划分策略Map-only insert任务处理数量特别大的那些id ，并调整好map的数量，对于剩下的数据采用 insert...select... distrubute by key 的方法减小小文件。这样能保持整个表的小文件不会太大。
+
+
+
+
+
+
+
 
 
 # sqoop
