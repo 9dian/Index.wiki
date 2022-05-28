@@ -310,18 +310,20 @@ In order to limit the maximum number of reducers:
   set hive.exec.reducers.max=<number>
 In order to set a constant number of reducers:
   set mapreduce.job.reduces=<number>
+...
+
+-- Size per reducer. If the input size is 10GiB and this is set to 1GiB, Hive will use 10 reducers.
+hive.exec.reducers.bytes.per.reducer
 </pre>
 
-`-- Size per reducer. If the input size is 10GiB and this is set to 1GiB, Hive will use 10 reducers.`
-`hive.exec.reducers.bytes.per.reducer`
-
 when set hive.exec.reducers.bytes.per.reducer=67108864 64MB, then log printed:
-
+/pre>
 Number of reduce tasks not specified. Estimated from input data size: 1099
-
+</pre>
 after set hive.exec.reducers.bytes.per.reducer=1073741824 1GB, log printed: 
+<pre>
 Number of reduce tasks not specified. Estimated from input data size: 221
-
+</pre>
 reducer根据输入的数据大小估算需要的reduce个数。
 
 如果set mapreduce.job.reduces=16， reduce个数就是16， 此配置项优先级高于 hive.exec.reducers.bytes.per.reducer。
