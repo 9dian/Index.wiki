@@ -317,7 +317,7 @@ hive.exec.reducers.bytes.per.reducer
 </pre>
 
 when set hive.exec.reducers.bytes.per.reducer=67108864 64MB, then log printed:
-/pre>
+<pre>
 Number of reduce tasks not specified. Estimated from input data size: 1099
 </pre>
 after set hive.exec.reducers.bytes.per.reducer=1073741824 1GB, log printed: 
