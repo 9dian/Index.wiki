@@ -268,36 +268,37 @@ The column change command will only modify Hive’s metadata, and will not modif
 有的场景可能不太适用。
 
 ### 减小任务map数
-`hive.input.format`
-`Default Value: [org.apache.hadoop.hive.ql.io](http://org.apache.hadoop.hive.ql.io/).CombineHiveInputFormat`
-`Added In: Hive 0.5.0`
-`The default input format. Set this to HiveInputFormat if you encounter problems with CombineHiveInputFormat.`
 
-`https://cwiki.apache.org/confluence/display/Hive/Configuration+Properties`
+https://cwiki.apache.org/confluence/display/Hive/Configuration+Properties
+<pre>
+hive.input.format
+Default Value: [org.apache.hadoop.hive.ql.io](http://org.apache.hadoop.hive.ql.io/).CombineHiveInputFormat
+Added In: Hive 0.5.0
+The default input format. Set this to HiveInputFormat if you encounter problems with CombineHiveInputFormat.
+</pre>
 
-`-- 设置hive输入端端进行小文件合并`
-`set hive.input.format=org.apache.hadoop.hive.ql.io.CombineHiveInputFormat`
+<pre>
+-- 设置hive输入端端进行小文件合并
+set hive.input.format=org.apache.hadoop.hive.ql.io.CombineHiveInputFormat
 
+set mapreduce.input.fileinputformat.split.minsize=
 
+-- 每个Map最大输入大小，调大可以减小mapper数 (是最核心的一个参数)
+set mapreduce.input.fileinputformat.split.maxsize=536870912     --512M
 
-`set mapreduce.input.fileinputformat.split.minsize=`
+-- 一个交换机下split的至少的大小,如果小于这个参数，则进行合并
+set mapreduce.input.fileinputformat.split.minsize.per.rack =536870912  
 
-`-- 每个Map最大输入大小，调大可以减小mapper数 (是最核心的一个参数)`
-`set mapreduce.input.fileinputformat.split.maxsize=536870912     --512M`
+-- 一个节点上split的至少的大小 ，如果小于这个数会进行合并
+set mapreduce.input.fileinputformat.split.minsize.per.node =536870912
 
-`-- 一个交换机下split的至少的大小,如果小于这个参数，则进行合并`
-`set mapreduce.input.fileinputformat.split.minsize.per.rack =536870912  `
+set mapreduce.job.maps=
 
-`-- 一个节点上split的至少的大小 ，如果小于这个数会进行合并`
-`set mapreduce.input.fileinputformat.split.minsize.per.node =536870912`
+-- The maximum permissible size of the split metainfo file. The JobTracker won't attempt to read split metainfo files bigger than the configured value. No limits if set to -1.
+set mapreduce.job.split.metainfo.maxsize = 10000000;
 
-`set mapreduce.job.maps=`
-
-`-- The maximum permissible size of the split metainfo file. The JobTracker won't attempt to read split metainfo files bigger than the configured value. No limits if set to -1.`
-`set mapreduce.job.split.metainfo.maxsize = 10000000;`
-
-`set  dfs.blocksize=128MB`
-
+set  dfs.blocksize=128MB
+</pre>
 https://hadoop.apache.org/docs/r2.7.2/hadoop-project-dist/hadoop-common/DeprecatedProperties.html
 
 ### 减小任务reduce数
@@ -309,7 +310,7 @@ In order to limit the maximum number of reducers:
   set hive.exec.reducers.max=<number>
 In order to set a constant number of reducers:
   set mapreduce.job.reduces=<number>
-<pre>
+</pre>
 
 `-- Size per reducer. If the input size is 10GiB and this is set to 1GiB, Hive will use 10 reducers.`
 `hive.exec.reducers.bytes.per.reducer`
@@ -349,7 +350,7 @@ Found 16 items
 </pre>
 
 ### 在任务输出端进行合并
-
+主要有一下几个配置项：
 <html>
 <body>
 <!--StartFragment-->
