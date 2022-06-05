@@ -373,19 +373,37 @@ hive.merge.smallfiles.avgsize | When the average output file size of a job is le
 
 sort by 实际上将Map-only 任务变为了Map-reduce 任务，主要由reduce任务数决定，且sort 会对shuffle-read的数据进行排序合并（reducer 内部排序合并） ，使用sort by 小文件会大幅下降
 
-`select * from uu where id>=100`
-`sort by id`
-
-
+`select * from uu where id>=100 sort by id`
 
 distribute by id会将同一个id的数据shuffle到同一个reducer（sort by不会），然后在reducer内部进行聚合合并，最终写到对应id的分区。最终目标表的小文件从200K降到了1K左右，数量级和分区数数量级一致（小文件数<=分区数）
 
-`select * from uu where id>=100`
-`sort by id`
+`select * from uu where id>=100 sort by id`
 
 distribute by如果出现数据倾斜，会导致任务运行时间变长（用时间换空间），这时候可以采取数据划分策略Map-only insert任务处理数量特别大的那些id ，并调整好map的数量，对于剩下的数据采用 insert...select... distrubute by key 的方法减小小文件。这样能保持整个表的小文件不会太大。
 
 
+### 使用hadoop的archive将小文件归档
+Hadoop Archive简称HAR，是一个高效地将小文件放入HDFS块中的文件存档工具，它能够将多个小文件打包成一个HAR文件，这样在减少namenode内存使用的同时，仍然允许对文件进行透明的访问
+<pre>
+#用来控制归档是否可用
+set hive.archive.enabled=true;
+#通知Hive在创建归档时是否可以设置父目录
+set hive.archive.har.parentdir.settable=true;
+#控制需要归档文件的大小
+set har.partfile.size=1099511627776;
+
+#使用以下命令进行归档
+ALTER TABLE A ARCHIVE PARTITION(year_month=202101);
+
+#对已归档的分区恢复为原文件
+ALTER TABLE A UNARCHIVE PARTITION(year_month=202101);
+注意:
+归档的分区可以查看不能 insert overwrite，必须先 unarchive
+</pre>
+
+最后
+如果是新集群，没有历史遗留问题的话，建议hive使用 orc 文件格式，以及启用 lzo 压缩。
+这样小文件过多可以使用hive自带命令 concatenate 快速合并。
 
 
 
