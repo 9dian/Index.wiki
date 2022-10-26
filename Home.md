@@ -294,6 +294,24 @@ dpkg -S</td>
 </tbody>
 </table>
 
+# awk
+## 排除某些列
+<pre>
+awk '{$3=""; print $0}' FILE
+# 排除多列
+awk '{$1=$2=""; print $0}' FILE
+</pre>
+
+Print a range of columns from the first till the fourth:
+
+$ awk -v f=2 -v t=4 '{for(i=f;i<=t;i++) printf("%s%s",$i,(i==t)?"\n":OFS)}' FILE
+
+Exclude a column range from the second till the fourth and print the rest:
+
+$ awk -v f=2 -v t=4 '{for(i=1;i<=NF;i++)if(i>=f&&i<=t)continue;else printf("%s%s",$i,(i!=NF)?OFS:ORS)}' FILE
+
+https://phoenixnap.com/kb/awk-command-in-linux#special-expression-patterns
+
 
 # sed
 ## 匹配换行符
