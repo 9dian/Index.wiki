@@ -134,7 +134,7 @@ If you cannot covert the entire file, you'll have to live with the ^M; best you 
 ### sql中日期自增
 .s/\v(2020-?)([01]\d-?)([0-3]\d)/\\=printf("%s%s%02d", submatch(1), submatch(2), substitute(submatch(3), '^0\+', '', '')+1)/g
 
-## Bash test
+# Bash test
 ### 文件/目录判断：
 [ -a FILE ] 如果 FILE 存在则为真。
 
