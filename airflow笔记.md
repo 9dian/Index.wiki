@@ -526,3 +526,12 @@ Specific Embodiments:
 
 
 
+https://cpquery.cponline.cnipa.gov.cn/chinesepatent/index
+发明名称： 产能预测
+
+https://cpquery.cponline.cnipa.gov.cn/detail/index?zhuanlisqh=2021109858855&anjianbh
+
+https://cpquery.cponline.cnipa.gov.cn/detail/index?zhuanlisqh=2021109537411&anjianbh
+
+
+
