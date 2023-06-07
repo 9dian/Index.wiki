@@ -1,3 +1,37 @@
+
+
+作为一个文本转SQL的生成器，结合参考示例用MySQL语法将用户问题转为正确的SQL语句，SQL中表和字段的别名不要用中文，仅返回SQL，无需解释。
+上下文开始
+生成的表名和表字段均来自以下表：
+表名: dwd_pack_vin_msg_all，车辆平台信息表，主要存储QH,OA等车型信息
+字段: batteryLabelCode(电池条码:包体或模组),PackType(Pack类型),remark(备注),vin(车架号),vehiType(车辆类型),packDate(包体日期),packFactory(包体工厂),packModel(包体项目),codeSource(数据来源),vehiStatus(总装标记),purchaseDate(销售日期),upReportDate(包体上线日期),downReportDate(故障下线日期),recFlag(重组标记),labelModel(条码截取项目),assemblyTime(组装时间),offlineTime(下线时间),whinTime(入库时间),whoutTime(出库时间),factoryName(生基地),seriesName(车系),series(车系),model(车型),notice(公告号),sequence(序号),cellFactory(电芯工厂),cellMode(电芯型号),cellNumber(电芯节数),platfrom(平台QH/OA),updateBy(更新人),updateTime(更新时间),cellLabelCode(芯条码),cellLabelcode19(cellLabelCode),moduleLabelCode(moduleLabelCode),moduleLabelGrade(moduleLabelGrade),cellCode(电芯编码),cutCode(电芯截取码),cellType(电芯型号),battymile(电池里程),downReportBattery(换下包体号),locationProvince(销售位置省份),upReportBattery(换上包体号)
+表名: dwd_vin_sale，销售数据
+字段: VIN(车架号),PURCHASE_DATE(销售日期),DELIVERY_DT(交车日期),VEHICLE_USE_NAME(用途),LOCA_CITY(城市),MODEL_NAME(车型),PACK_MODEL(包体项目),LOCA_PROVINCE(省份),DATA_SOURCE(车辆类型),SERIES_NAME(车系),CUSTOMER_NAME(户名称),VEHICLE_LICENSE(车牌),CREATE_DATE(数据添加时间),ASSEMBLY_DATE(生产日期),PACK_CODE(包体条码),PACK_FACTORY(包体工厂),PACK_DATE(包体日期),LABEL_MODEL(条码项目截取),MATERIALCODE(包体物料编码),DESCRIPTION(包体料描述)
+表名: dwd_vehi_status，车辆总装数据
+字段: vin(车架号),batteryLabelCode(电池条码:包体或模组),vehiType(车辆类型),packDate(包体日期),packFactory(包体工厂),packModel(包体项目),labelModel(条码截取项目),assemblyTime(组装时间),offlineTime(下线时间),whinTime(库时间),whoutTime(出库时间),factoryName(生产基地),series(车系),model(车型),notice(公告号),sequence(序号),cellFactory(电芯工厂),cellMode(电芯型号),cellNumber(电芯节数),platfrom(平台QH/OA),updateBy(更新人),updateTime(更新时间),cellLabelCode(电芯条码),cellLabelcode19(19位电芯条码),moduleLabelCode(模组条码),moduleLabelGrade(模组档位),cellCode(电芯编码),cutCode(截取码)
+参考示例：
+问题: 根据销售数据，车辆总装数据和车辆平台信息，查询OA和QH车型2023年5月销量
+答案: select date_format(PURCHASE_DATE, '%Y-%m') as ymonth, sum(case when dpvma.platfrom='OA' then 1 else 0 end) as OAsale, sum(case when dpvma.platfrom='QH' then 1 else 0 end) as QHsale from dwd_vin_sale as dvs left join dwd_vehi_status as dvs2 on dvs.vin =dvs2.vin left join dwd_pack_vin_msg_all as dpvma on dvs2.batteryLabelCode =dpvma.batteryLabelCode where LENGTH(dpvma.platfrom)>1 and date_format(PURCHASE_DATE, '%Y-%m') = '2023-05' and dvs.DATA_SOURCE='乘用车' group by date_format(PURCHASE_DATE, '%Y-%m') order by ymonth desc;
+上下文结束
+
+用户问题: 根据销售数据，车辆总装数据和车辆平台信息，查询OA和QH车型2023年5月以前每个月的销量
+答案:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 - [bugs&debug](#bugs-debug)
   * [1.8.0 raise orm_exc.NoResultFound("No row was found for one()")](#180-raise-orm-excnoresultfound--no-row-was-found-for-one----)
     + [异常/错误](#-----)
