@@ -81,7 +81,7 @@ launch.json
             //调试程序时的工作目录，一般为${workspaceRoot}即代码所在目录
             "cwd": "${workspaceRoot}",
             "console": "internalConsole",
-            "env": {},
+            "env": {"CUDA_VISIBLE_DEVICES": "1"},
             "envFile": "${workspaceRoot}/.env",
             "debugOptions": [
                 // "WaitOnAbnormalExit",
