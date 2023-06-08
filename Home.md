@@ -1,5 +1,5 @@
 # curr
-
+00方案命名_QH_1.0_1374MTCG车形电池包配置_王海涛_.xlsx
 ## d etl
 select domoy, i_cnt, speech_source , category_no, classifier, domain from (
   select *, row_number() over (partition by domoy,speech_source, category_no, classifier, domain order by domoy) rn from ac_ods.device_domain
