@@ -1,4 +1,8 @@
 # curr
+上周由于很多方案车型表文件未按照《车型配置表_需生成_2023_05_30.xlsx》更新，没有发送邮件。
+刚刚从gitlab项目更新对比了方案车型表文件，还有两个文件优点问题：
+1) "00 方案车型表\9_ESEA367LADT车型_电池包配置_赵靖_.xlsx"多了两列 "HSSM料号, HSSM单机用量"；
+2) "00 方案车型表\9_OA1.01374XHBC车型_电池包配置_20230422_周威.xlsx"未更新。
 
 ## d etl
 select domoy, i_cnt, speech_source , category_no, classifier, domain from (
