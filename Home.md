@@ -1,5 +1,8 @@
 # curr
 Token indices sequence length is longer than the specified maximum sequence length for this model (2346 > 2048). Running this sequence through the model will result in indexing errors
+
+ImportError: attempted relative import with no known parent package
+
 ## d etl
 select domoy, i_cnt, speech_source , category_no, classifier, domain from (
   select *, row_number() over (partition by domoy,speech_source, category_no, classifier, domain order by domoy) rn from ac_ods.device_domain
