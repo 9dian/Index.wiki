@@ -3,6 +3,12 @@ Token indices sequence length is longer than the specified maximum sequence leng
 
 ImportError: attempted relative import with no known parent package
 
+- https://sapling.ai/llm/index
+- https://www.datalearner.com/ai-models/pretrained-models
+- https://dataconomy.com/2023/02/27/best-large-language-models-meta-llama-ai/
+- https://arxiv.org/pdf/2106.09685v1.pdf
+
+
 ## d etl
 select domoy, i_cnt, speech_source , category_no, classifier, domain from (
   select *, row_number() over (partition by domoy,speech_source, category_no, classifier, domain order by domoy) rn from ac_ods.device_domain
