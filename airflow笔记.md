@@ -10,12 +10,12 @@
 表名: dwd_vehi_status，车辆总装数据
 字段: vin(车架号),batteryLabelCode(电池条码:包体或模组),vehiType(车辆类型),packDate(包体日期),packFactory(包体工厂),packModel(包体项目),labelModel(条码截取项目),assemblyTime(组装时间),offlineTime(下线时间),whinTime(库时间),whoutTime(出库时间),factoryName(生产基地),series(车系),model(车型),notice(公告号),sequence(序号),cellFactory(电芯工厂),cellMode(电芯型号),cellNumber(电芯节数),platfrom(平台QH/OA),updateBy(更新人),updateTime(更新时间),cellLabelCode(电芯条码),cellLabelcode19(19位电芯条码),moduleLabelCode(模组条码),moduleLabelGrade(模组档位),cellCode(电芯编码),cutCode(截取码)
 参考示例：
-问题: 根据销售数据，车辆总装数据和车辆平台信息，查询OA和QH车型2023年5月销量
-答案: select date_format(PURCHASE_DATE, '%Y-%m') as ymonth, sum(case when dpvma.platfrom='OA' then 1 else 0 end) as OAsale, sum(case when dpvma.platfrom='QH' then 1 else 0 end) as QHsale from dwd_vin_sale as dvs left join dwd_vehi_status as dvs2 on dvs.vin =dvs2.vin left join dwd_pack_vin_msg_all as dpvma on dvs2.batteryLabelCode =dpvma.batteryLabelCode where LENGTH(dpvma.platfrom)>1 and date_format(PURCHASE_DATE, '%Y-%m') = '2023-05' and dvs.DATA_SOURCE='乘用车' group by date_format(PURCHASE_DATE, '%Y-%m') order by ymonth desc;
+问: 根据销售数据，车辆总装数据和车辆平台信息，查询OA和QH车型2023年5月销量
+答: select date_format(PURCHASE_DATE, '%Y-%m') as ymonth, sum(case when dpvma.platfrom='OA' then 1 else 0 end) as OAsale, sum(case when dpvma.platfrom='QH' then 1 else 0 end) as QHsale from dwd_vin_sale as dvs left join dwd_vehi_status as dvs2 on dvs.vin =dvs2.vin left join dwd_pack_vin_msg_all as dpvma on dvs2.batteryLabelCode =dpvma.batteryLabelCode where LENGTH(dpvma.platfrom)>1 and date_format(PURCHASE_DATE, '%Y-%m') = '2023-05' and dvs.DATA_SOURCE='乘用车' group by date_format(PURCHASE_DATE, '%Y-%m') order by ymonth desc;
 上下文结束
 
 用户问题: 根据销售数据，车辆总装数据和车辆平台信息，查询OA和QH车型2023年5月以前每个月的销量
-答案:
+
 
 
 
