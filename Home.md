@@ -10,18 +10,6 @@ ImportError: attempted relative import with no known parent package
 
 
 
-​http://mroshop.byd.com/views/inmallapp/#/bydmall/productDetail?productCode=220809170435867387&supplierName=%E4%BA%AC%E4%B8%9C%E5%95%86%E5%9F%8E&supId=201604070958E518075101DC4ACFA2D563E6017E624D
-​
-
-100007502869
-
-
-http://mroshop.byd.com/views/inmallapp/#/bydmall/productDetail?productCode=230522090320425725&supplierName=%E4%BA%AC%E4%B8%9C%E5%95%86%E5%9F%8E&supId=201604070958E518075101DC4ACFA2D563E6017E624D
-100047856177
-
-
-
-
 ## d etl
 select domoy, i_cnt, speech_source , category_no, classifier, domain from (
   select *, row_number() over (partition by domoy,speech_source, category_no, classifier, domain order by domoy) rn from ac_ods.device_domain
