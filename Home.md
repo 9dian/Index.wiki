@@ -8,6 +8,8 @@ ImportError: attempted relative import with no known parent package
 - https://dataconomy.com/2023/02/27/best-large-language-models-meta-llama-ai/
 - https://arxiv.org/pdf/2106.09685v1.pdf
 
+https://cloud.tencent.com/developer/article/1838550
+
 
 (本文翻译自《The Art of Asking ChatGPT for High-Quality Answers A Complete Guide to Prompt Engineering Techniques》这本书，本文的翻译全部由ChatGpt完成，我只是把翻译内容给稍微排版了一下。做完了才发现这个工作早就有人做过了...下面是我以此事件让New Bing编写的一个小故事，希望大家喜欢)
 
