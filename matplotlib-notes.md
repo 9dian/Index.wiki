@@ -43,7 +43,7 @@ axes是matlibplot的宇宙中心！axes下可以修改编辑的变量非常多�
 import matplotlib.pyplot as plt
 import numpy as np
 
-A = np.arange(1,5)
+A = np.arange(1,11)
 B = A**2
 C = A**3
 ```
@@ -55,7 +55,7 @@ C = A**3
 
 如果你有两个图，那么ax是一个有两个元素ax[0],ax[1] 的list。ax[0]就对应第一个subplot的ax。
 ```
-fig, ax = plt.subplots(figsize=(14,7))
+fig, ax = plt.subplots(figsize=(12,8))
 ```
 ## 好了画布搞好了，画数据。
 注意，我们这里依然不使用plt！因为我们要在这个axes上画数据，因此就用ax.plot()来画。画完第一个再call一次，再画第二个。
