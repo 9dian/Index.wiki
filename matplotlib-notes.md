@@ -19,7 +19,7 @@ backend layer, 至今，我还没有见有人在这个layer上操作过。
 
 如果大家学过大学物理的话，会知道每一个物体都有一个独立的坐标系。而matplotlib 就是引用这一理念。所以在artist layer上画多条曲线时，你会用 ax1.plot, ax2.plot ... 而最后显示在一张图上是因为所有独立坐标系对齐的结果。
 
-![matplotlib组建示意图](https://matplotlib.org/stable/_images/anatomy.png)
+[matplotlib组建示意图](https://matplotlib.org/stable/_images/anatomy.png)
 
 # Figure, Axes, Axis介绍
 ![Parts of a Figure](https://matplotlib.org/1.5.1/_images/fig_map.png)
@@ -95,4 +95,15 @@ ax.yaxis.tick_right()
 这样一个丑陋的基本图的绘画和编辑就完成了。如果有一些其他的细节调整，在搜索的时候，尽量选择不用plt的答案。
 
 原则上来说，plt和ax画图两者是可以互相转换的，然而转换过程让你的代码更复杂，有时还会产生难以理解的bug。
+
+ref:
+https://www.geeksforgeeks.org/matplotlib-pyplot-subplots-in-python/
+
+https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.subplots.html
+
+
+# 性能
+
+官方有性能优化的提示。比如散点图，推荐用 plot(marker='o') 而不是 scatter；以及利用 Rasterization 方法将数据喂入 plot() 方法中。
+
 
