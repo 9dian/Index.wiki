@@ -1,7 +1,7 @@
 # matplotlib架构分层总览
 matplotlib 架构上分为三层，这是matplotlib 能用不同方式来实现同一功能的原因。
 
-底层：backend layer
+底层：[backend layer](https://matplotlib.org/stable/users/explain/backends.html)
 
 中层：artist layer
 
@@ -19,7 +19,11 @@ backend layer, 至今，我还没有见有人在这个layer上操作过。
 
 如果大家学过大学物理的话，会知道每一个物体都有一个独立的坐标系。而matplotlib 就是引用这一理念。所以在artist layer上画多条曲线时，你会用 ax1.plot, ax2.plot ... 而最后显示在一张图上是因为所有独立坐标系对齐的结果。
 
+![matplotlib组建示意图](https://matplotlib.org/stable/_images/anatomy.png)
+
 # Figure, Axes, Axis介绍
+![Parts of a Figure](https://matplotlib.org/1.5.1/_images/fig_map.png)
+
 - Figure fig = plt.figure(): 可以解释为画布。
 画图的第一件事，就是创建一个画布figure，然后在这个画布上加各种元素。
 
