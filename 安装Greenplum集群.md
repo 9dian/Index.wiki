@@ -67,6 +67,32 @@ echo -e '# for gp\n* soft nproc 131072\n* hard nproc 131072' >> /etc/security/li
 </pre>
 
 ## 创建XFS文件系统，挂载磁盘
+```
+parted --script /dev/nvme2n1 "mklabel gpt"
+parted --script /dev/nvme2n1 "mkpart primary btrfs 1 100%"
+mkfs.btrfs /dev/nvme2n1
+cfdisk /dev/nvme2n1
+wipefs /dev/nvme2n1
+mkfs.btrfs --help
+mkfs.btrfs /dev/nvme2n1
+fdisk -l
+mkfs.btrfs /dev/nvme2n1 -f
+mkdir /data
+mount /dev/nvme2n1 /data
+
+
+parted /dev/sdb mklabel gpt
+parted -a optimal /dev/sdb "mkpart primary ext4 1 100%"
+mkfs.ext4 -c /dev/sdb
+mount -t ext4 /dev/sdb /data/
+
+parted /dev/nvme3n1 mklabel gpt
+parted -a optimal /dev/nvme3n1 mkpart primary ext4 1 100%
+mkfs.ext4 -c /dev/nvme3n1
+mount -t ext4 /dev/nvme3n1 /envs
+
+```
+
 <pre>
 * /etc/fstab
 #...
