@@ -17,6 +17,34 @@ https://cloud.tencent.com/developer/article/1838550
 
 [这就是那幅名画]: http://yesaiwen.com/art-of-asking-chatgpt-for-high-quality-answ-engineering-techniques/#i-3	"《如何向ChatGPT提问并获得高质量的答案》"
 
+`
+
+    static void Main(string[] args)
+    {
+        CcdImgClient currInstance = CcdImgClient.Instance;
+        currInstance.InitPythonEnv();
+
+        // This delegate will be called when the thread is done executing.obj/Program.cs
+        Bitmap image1 = new Bitmap(@"E:\Cnt_1_相机2_平台30_原始_时间码2023082115410830.0.bmp", true);
+
+        byte[] img_buff = ImageToByteArray(image1);
+        // byte[] img_buff = GetRGBValues(image1);
+        Console.WriteLine(img_buff.Length);
+        string ret = pythonModule.evaluate_bin_img(img_buff);
+
+        Console.WriteLine(ret);
+
+    }
+
+    public static byte[] ImageToByteArray(Bitmap bmap)
+    {
+            using (var ms = new MemoryStream())
+            {
+                bmap.Save(ms, bmap.RawFormat);
+                return ms.ToArray();
+            }
+    }
+`
 
 "序号", "项目经理", "平台", "车系", "是否为升降压模块", "是否为欧标", "车型代码", "电池包", "方案（MCU+高边+低边+SBC+BIC+HVSU）", "硬件方案状态", "软件方案状态", "包体节数", "包体容量/Ah", "里程（KM）", "电量（kwh）", "标称电压（V）", "采集器个数", "采集器排布", "采集器类型", "BMC料号", "BMC单机用量", "HVSU/BASU料号", "HVSU/BASU单机用量", "BIC1料号", "BIC1单机用量", "BIC2料号", "BIC2单机用量", "BIC3料号", "BIC3单机用量", "BIC4料号", "BIC4单机用量", "BIC5料号", "BIC5单机用量", "BIC6料号", "BIC6单机用量", "BIC7料号", "BIC7单机用量", "CCM1料号", "CCM1单机用量", "CCM2料号", "CCM2单机用量", "BCC料号", "BCC单机用量", "SCS1料号", "SCS1单机用量", "SCS2料号", "SCS2单机用量", "SCS3料号", "SCS3单机用量", "HVF料号", "HVF单机用量", "HSSM料号", "HSSM单机用量", "备注", 
 
@@ -34,6 +62,8 @@ insert into ac_ods.slient60 select regexp_replace('2020-05-01', '-', '') as domo
 
 insert into aipdc.device_domain_stage partition(year_month=202008) select 20200802, sum(i_cnt),  speech_source, category_no, classifier, domain from ac_ods.appliance_domain where domoy <= 20200802 group by speech_source, category_no, classifier, domain order by speech_source , category_no, classifier, domain;
 insert into aipdc.device_domain_stage partition(year_month=202008) select 20200802, sum(i_cnt), speech_source, category_no, 'publicDomain', domain from ac_ods.speaker_domain where domoy <= 20200802 group by speech_source, category_no, domain order by speech_source , category_no, domain;
+
+``
 
 
 -- curr
