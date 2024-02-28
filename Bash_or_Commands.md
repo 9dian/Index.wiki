@@ -38,6 +38,118 @@ To avoid this, consider downloading and installing version 1.8.5 from Ubuntu 23.
 如果联网的只有windows及其, you can easily download the Python package for this tool from the [project release page] (https://github.com/rickysarraf/apt-offline/releases).
 
 
+```
+sudo apt-offline set --update --upgrade apt-offline.sig
+sudo apt-offline set dstat.sig --install-packages dstat
+sudo apt-offline set openssh.sig --install-packages openssh-server openssh-client
+
+sudo apt-offline install dstat-bundle.zip
+
+(test) fang@D30021064002:~/LocalPackage$ sudo apt-offline install dstat-bundle.zip
+
+Proceeding with installation
+dstat_0.7.4-6.1_all.deb file synced.
+
+sudo apt install dstat
+```
+
+示例：
+```
+fang@D30021064002:~/LocalPackage$ sudo apt-offline set python3-.sig --install-packages python3-venv python3-xdg
+Gathering installation details for package ['python3-venv', 'python3-xdg']
+```
+
+```
+fang@D30016988002:~/LocalPackage$ scp fang@10.27.129.5:~/LocalPackage/python3-.sig .
+python3-.sig 
+fang@D30016988002:~/LocalPackage$ sudo apt-offline get python3-.sig -t 2 --bundle python3-.zip
+[sudo] fang 的密码：
+
+Fetching APT Data
+
+Downloading python3-pip-whl - 1 MiB
+Downloading python3-setuptools-whl - 769 KiB
+python3-setuptools-whl done
+Downloading python3.10-venv - 5 KiB
+python3.10-venv done
+Downloading python3-venv - 1 KiB
+python3-pip-whl done
+Downloading python3-xdg - 35 KiB
+python3-xdg done
+python3-venv done
+  5 /   5 items: [##############################] 100.0% of 2 MiB
+Downloaded data to /account/fang/LocalPackage/python3-.zip
+```
+
+```
+fang@D30016988002:~/LocalPackage$ scp python3-.zip fang@10.27.129.5:~/LocalPackage/
+python3-.zip 
+
+fang@D30021064002:~/LocalPackage$ sudo apt-offline install python3-.zip
+[sudo] password for fang:
+Proceeding with installation
+python3-setuptools-whl_59.6.0-1.2ubuntu0.22.04.1_all.deb file synced.
+python3.10-venv_3.10.12-1~22.04.3_amd64.deb file synced.
+python3-pip-whl_22.0.2+dfsg-1ubuntu0.4_all.deb file synced.
+python3-xdg_0.27-2_all.deb file synced.
+python3-venv_3.10.6-1~22.04_amd64.deb file synced.
+```
+
+前面install bundle只是synced， 最后还需执行apt install完成安装
+```
+fang@D30021064002:~/LocalPackage$ sudo apt install python3-venv python3-xdg
+[sudo] password for fang:
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+The following additional packages will be installed:
+  python3-pip-whl python3-setuptools-whl python3.10-venv
+The following NEW packages will be installed:
+  python3-pip-whl python3-setuptools-whl python3-venv python3-xdg python3.10-venv
+0 upgraded, 5 newly installed, 0 to remove and 126 not upgraded.
+Need to get 0 B/2,511 kB of archives.
+After this operation, 3,078 kB of additional disk space will be used.
+Do you want to continue? [Y/n] y
+Selecting previously unselected package python3-pip-whl.
+(Reading database ... 78872 files and directories currently installed.)
+Preparing to unpack .../python3-pip-whl_22.0.2+dfsg-1ubuntu0.4_all.deb ...
+Unpacking python3-pip-whl (22.0.2+dfsg-1ubuntu0.4) ...
+Selecting previously unselected package python3-setuptools-whl.
+Preparing to unpack .../python3-setuptools-whl_59.6.0-1.2ubuntu0.22.04.1_all.deb ...
+Unpacking python3-setuptools-whl (59.6.0-1.2ubuntu0.22.04.1) ...
+Selecting previously unselected package python3.10-venv.
+Preparing to unpack .../python3.10-venv_3.10.12-1~22.04.3_amd64.deb ...
+Unpacking python3.10-venv (3.10.12-1~22.04.3) ...
+Selecting previously unselected package python3-venv.
+Preparing to unpack .../python3-venv_3.10.6-1~22.04_amd64.deb ...
+Unpacking python3-venv (3.10.6-1~22.04) ...
+Selecting previously unselected package python3-xdg.
+Preparing to unpack .../python3-xdg_0.27-2_all.deb ...
+Unpacking python3-xdg (0.27-2) ...
+Setting up python3-setuptools-whl (59.6.0-1.2ubuntu0.22.04.1) ...
+Setting up python3-pip-whl (22.0.2+dfsg-1ubuntu0.4) ...
+Setting up python3-xdg (0.27-2) ...
+Setting up python3.10-venv (3.10.12-1~22.04.3) ...
+Setting up python3-venv (3.10.6-1~22.04) ...
+Scanning processes...
+Scanning processor microcode...
+Scanning linux images...
+
+Running kernel seems to be up-to-date.
+
+The processor microcode seems to be up-to-date.
+
+No services need to be restarted.
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+fang@D30021064002:~/LocalPackage$
+```
+
+
 
 ## grep中特殊字符
 
