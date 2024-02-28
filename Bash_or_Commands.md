@@ -19,6 +19,16 @@ $ curl http://checkip.amazonaws.com
 $ curl http://whatismyip.akamai.com
 216.239.32.10
 ```
+## ubuntu 下载.deb包
+```
+apt-cache depends -i PACKAGE | awk '/Depends:/ {print $2}' | xargs  apt-get download && apt-get download PACKAGE
+# Then you can install it in the directory you downloaded these as follows.
+dpkg -i *.deb 
+```
+
+## ubuntu apt-offline
+针对Debian-based分发版like Ubuntu, Linux Mint, or any other, 使用apt(APT package manager)安装.
+
 
 ## grep中特殊字符
 
