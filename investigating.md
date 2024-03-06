@@ -342,3 +342,104 @@ TensorFlow 由以下两个组件组成：
 
 您应该使用哪个 API？您应该使用能够解决问题的最高级抽象层。较高级别的抽象层更易于使用，但（设计方面）不够灵活。我们建议您先从最高级 API 入手，让所有组件正常运作起来。如果您希望在某些特殊建模方面能够更加灵活一些，则可以降低一个级别。请注意，每个级别都是使用低级 API 构建的，因此降低层次结构级别应该比较直观。
 
+# Java
+
+## FormImageFilesAndTextsUpload 
+```
+convert the below Java code to Charp code
+
+import java.io.*;
+import java.net.*;
+
+public class FormImageFilesAndTextsUpload {
+    public static void main(String[] args) {
+                try {
+            String url = "http://10.27.122.101:8001/uploadfiles/";
+            String charset = "UTF-8";
+
+            URLConnection connection = new URL(url).openConnection();
+            connection.setDoOutput(true);
+            connection.setDoInput(true);
+            connection.setUseCaches(false); // post方式不能使用缓存
+            // 设置请求头信息
+            connection.setRequestProperty("Connection", "Keep-Alive");
+            connection.setRequestProperty("Charset", charset);
+            // 设置边界
+            String BOUNDARY = "----------" + System.currentTimeMillis();
+            connection.setRequestProperty("Content-Type", "multipart/form-data; boundary=" + BOUNDARY);
+
+            OutputStream output = connection.getOutputStream();
+
+            // 将图片文件二进制内容传到URLConnection的输出流
+            String[] fileNames = {"E:\\11.png", "E:\\22.png"};
+            for (String fileName : fileNames) {
+                File file = new File(fileName);
+                // 请求body中每个文件头部信息
+                // 第一部分：
+                StringBuilder buff = new StringBuilder();
+                buff.append("--"); // 必须多两道线
+                buff.append(BOUNDARY);
+                buff.append("\r\n");
+                buff.append("Content-Disposition: form-data;name=\"files\";filename=\"" + file.getName() + "\"\r\n");
+                buff.append("Content-Type:image/png\r\n\r\n");
+                byte[] fileHead = buff.toString().getBytes(charset);
+                // 输出表头
+                output.write(fileHead);
+
+                FileInputStream in = new FileInputStream(file);
+                // 文件正文部分，把文件已流文件的方式 推入到url中
+                DataInputStream dataIn = new DataInputStream(in);
+                int bytes = 0;
+                byte[] bufferOut = new byte[1024];
+                while ((bytes = dataIn.read(bufferOut)) != -1) {
+                    output.write(bufferOut, 0, bytes);
+                }
+                in.close();
+
+                // 写入两个文件之间得分隔符，如果没有两个文件内容会被写在一个文件中
+                output.write("\r\n".getBytes(charset));
+            }
+
+            // 文件后的sns参数
+            String [] sns = {"0A0B3%13ZR10200602+21121701", "0A0B3%13ZR10200602+21121702"};
+            String snSep = "";
+            StringBuilder snBuf = new StringBuilder();
+            for (String sn : sns) {
+                snBuf.append(snSep);
+                snBuf.append("--"); // 必须多两道线
+                snBuf.append(BOUNDARY);
+                snBuf.append("\r\n");
+                snBuf.append("Content-Disposition: form-data; name=\"sns\"").append(CRLF);
+                snBuf.append("Content-Type: text/plain; charset=" + charset).append(CRLF).append(CRLF);
+                snBuf.append(sn);
+                snSep = CRLF;
+            }
+            output.write(snBuf.toString().getBytes("utf-8"));
+
+            // 结尾部分
+            byte[] foot = ("\r\n--" + BOUNDARY + "--\r\n").getBytes(charset);// 定义最后数据分隔线
+            output.write(foot);
+            output.flush();
+
+            output.close();
+
+            // 读取返回数据    
+            StringBuffer strBuf = new StringBuffer();  
+            BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream()));  
+            String line = null;  
+            while ((line = reader.readLine()) != null) {  
+                strBuf.append(line).append("\n");  
+            }  
+            System.out.println("文件上传返回信息" +strBuf.toString());  
+            reader.close();  
+            // connection.disconnect();  
+            // connection = null;  
+        }
+        catch(IOException ioe) {
+            ioe.printStackTrace();
+        }
+    }
+	
+    private static String CRLF = "\r\n";
+}	
+```
