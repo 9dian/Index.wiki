@@ -1,6 +1,14 @@
 # curr
 Token indices sequence length is longer than the specified maximum sequence length for this model (2346 > 2048). Running this sequence through the model will result in indexing errors
 
+LC0FD1C40R5033976
+
+型号 BYD476ZQF
+号：T24000276
+
+QCJ2030ST6HEV1
+
+
 ImportError: attempted relative import with no known parent package
 
 - https://sapling.ai/llm/index
