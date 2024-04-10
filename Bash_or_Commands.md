@@ -35,7 +35,7 @@ $ sudo apt install apt-offline
 
 To avoid this, consider downloading and installing version 1.8.5 from Ubuntu 23.04 (Lunar Lobster) from [pkgs.org](https://pkgs.org/download/apt-offline) and using the “sudo apt --fix-broken install” command if any broken package error occurs.
 
-如果联网的只有windows及其, you can easily download the Python package for this tool from the [project release page] (https://github.com/rickysarraf/apt-offline/releases).
+如果联网的只有windows机器, you can easily download the Python package for this tool from the [project release page] (https://github.com/rickysarraf/apt-offline/releases).
 
 
 ```
