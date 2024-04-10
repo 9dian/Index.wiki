@@ -31,7 +31,7 @@ dpkg -i *.deb
 ```
 $ sudo apt install apt-offline
 ```
-如果使用的是Ubuntu 22.04 LTS (Jammy Jellyfish)或Ubuntu 20.04 LTS (Focal Fossa), 上述命名安装的是旧版的(1.8.4)Apt-Offline, which has Python-related deprecation issues.
+如果使用的是Ubuntu 22.04 LTS (Jammy Jellyfish)或Ubuntu 20.04 LTS (Focal Fossa), 上述命令安装的是旧版的(1.8.4)Apt-Offline, which has Python-related deprecation issues.
 
 To avoid this, consider downloading and installing version 1.8.5 from Ubuntu 23.04 (Lunar Lobster) from [pkgs.org](https://pkgs.org/download/apt-offline) and using the “sudo apt --fix-broken install” command if any broken package error occurs.
 
