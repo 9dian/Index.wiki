@@ -49,6 +49,16 @@ https://cloud.tencent.com/developer/article/1838550
 
 "序号", "项目经理", "平台", "车系", "是否为升降压模块", "是否为欧标", "车型代码", "电池包", "方案（MCU+高边+低边+SBC+BIC+HVSU）", "硬件方案状态", "软件方案状态", "包体节数", "包体容量/Ah", "里程（KM）", "电量（kwh）", "标称电压（V）", "采集器个数", "采集器排布", "采集器类型", "BMC料号", "BMC单机用量", "HVSU/BASU料号", "HVSU/BASU单机用量", "BIC1料号", "BIC1单机用量", "BIC2料号", "BIC2单机用量", "BIC3料号", "BIC3单机用量", "BIC4料号", "BIC4单机用量", "BIC5料号", "BIC5单机用量", "BIC6料号", "BIC6单机用量", "BIC7料号", "BIC7单机用量", "CCM1料号", "CCM1单机用量", "CCM2料号", "CCM2单机用量", "BCC料号", "BCC单机用量", "SCS1料号", "SCS1单机用量", "SCS2料号", "SCS2单机用量", "SCS3料号", "SCS3单机用量", "HVF料号", "HVF单机用量", "HSSM料号", "HSSM单机用量", "备注", 
 
+## wget
+同步Ubuntu清华源noble（24.04）版本的dists
+```
+for p in "${1:-noble}"{,-{security,updates,backports}}
+do
+echo $p;
+# -np 与 -nH --cut-dirs一起使用时， -np貌似不生效， GNU Wget 1.21.4(@ubuntu24.04)
+wget -c -r -e robots=off -np -R "index.htm*" "https://mirrors.tuna.tsinghua.edu.cn/ubuntu/dists/$p/"
+done
+```
 
 ## d etl
 select domoy, i_cnt, speech_source , category_no, classifier, domain from (
