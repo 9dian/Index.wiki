@@ -1,3 +1,10 @@
+import requests
+
+url = "https://xyz.com/cmreport/nlogin/rest/api/getWorkLLData?query=project.id:BMS_SYS_PF01 AND updated:[20240727 TO 20240731] AND status:approved"
+res = requests.get(url, timeout=3000)
+res_json = res.json()
+json_data = res_json["data"]
+print(json_data)
 
 
 作为一个文本转SQL的生成器，结合参考示例用MySQL语法将用户问题转为正确的SQL语句，SQL中表和字段的别名不要用中文，仅返回SQL，无需解释。
