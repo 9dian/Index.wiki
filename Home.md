@@ -2,6 +2,9 @@
 Token indices sequence length is longer than the specified maximum sequence length for this model (2346 > 2048). Running this sequence through the model will result in indexing errors
 
 
+按照"codelibs fess: JSON Data Store for Fess 的示例"的回答创建Data Store， 执行后报错 org.codelibs.fess.exception.DataStoreException: files and directories are blank.
+
+
 ImportError: attempted relative import with no known parent package
 
 - https://sapling.ai/llm/index
