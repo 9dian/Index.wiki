@@ -5,6 +5,9 @@ Token indices sequence length is longer than the specified maximum sequence leng
 按照"codelibs fess: JSON Data Store for Fess 的示例"的回答创建Data Store， 执行后报错 org.codelibs.fess.exception.DataStoreException: files and directories are blank.
 
 
+一种提升自然语言查询结构化数据准确性的方法  重建领域prompt（保留字、同义词、相似度向量库），再输入模型。查询车型配置的方法和装置
+
+
 ImportError: attempted relative import with no known parent package
 
 - https://sapling.ai/llm/index
