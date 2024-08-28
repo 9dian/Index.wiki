@@ -19,6 +19,8 @@ $ curl http://checkip.amazonaws.com
 $ curl http://whatismyip.akamai.com
 216.239.32.10
 ```
+
+
 ## ubuntu 下载.deb包
 ```
 apt-cache depends -i PACKAGE | awk '/Depends:/ {print $2}' | xargs  apt-get download && apt-get download PACKAGE
