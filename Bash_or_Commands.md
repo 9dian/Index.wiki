@@ -28,129 +28,112 @@ apt-cache depends -i PACKAGE | awk '/Depends:/ {print $2}' | xargs  apt-get down
 dpkg -i *.deb 
 ```
 
-## ubuntu apt-offline
-针对Debian-based分发版like Ubuntu, Linux Mint, or any other, 使用apt(APT package manager)安装.
-```
-$ sudo apt install apt-offline
-```
-如果使用的是Ubuntu 22.04 LTS (Jammy Jellyfish)或Ubuntu 20.04 LTS (Focal Fossa), 上述命令安装的是旧版的(1.8.4)Apt-Offline, which has Python-related deprecation issues.
+## 本地APT Repository服务
+22.04 or 24.04
+`
+sudo apt install -y apache2
+sudo systemctl enable apache2
 
-To avoid this, consider downloading and installing version 1.8.5 from Ubuntu 23.04 (Lunar Lobster) from [pkgs.org](https://pkgs.org/download/apt-offline) and using the “sudo apt --fix-broken install” command if any broken package error occurs.
-
-如果联网的只有windows机器, you can easily download the Python package for this tool from the [project release page] (https://github.com/rickysarraf/apt-offline/releases).
+`
 
 
-```
-sudo apt-offline set --update --upgrade apt-offline.sig
-sudo apt-offline set dstat.sig --install-packages dstat
-sudo apt-offline set openssh.sig --install-packages openssh-server openssh-client
+https://www.linuxtechi.com/setup-local-apt-repository-server-ubuntu
 
-sudo apt-offline install dstat-bundle.zip
 
-(test) fang@D30021064002:~/LocalPackage$ sudo apt-offline install dstat-bundle.zip
+### Create Package Repository Directory & Install Apt-Mirror Utility
+`
+sudo mkdir -p /var/www/html/ubuntu
+sudo chown www-data:www-data /var/www/html/ubuntu
+sudo apt update
+sudo apt install -y apt-mirror
 
-Proceeding with installation
-dstat_0.7.4-6.1_all.deb file synced.
+`
 
-sudo apt install dstat
-```
+### Configure Apt-Mirror
 
-示例：
-```
-fang@D30021064002:~/LocalPackage$ sudo apt-offline set python3-.sig --install-packages python3-venv python3-xdg
-Gathering installation details for package ['python3-venv', 'python3-xdg']
-```
+`
+sudo cp /etc/apt/mirror.list /etc/apt/mirror.list-bak
+sudo vi /etc/apt/mirror.list
 
-```
-fang@D30016988002:~/LocalPackage$ scp fang@10.27.129.5:~/LocalPackage/python3-.sig .
-python3-.sig 
-fang@D30016988002:~/LocalPackage$ sudo apt-offline get python3-.sig -t 2 --bundle python3-.zip
-[sudo] fang 的密码：
+############# config ##################
+#
+# set base_path    /var/spool/apt-mirror
+#
+# set mirror_path  $base_path/mirror
+# set skel_path    $base_path/skel
+# set var_path     $base_path/var
+# set cleanscript $var_path/clean.sh
+# set defaultarch  <running host architecture>
+# set postmirror_script $var_path/postmirror.sh
+# set run_postmirror 0
+#set base_path    /var/www/html/ubuntu
+set base_path    /repo/ubuntu
+set nthreads     20
+set _tilde 0
+#
+############# end config ##############
 
-Fetching APT Data
+deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ jammy main multiverse restricted universe
+deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ jammy-updates main restricted universe multiverse
+deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ jammy-backports main multiverse restricted universe
+deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ jammy-security main multiverse restricted universe
+deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ jammy-proposed main multiverse restricted universe
 
-Downloading python3-pip-whl - 1 MiB
-Downloading python3-setuptools-whl - 769 KiB
-python3-setuptools-whl done
-Downloading python3.10-venv - 5 KiB
-python3.10-venv done
-Downloading python3-venv - 1 KiB
-python3-pip-whl done
-Downloading python3-xdg - 35 KiB
-python3-xdg done
-python3-venv done
-  5 /   5 items: [##############################] 100.0% of 2 MiB
-Downloaded data to /account/fang/LocalPackage/python3-.zip
-```
+deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ noble main restricted universe multiverse
+deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ noble-updates main restricted universe multiverse
+deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ noble-backports main restricted universe multiverse
+deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ noble-security main restricted universe multiverse
+deb https://mirrors.tuna.tsinghua.edu.cn/ubuntu/ noble-proposed main multiverse restricted universe
 
-```
-fang@D30016988002:~/LocalPackage$ scp python3-.zip fang@10.27.129.5:~/LocalPackage/
-python3-.zip 
+clean https://mirrors.tuna.tsinghua.edu.cn/ubuntu
 
-fang@D30021064002:~/LocalPackage$ sudo apt-offline install python3-.zip
-[sudo] password for fang:
-Proceeding with installation
-python3-setuptools-whl_59.6.0-1.2ubuntu0.22.04.1_all.deb file synced.
-python3.10-venv_3.10.12-1~22.04.3_amd64.deb file synced.
-python3-pip-whl_22.0.2+dfsg-1ubuntu0.4_all.deb file synced.
-python3-xdg_0.27-2_all.deb file synced.
-python3-venv_3.10.6-1~22.04_amd64.deb file synced.
-```
 
-前面install bundle只是synced， 最后还需执行apt install完成安装
-```
-fang@D30021064002:~/LocalPackage$ sudo apt install python3-venv python3-xdg
-[sudo] password for fang:
-Reading package lists... Done
-Building dependency tree... Done
-Reading state information... Done
-The following additional packages will be installed:
-  python3-pip-whl python3-setuptools-whl python3.10-venv
-The following NEW packages will be installed:
-  python3-pip-whl python3-setuptools-whl python3-venv python3-xdg python3.10-venv
-0 upgraded, 5 newly installed, 0 to remove and 126 not upgraded.
-Need to get 0 B/2,511 kB of archives.
-After this operation, 3,078 kB of additional disk space will be used.
-Do you want to continue? [Y/n] y
-Selecting previously unselected package python3-pip-whl.
-(Reading database ... 78872 files and directories currently installed.)
-Preparing to unpack .../python3-pip-whl_22.0.2+dfsg-1ubuntu0.4_all.deb ...
-Unpacking python3-pip-whl (22.0.2+dfsg-1ubuntu0.4) ...
-Selecting previously unselected package python3-setuptools-whl.
-Preparing to unpack .../python3-setuptools-whl_59.6.0-1.2ubuntu0.22.04.1_all.deb ...
-Unpacking python3-setuptools-whl (59.6.0-1.2ubuntu0.22.04.1) ...
-Selecting previously unselected package python3.10-venv.
-Preparing to unpack .../python3.10-venv_3.10.12-1~22.04.3_amd64.deb ...
-Unpacking python3.10-venv (3.10.12-1~22.04.3) ...
-Selecting previously unselected package python3-venv.
-Preparing to unpack .../python3-venv_3.10.6-1~22.04_amd64.deb ...
-Unpacking python3-venv (3.10.6-1~22.04) ...
-Selecting previously unselected package python3-xdg.
-Preparing to unpack .../python3-xdg_0.27-2_all.deb ...
-Unpacking python3-xdg (0.27-2) ...
-Setting up python3-setuptools-whl (59.6.0-1.2ubuntu0.22.04.1) ...
-Setting up python3-pip-whl (22.0.2+dfsg-1ubuntu0.4) ...
-Setting up python3-xdg (0.27-2) ...
-Setting up python3.10-venv (3.10.12-1~22.04.3) ...
-Setting up python3-venv (3.10.6-1~22.04) ...
-Scanning processes...
-Scanning processor microcode...
-Scanning linux images...
 
-Running kernel seems to be up-to-date.
+`
 
-The processor microcode seems to be up-to-date.
+### 修改问题
 
-No services need to be restarted.
+vim fix_apt-mirror-errors.sh
 
-No containers need to be restarted.
 
-No user sessions are running outdated binaries.
+`
+ !/bin/bash
 
-No VM guests are running outdated hypervisor (qemu) binaries on this host.
-fang@D30021064002:~/LocalPackage$
-```
+# cd /var/www/html/ubuntu/archive.ubuntu.com/ubuntu/dists
+cd /envs/bak/tmp/1/
 
+#for dist in noble noble-updates noble-security noble-backports; do
+#  for comp in main multiverse universe; do
+#    for size in 48 64 128; do
+#      mkdir -p $dist/$comp/dep11/
+#      # wget https://mirrors.tuna.tsinghua.edu.cn/ubuntu/dists/$dist/$comp/dep11/icons-${size}x${size}@2.tar.gz -O $dist/$comp/dep11/icons-${size}x${size}@2.tar.gz;
+#      wget https://mirrors.tuna.tsinghua.edu.cn/ubuntu/dists/$dist/$comp/dep11/icons-${size}x${size}@2.tar.gz -O $dist/$comp/dep11/icons-${size}x${size}@2.tar.gz;
+#   done
+# done
+#done
+
+#cd /var/tmp
+cd /envs/bak/tmp/2/
+for p in "${1:-noble}"{,-{security,updates,backports}}/{main,restricted,universe,multiverse}
+do
+  >&2 echo "${p}"
+  wget -c -r -e robots=off -np -R "index.htm*" "https://mirrors.tuna.tsinghua.edu.cn/ubuntu/dists/${p}/cnf/Commands-amd64.xz"
+  wget -c -r -e robots=off -np -R "index.htm*" "https://mirrors.tuna.tsinghua.edu.cn/ubuntu/dists/${p}/cnf/Commands-i386.xz"
+  wget -c -r -e robots=off -np -R "index.htm*" "https://mirrors.tuna.tsinghua.edu.cn/ubuntu/dists/${p}/binary-i386/"
+done
+
+# sudo cp -av archive.ubuntu.com/ubuntu/ /var/www/html/ubuntu/archive.ubuntu.com
+
+
+`
+
+
+###  同步到本地
+
+
+`
+ sudo apt-mirror
+`
 
 
 ## grep中特殊字符
