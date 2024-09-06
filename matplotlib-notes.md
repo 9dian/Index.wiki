@@ -38,6 +38,51 @@ axes是matlibplot的宇宙中心！axes下可以修改编辑的变量非常多�
 每个坐标轴实际上也是由竖线和数字组成的，每一个竖线其实也是一个axis的subplot，因此ax.xaxis也存在axes这个对象。对这个axes进行编辑就会修改xaxis图像上的表现。
 
 
+# 要为 figure 和 axes 添加边框线，可以通过以下方式实现：
+
+## 为 figure 添加边框：
+Matplotlib 中没有直接的方法为 figure 添加边框线，但你可以通过在 figure 周围创建一个额外的 axes 来实现这一点。这种方法可以模拟边框的效果。
+
+## 为 axes 添加边框：
+axes 本身有一个 spines 属性，表示坐标轴周围的四条边框线。你可以通过设置这些 spines 的颜色和宽度来为 axes 添加边框。
+
+下面是为 figure 和 axes 添加边框的代码示 
+```
+import matplotlib.pyplot as plt
+
+# 创建 figure
+fig, ax = plt.subplots(figsize=(6, 4))
+
+# 绘制示例数据
+ax.plot([0, 1, 2], [0, 1, 4])
+
+# 为 axes 添加边框
+for spine in ax.spines.values():
+    spine.set_edgecolor('red')  # 边框颜色
+    spine.set_linewidth(2)      # 边框宽度
+
+# 为 figure 添加边框：通过添加一个 axes 作为边框
+# border_ax = fig.add_axes([0.05, 0.05, 0.9, 0.9])  # 创建一个与 figure 大小接近的 axes
+border_ax = fig.add_axes([0, 0, 1, 1])  # 创建一个与 figure 大小接近的 axeszz
+for spine in border_ax.spines.values():
+    spine.set_edgecolor('blue')  # 边框颜色
+    spine.set_linewidth(3)       # 边框宽度
+border_ax.set_xticks([])  # 移除X轴刻度
+border_ax.set_yticks([])  # 移除Y轴刻度
+border_ax.patch.set_alpha(0)  # 设置背景为透明
+
+plt.show()
+```
+
+为 figure 添加边框：通过 fig.add_axes() 创建一个几乎覆盖整个 figure 的 axes，并设置其 spines 属性来模拟边框效果。add_axes([left, bottom, width, height]) 参数控制新 axes 的位置和大小。
+
+移除刻度：为了让这个额外的 axes 仅表现为边框，你可以通过 set_xticks([]) 和 set_yticks([]) 移除刻度，同时设置 patch.set_alpha(0) 使背景透明。
+
+通过这种方法，你可以在 figure 和 axes 上绘制边框线并自定义它们的外观。
+
+
+
+
 # 开发步骤示例
 ```
 import matplotlib.pyplot as plt
