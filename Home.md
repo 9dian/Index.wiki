@@ -1,3 +1,8 @@
+# cygwin
+
+./setup-x86_64 -q -P wget -s https://mirrors.aliyu
+
+
 # curr
 Token indices sequence length is longer than the specified maximum sequence length for this model (2346 > 2048). Running this sequence through the model will result in indexing errors
 
