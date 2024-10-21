@@ -1,7 +1,19 @@
 # cygwin
 
 ./setup-x86_64 -q -P wget -s https://mirrors.aliyu
+./setup-x86_64 -q -L -l "D:\cygwin-packages" -R "d:\cygwin64" -s "file:///D:/cygwin-packages" -P cron
 
+参数解释
+-q：静默模式（无需用户交互）。
+-L：强制使用本地包目录中的文件，而不是从网络上下载。
+-l "D:\cygwin-packages"：指定本地包目录路径（注意这里使用的是Windows路径格式）。
+-R "C:\cygwin64"：指定Cygwin的安装路径。
+-s "file:///D:/cygwin-packages"：指定包的本地源（URI格式）。 
+-P cron：指定要安装的包名称，这里是cron。
+其他注意事项
+确保本地源目录（例如D:\cygwin-packages）中包含cron包的相关文件及所有依赖。
+如果安装过程中遇到依赖问题，请确保本地源中包含这些依赖包，或将依赖包也一并添加到安装命令中。
+运行上述命令后，setup-x86_64.exe将从本地源安装cron包并确保其依赖项满足。
 
 cygrunsrv --install cron --path /usr/sbin/cron --args -n
 *** There are a lot of web posts that say you should use cygrunsrv -I cron -p /usr/sbin/cron -a -D (See Errors #1 & #2).
