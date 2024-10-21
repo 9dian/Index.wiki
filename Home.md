@@ -2,7 +2,7 @@
 
 ./setup-x86_64 -q -P wget -s https://mirrors.aliyu
 
-`
+```
 ./setup-x86_64 -q -L -l "D:\cygwin-packages" -R "d:\cygwin64" -s "file:///D:/cygwin-packages" -P cron
 
 参数解释
@@ -19,7 +19,7 @@
 
 cygrunsrv --install cron --path /usr/sbin/cron --args -n
 *** There are a lot of web posts that say you should use cygrunsrv -I cron -p /usr/sbin/cron -a -D (See Errors #1 & #2).
-`
+```
 
 # curr
 Token indices sequence length is longer than the specified maximum sequence length for this model (2346 > 2048). Running this sequence through the model will result in indexing errors
