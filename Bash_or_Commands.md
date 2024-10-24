@@ -1,3 +1,8 @@
+```
+apt install exfatprogs
+tune.exfat -L "disk2" /dev/sdb1
+```
+
 # 常用命令
 ##  命令获取外网IP 
 If the Linux system is connected directly to the internet, the public and private IP addresses will be the same. However, in most cases they differ. Here is an example using the curl command.
