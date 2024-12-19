@@ -21,6 +21,16 @@ cygrunsrv --install cron --path /usr/sbin/cron --args -n
 *** There are a lot of web posts that say you should use cygrunsrv -I cron -p /usr/sbin/cron -a -D (See Errors #1 & #2).
 ```
 
+```
+# rm bg color
+color=$( convert filename.png -format "%[pixel:p{0,0}]" info:- )
+convert filename.png -alpha off -bordercolor $color -border 1 \
+    \( +clone -fuzz 30% -fill none -floodfill +0+0 $color \
+       -alpha extract -geometry 200% -blur 0x0.5 \
+       -morphology erode square:1 -geometry 50% \) \
+    -compose CopyOpacity -composite -shave 1 outputfilename.png
+```
+
 # curr
 Token indices sequence length is longer than the specified maximum sequence length for this model (2346 > 2048). Running this sequence through the model will result in indexing errors
 
