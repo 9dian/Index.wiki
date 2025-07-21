@@ -22,6 +22,39 @@
 ssh-host-config
 配置sshd服务
 
+After running the command, you are prompted the following questions:
+
+*** Query: Should privilege separation be used? <yes/no>: yes
+*** Query: New local account 'sshd'? <yes/no>: yes
+*** Query: Do you want to install sshd as a service?
+*** Query: <Say "no" if it is already installed as a service> <yes/no>: yes
+*** Query: Enter the value of CYGWIN for the deamon: [] binmode ntsec
+*** Query: Do you want to use a different name? (yes/no) yes/no
+At this point, if you want to use the same name, that is cyg_server, enter no. You are then prompted the following questions:
+
+*** Query: Create new privileged user account 'cyg_server'? (yes/no) yes
+*** Query: Please enter the password:
+*** Query: Renter:
+However, if you want to use a different name, enter yes. You are then prompted the following questions:
+
+*** Query: Enter the new user name: cyg_server1
+*** Query: Reenter: cyg_server1
+*** Query: Create new privileged user account 'cyg_server1'? (yes/no) yes
+*** Query: Please enter the password:
+*** Query: Reenter:
+If the configuration is successful, you will see the following message:
+
+Host configuration finished. Have fun!
+
+https://docs.oracle.com/cd/E24628_01/install.121/e22624/preinstall_req_cygwin_ssh.htm#EMBSC152
+
+If the user you are employing to connect to the host on which you want to install the Management Agent running is a domain user, run C:\cygwin\Cygwin.bat and execute the following:
+
+/bin/mkpasswd -d -u <USER> >> /etc/passwd (for example, /bin/mkpasswd -d -u pjohn >> /etc/passwd)
+mkdir -p /home/<USER>  (for example, mkdir -p /home/pjohn)
+chown <USER> /home/<USER> (for example, chown pjohn /home/pjohn)
+
+
 cygrunsrv --install cron --path /usr/sbin/cron --args -n
 *** There are a lot of web posts that say you should use cygrunsrv -I cron -p /usr/sbin/cron -a -D (See Errors #1 & #2).
 ```
