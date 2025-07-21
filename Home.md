@@ -19,6 +19,9 @@
 如果安装过程中遇到依赖问题，请确保本地源中包含这些依赖包，或将依赖包也一并添加到安装命令中。
 运行上述命令后，setup-x86_64.exe将从本地源安装cron包并确保其依赖项满足。
 
+ssh-host-config
+配置sshd服务
+
 cygrunsrv --install cron --path /usr/sbin/cron --args -n
 *** There are a lot of web posts that say you should use cygrunsrv -I cron -p /usr/sbin/cron -a -D (See Errors #1 & #2).
 ```
