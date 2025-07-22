@@ -2,7 +2,7 @@
 
 # cygwin
 
-##
+## apt-cyg 
 
 https://github.com/transcode-open/apt-cyg
 下载zip包或clone, copy apt-cyg到/bin目录
