@@ -11,6 +11,13 @@ apt-cyg mirror https://mirrors.aliyun.com/cygwin/
 apt-cyg update
 apt-cyg install curl
 ```
+## 配置cygwin的环境
+此外，虽然可以cygwin现在对中文的支持很好了，但是如果提示信息显示为中文，看着很别扭，只要能够显示windows下的中文文件名就可以了，提示信息还是显示为英文好。所以配置一下cygwin的语言环境。同时也更改一下cygwin的提示符式样和命令别名。编辑/home/用户名/.bashrc。在末尾添加
+
+```
+PS1="\[\e[1;37m\][\u@\h \[\e[1;34m\]\W\[\e[1;37m\]]\[\e[1;36;5m\]\\$\[\e[m\]"
+export LC_ALL="en_US.UTF-8"
+```
 
 ./setup-x86_64 -q -P wget -s https://mirrors.aliyu
 
