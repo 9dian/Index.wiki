@@ -2,6 +2,16 @@
 
 # cygwin
 
+##
+
+https://github.com/transcode-open/apt-cyg
+下载zip包或clone, copy apt-cyg到/bin目录
+```
+apt-cyg mirror https://mirrors.aliyun.com/cygwin/
+apt-cyg update
+apt-cyg install curl
+```
+
 ./setup-x86_64 -q -P wget -s https://mirrors.aliyu
 
 ```
