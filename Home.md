@@ -1,11 +1,11 @@
 # docker
 
-## 卸载旧版本
+### 卸载旧版本
 ```
 sudo apt remove docker docker-engine docker.io con
 ```
 
-## 使用官方 APT 仓库安装
+### 使用官方 APT 仓库安装
 
 ```
 # 安装依赖
@@ -24,7 +24,30 @@ echo \
 # 安装 Docker CE
 sudo apt update && sudo apt install -y docker-ce docker-ce-cli containerd.io
 
+sudo docker --version       # 检查 Docker 版本
+sudo docker run hello-world # 运行测试容器
+
 ```
+
+### 配置国内镜像加速器（可选）
+
+```
+sudo mkdir -p /etc/docker
+sudo tee /etc/docker/daemon.json <<EOF
+{
+  "registry-mirrors": ["https://<你的镜像ID>.mirror.aliyuncs.com"]
+}
+EOF
+sudo systemctl restart docker
+```
+
+### 配置非 root 用户访问 Docker
+```
+sudo usermod -aG docker $USER
+newgrp docker
+```
+
+> 注意：需重新登录终端或重启系统生效。
 
 # cygwin
 
