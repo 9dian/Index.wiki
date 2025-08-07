@@ -1,4 +1,30 @@
+# docker
 
+## 卸载旧版本
+```
+sudo apt remove docker docker-engine docker.io con
+```
+
+## 使用官方 APT 仓库安装
+
+```
+# 安装依赖
+sudo apt update && sudo apt install -y ca-certificates curl gnupg lsb-release
+
+# 添加 Docker GPG 密钥
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+
+# 添加 Docker 仓库
+echo \
+  "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.gpg] \
+  https://download.docker.com/linux/ubuntu \
+  $(lsb_release -cs) stable" | \
+  sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+
+# 安装 Docker CE
+sudo apt update && sudo apt install -y docker-ce docker-ce-cli containerd.io
+
+```
 
 # cygwin
 
