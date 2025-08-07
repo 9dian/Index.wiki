@@ -41,6 +41,8 @@ EOF
 sudo systemctl restart docker
 ```
 
+> 替换 <你的镜像ID> 为你的阿里云加速器 ID（需登录 [阿里云容器镜像服务](https://cr.console.aliyun.com/) 获取）。
+
 ### 配置非 root 用户访问 Docker
 ```
 sudo usermod -aG docker $USER
